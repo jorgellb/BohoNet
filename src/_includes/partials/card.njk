@@ -1,0 +1,11 @@
+{#- Espera `item` (un artículo de la colección) y opcional `cardClass`, `headingLevel`. -#}
+{%- set cat = site.categories[item.data.category] -%}
+<article class="card {{ cardClass or '' }}">
+  <div class="card-art" style="{{ item.data.motif | motifBg }}">{% motif item.data.motif %}</div>
+  <div class="card-body">
+    <p class="tag-hand">{{ cat.label }}</p>
+    <h{{ headingLevel or 3 }} class="card-title"><a href="{{ item.url }}">{{ item.data.title }}</a></h{{ headingLevel or 3 }}>
+    <p class="card-desc">{{ item.data.description }}</p>
+    <p class="card-meta"><time datetime="{{ item.date | dateIso }}">{{ item.date | dateEs }}</time> · {{ item.content | readingTime }} min</p>
+  </div>
+</article>

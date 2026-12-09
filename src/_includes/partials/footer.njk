@@ -1,0 +1,29 @@
+{% set fringeId = "foot" %}{% set fringeClass = "fringe-foot" %}{% include "partials/fringe.njk" %}
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="brand-word">boho<span class="brand-dot">·</span>chic</p>
+      <p>{{ site.description }}</p>
+      <p class="footer-small">Textos de la {{ site.editorial }}. Sin datos inventados ni reseñas pagadas: <a href="/sobre/">cómo trabajamos</a>.</p>
+    </div>
+    <nav aria-label="Moda">
+      <p class="footer-head"><a href="/moda/">Moda</a></p>
+      <ul>{% for item in collections.moda %}<li><a href="{{ item.url }}">{{ item.data.title | truncate(46) }}</a></li>{% endfor %}</ul>
+    </nav>
+    <nav aria-label="Hogar">
+      <p class="footer-head"><a href="/hogar/">Hogar</a></p>
+      <ul>{% for item in collections.hogar %}<li><a href="{{ item.url }}">{{ item.data.title | truncate(46) }}</a></li>{% endfor %}</ul>
+    </nav>
+    <nav aria-label="Más">
+      <p class="footer-head">Explora</p>
+      <ul>
+        <li><a href="/glosario/">Glosario boho</a></li>
+        <li><a href="/temas/">Todos los temas</a></li>
+        <li><a href="/buscar/">Buscar</a></li>
+        <li><a href="/sobre/">Sobre nosotros</a></li>
+        <li><a href="/feed.xml">Suscríbete por RSS</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="wrap footer-copy">© {% year %} {{ site.name }} · boho-chic.net</p>
+</footer>

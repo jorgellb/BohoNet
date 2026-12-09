@@ -1,0 +1,17 @@
+---
+layout: page.njk
+title: "Temas boho chic: índice de moda y decoración"
+heading: "Todos los temas"
+navLabel: "Temas"
+eyebrow: "Índice"
+description: "Índice de temas de Boho Chic: ropa, accesorios, joyas, bodas, salón, dormitorio, macramé, plantas, color y materiales naturales, con todos sus artículos."
+motif: alfombra
+---
+<div class="topic-index">
+{%- for t in collections.topics %}
+<section aria-labelledby="t-{{ t.slug }}">
+  <h2 id="t-{{ t.slug }}"><a href="/temas/{{ t.slug }}/">{{ t.label }}</a> <small>{{ t.items.length }}</small></h2>
+  <ul>{% for item in t.items %}<li><a href="{{ item.url }}">{{ item.data.title }}</a></li>{% endfor %}</ul>
+</section>
+{%- endfor %}
+</div>

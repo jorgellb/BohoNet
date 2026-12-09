@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+{%- set fullTitle = (seoTitle or title) if page.url == "/" else ((seoTitle or title) + " | " + site.name) -%}
+{%- set canonicalUrl = page.url | abs -%}
+{%- set ogImg = ogImageUrl | abs -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ description }}">
+{%- if noindex %}
+<meta name="robots" content="noindex, follow">
+{%- else %}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="{{ canonicalUrl }}">
+{%- endif %}
+<meta name="theme-color" content="{{ site.themeColor }}">
+<meta name="color-scheme" content="light">
+<meta name="author" content="{{ site.editorial }}">
+<link rel="preload" href="/assets/fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="{{ site.name }} — novedades" href="/feed.xml">
+<meta property="og:site_name" content="{{ site.name }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ 'article' if isArticle else 'website' }}">
+<meta property="og:title" content="{{ seoTitle or title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonicalUrl }}">
+<meta property="og:image" content="{{ ogImg }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ title }}">
+{%- if isArticle %}
+<meta property="article:published_time" content="{{ page.date | dateRfc3339 }}">
+<meta property="article:modified_time" content="{{ (updated or page.date) | dateRfc3339 }}">
+<meta property="article:section" content="{{ site.categories[category].label }}">
+{%- for t in tags %}
+<meta property="article:tag" content="{{ t | tagLabel }}">
+{%- endfor %}
+{%- endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seoTitle or title }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ ogImg }}">
+<style>{{ inlineCss | safe }}</style>
+{%- set ld = {
+  page: page, title: title, seoTitle: seoTitle, description: description, ogImageUrl: ogImageUrl,
+  breadcrumbs: breadcrumbs, isArticle: isArticle, category: category, updated: updated,
+  keyword: keyword, tags: tags, faq: faq, wordCount: wordCount, schemaType: schemaType,
+  itemList: (topic.items if topic else (collections[listCollection] if listCollection else null)),
+  definedTerms: (glosario if isGlossary else null)
+} %}
+<script type="application/ld+json">{{ ld | schema | safe }}</script>
+<script src="/assets/js/main.js" defer></script>
+</head>
+<body class="{{ bodyClass or '' }}">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+{% include "partials/header.njk" %}
+<main id="contenido" tabindex="-1">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+</body>
+</html>

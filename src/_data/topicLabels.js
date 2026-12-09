@@ -1,0 +1,21 @@
+// Vocabulario cerrado de temas. La clave es el slug usado en el front matter.
+export default {
+  ropa: "Ropa",
+  accesorios: "Accesorios",
+  vestidos: "Vestidos",
+  joyas: "Joyas",
+  festivales: "Festivales",
+  bodas: "Bodas",
+  invierno: "Invierno",
+  historia: "Historia",
+  "guia-basica": "Guías básicas",
+  textiles: "Textiles",
+  color: "Color",
+  salon: "Salón",
+  dormitorio: "Dormitorio",
+  exterior: "Terraza y exterior",
+  diy: "Hazlo tú",
+  macrame: "Macramé",
+  plantas: "Plantas",
+  materiales: "Materiales",
+};

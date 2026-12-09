@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="{{ site.name }}, ir al inicio">
+      <span class="brand-hang" aria-hidden="true">{% motif "atrapasuenos", "brand-dc" %}</span>
+      <span class="brand-word">boho<span class="brand-dot">·</span>chic</span>
+    </a>
+    <nav class="site-nav" aria-label="Principal">
+      <ul>
+        {%- for item in site.nav %}
+        <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="{{ 'page' if page.url == item.url else 'true' }}"{% endif %}>{{ item.label }}</a></li>
+        {%- endfor %}
+        <li><a class="nav-search" href="/buscar/" aria-label="Buscar en el sitio"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

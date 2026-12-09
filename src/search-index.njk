@@ -1,0 +1,5 @@
+---
+permalink: /search-index.json
+eleventyExcludeFromCollections: true
+---
+[{%- for item in collections.articles %}{"t":{{ item.data.title | dump | safe }},"u":"{{ item.url }}","d":{{ item.data.description | dump | safe }},"c":"{{ site.categories[item.data.category].label }}","k":{{ (item.data.keyword + " " + (item.data.tags | join(" "))) | dump | safe }}}{% if not loop.last %},{% endif %}{%- endfor %}]

@@ -1,0 +1,26 @@
+---
+layout: page.njk
+title: "Glosario boho chic: términos de moda y decoración"
+heading: "Glosario boho chic"
+navLabel: "Glosario"
+eyebrow: "Palabras del oficio"
+description: "Qué significan macramé, kilim, ratán, ikat, suzani o blusa campesina. Definiciones claras de los términos boho chic en moda y decoración, de la A a la Z."
+motif: macrame
+isGlossary: true
+schemaType: WebPage
+---
+{%- set groups = glosario | groupByLetter -%}
+<nav class="letters" aria-label="Letras del glosario">
+  {%- for g in groups %}<a href="#letra-{{ g.letter | lower }}">{{ g.letter }}</a>{% endfor %}
+</nav>
+{%- for g in groups %}
+<h2 id="letra-{{ g.letter | lower }}" class="letter-head">{{ g.letter }}</h2>
+<dl class="glossary">
+  {%- for t in g.items %}
+  <div id="{{ t.slug }}">
+    <dt>{{ t.term }}</dt>
+    <dd>{{ t.definition }}{% if t.related %} <a href="{{ t.related }}">Más sobre {{ t.term | lower }}</a>{% endif %}</dd>
+  </div>
+  {%- endfor %}
+</dl>
+{%- endfor %}

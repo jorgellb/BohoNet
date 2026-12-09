@@ -1,0 +1,30 @@
+{
+  "name": "boho-chic-net",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boho Chic — portal de moda y hogar boho (boho-chic.net)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "eleventy --serve --incremental",
+    "build": "ELEVENTY_ENV=production eleventy",
+    "test": "npm run build && node --test tests/",
+    "deploy": "npm run build && wrangler pages deploy _site --project-name=boho-chic --branch=main"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/caprasimo": "^5.3.1",
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.33.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "opentype.js": "^2.0.0",
+    "sharp": "^0.35.6",
+    "wrangler": "^4.172.1"
+  }
+}

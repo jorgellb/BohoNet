@@ -1,0 +1,20 @@
+---
+layout: hub.njk
+pagination:
+  data: collections.topics
+  size: 1
+  alias: topic
+  addAllPagesToCollections: true
+permalink: "/temas/{{ topic.slug }}/"
+ogImage: /og/home.png
+motif: flor
+schemaType: CollectionPage
+eleventyComputed:
+  title: "{{ topic.label }}: artículos de estilo boho chic"
+  heading: "{{ topic.label }}"
+  navLabel: "{{ topic.label }}"
+  eyebrow: "Tema"
+  description: "Artículos de Boho Chic sobre {{ topic.label | lower }}: {{ topic.items.length }} guías de moda y hogar bohemio con ideas prácticas, materiales y combinaciones."
+  noindex: "{{ 'si' if topic.items.length < 2 else '' }}"
+---
+<p>Todos los artículos de Boho Chic etiquetados como <strong>{{ topic.label | lower }}</strong>, del más reciente al más antiguo. Consulta también el <a href="/temas/">índice completo de temas</a>.</p>

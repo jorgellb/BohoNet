@@ -1,0 +1,27 @@
+---
+layout: base.njk
+---
+{%- set items = topic.items if topic else collections[listCollection] -%}
+{%- set cat = site.categories[category] -%}
+<section class="hub-head wrap">
+  {% include "partials/breadcrumbs.njk" %}
+  <div class="hub-intro">
+    <div>
+      <p class="tag-hand">{{ eyebrow }}</p>
+      <h1>{{ heading or title }}</h1>
+      <div class="lead-block">{{ content | safe }}</div>
+    </div>
+    <div class="hub-art" style="{{ motif | motifBg }}">{% motif motif %}</div>
+  </div>
+  {%- if topicList %}
+  <ul class="chips" aria-label="Temas de {{ cat.label }}">
+    {%- for t in collections.topics %}{% if t.slug in topicList %}<li><a href="/temas/{{ t.slug }}/">{{ t.label }} <span>{{ t.items.length }}</span></a></li>{% endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+</section>
+<section class="wrap hub-list" aria-label="Artículos">
+  <div class="grid grid-3">
+    {%- set headingLevel = 2 %}
+    {%- for item in items %}{% include "partials/card.njk" %}{% endfor %}
+  </div>
+</section>

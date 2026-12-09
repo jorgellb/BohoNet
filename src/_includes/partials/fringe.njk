@@ -1,0 +1,12 @@
+<div class="fringe{{ ' ' + fringeClass if fringeClass }}" aria-hidden="true">
+  <svg width="100%" height="46" preserveAspectRatio="none">
+    <defs>
+      <pattern id="fringe-{{ fringeId or 'a' }}" width="28" height="46" patternUnits="userSpaceOnUse">
+        <path d="M0 6 Q7 11 14 6 T28 6" fill="none" stroke="var(--rope, currentColor)" stroke-width="2.4"/>
+        <path d="M14 7 L14 22 M11 22 L10 38 M14 22 L14 42 M17 22 L18 38" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <rect x="10.5" y="18" width="7" height="7" rx="3" fill="var(--knot, currentColor)"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="46" fill="url(#fringe-{{ fringeId or 'a' }})"/>
+  </svg>
+</div>

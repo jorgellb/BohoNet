@@ -1,0 +1,10 @@
+# Atajos y variantes habituales → URL canónica (301 permanentes)
+/rss            /feed.xml   301
+/feed           /feed.xml   301
+/atom.xml       /feed.xml   301
+/sitemap        /sitemap.xml 301
+/about          /sobre/     301
+/glossary       /glosario/  301
+/search         /buscar/    301
+/moda/index.html  /moda/    301
+/hogar/index.html /hogar/   301
