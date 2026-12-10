@@ -1,0 +1,19 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('404') }}"
+eleventyExcludeFromCollections: true
+noindex: true
+motif: pluma
+pageClass: page-404
+eleventyComputed:
+  title: "{{ i18n[lang].notFound.title }}"
+  heading: "{{ i18n[lang].notFound.heading }}"
+  description: "{{ i18n[lang].notFound.description }}"
+  lead: "{{ i18n[lang].notFound.body }}"
+---
+{%- set t = i18n[lang] -%}
+<div class="lost">
+  <div class="lost-art" aria-hidden="true">{% feather 1 %}</div>
+  <p class="ctas"><a class="btn btn-sun" href="{{ lang | langHome }}">{{ t.notFound.home }}</a> <a class="btn btn-ghost" href="{{ lang | route('search') }}">{{ t.notFound.search }}</a></p>
+</div>

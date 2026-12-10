@@ -1,25 +1,33 @@
 {%- set p = site.palette -%}
 <svg class="scene" viewBox="0 0 400 520" role="img" aria-labelledby="scene-title">
-  <title id="scene-title">Atardecer en el desierto visto a través de un arco, con dunas, hierba de la pampa y un sol a rayas de estilo setentero</title>
+  <title id="scene-title">{{ i18n[lang].home.sceneTitle }}</title>
   <defs>
     <clipPath id="scene-arch"><path d="M14 520 L14 206 A186 186 0 0 1 386 206 L386 520Z"/></clipPath>
     <linearGradient id="scene-sky" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="{{ p.ink }}"/><stop offset=".42" stop-color="{{ p.plum }}"/>
       <stop offset=".68" stop-color="{{ p.madder }}"/><stop offset=".86" stop-color="{{ p.saffron }}"/>
     </linearGradient>
+    <linearGradient id="scene-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#120c22"/><stop offset=".55" stop-color="{{ p.ink }}"/><stop offset="1" stop-color="#3a2552"/>
+    </linearGradient>
+    <radialGradient id="scene-moonglow"><stop offset="0" stop-color="{{ p.linen }}" stop-opacity=".5"/><stop offset="1" stop-color="{{ p.linen }}" stop-opacity="0"/></radialGradient>
     <radialGradient id="scene-glow"><stop offset="0" stop-color="{{ p.saffron }}" stop-opacity=".55"/><stop offset="1" stop-color="{{ p.saffron }}" stop-opacity="0"/></radialGradient>
     <mask id="scene-moon"><circle cx="316" cy="116" r="18" fill="#fff"/><circle cx="324" cy="110" r="16" fill="#000"/></mask>
     <clipPath id="scene-sun"><circle cx="200" cy="360" r="88"/></clipPath>
   </defs>
   <g clip-path="url(#scene-arch)">
     <rect x="0" y="0" width="400" height="520" fill="url(#scene-sky)"/>
-    <g fill="{{ p.linen }}">
+    <rect class="night-sky" x="0" y="0" width="400" height="520" fill="url(#scene-night)"/>
+    <g fill="{{ p.linen }}" class="stars layer" style="--d:.15">
       <circle class="tw" cx="70" cy="120" r="1.6"/><circle class="tw d1" cx="300" cy="90" r="1.3"/><circle class="tw d2" cx="250" cy="160" r="1"/>
       <circle class="tw d3" cx="120" cy="60" r="1.1"/><circle class="tw d1" cx="340" cy="190" r="1.4"/><circle class="tw d2" cx="160" cy="180" r="1"/>
       <circle class="tw" cx="210" cy="40" r="1.2"/><circle class="tw d3" cx="40" cy="230" r="1"/>
     </g>
-    <circle cx="316" cy="116" r="18" fill="{{ p.linen }}" mask="url(#scene-moon)"/>
-    <g class="sun">
+    <g class="moon layer" style="--d:.2">
+      <circle class="moon-glow" cx="316" cy="116" r="70" fill="url(#scene-moonglow)"/>
+      <circle cx="316" cy="116" r="18" fill="{{ p.linen }}" mask="url(#scene-moon)"/>
+    </g>
+    <g class="sun layer" style="--d:.35" data-sun>
       <circle cx="200" cy="360" r="150" fill="url(#scene-glow)"/>
       <g clip-path="url(#scene-sun)">
         <circle cx="200" cy="360" r="88" fill="{{ p.saffron }}"/>
@@ -31,11 +39,11 @@
     </g>
     <path class="bird" d="M120 230 q6 -6 12 0 q6 -6 12 0" fill="none" stroke="{{ p.ink }}" stroke-width="2" stroke-linecap="round"/>
     <path class="bird b2" d="M150 250 q4 -4 8 0 q4 -4 8 0" fill="none" stroke="{{ p.ink }}" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M0 400 C70 370 130 380 190 402 S320 410 400 384 L400 520 L0 520Z" fill="{{ p.plum }}"/>
-    <path d="M0 438 C90 412 160 446 240 436 S350 418 400 430 L400 520 L0 520Z" fill="#4a2446"/>
-    <path d="M0 472 C110 456 220 482 400 462 L400 520 L0 520Z" fill="{{ p.ink }}"/>
-    <g class="pampa-l">{% pampas 58, 520, 40, 420, 20, 330, 14 %}{% pampas 74, 520, 92, 438, 112, 360, 11, "rose" %}</g>
-    <g class="pampa-r">{% pampas 346, 520, 362, 410, 384, 320, 14 %}{% pampas 330, 520, 318, 450, 300, 384, 10, "rose" %}</g>
+    <g class="layer" style="--d:.55"><path d="M0 400 C70 370 130 380 190 402 S320 410 400 384 L400 520 L0 520Z" fill="{{ p.plum }}"/></g>
+    <g class="layer" style="--d:.8"><path d="M0 438 C90 412 160 446 240 436 S350 418 400 430 L400 520 L0 520Z" fill="#4a2446"/></g>
+    <g class="layer" style="--d:1.1"><path d="M0 472 C110 456 220 482 400 462 L400 520 L0 520Z" fill="{{ p.ink }}"/></g>
+    <g class="layer" style="--d:1.5"><g class="pampa-l">{% pampas 58, 520, 40, 420, 20, 330, 14 %}{% pampas 74, 520, 92, 438, 112, 360, 11, "rose" %}</g>
+    <g class="pampa-r">{% pampas 346, 520, 362, 410, 384, 320, 14 %}{% pampas 330, 520, 318, 450, 300, 384, 10, "rose" %}</g></g>
   </g>
   <path d="M14 520 L14 206 A186 186 0 0 1 386 206 L386 520" fill="none" stroke="{{ p.linen }}" stroke-width="3"/>
   <path d="M2 520 L2 206 A198 198 0 0 1 398 206 L398 520" fill="none" stroke="{{ p.saffron }}" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round"/>

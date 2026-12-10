@@ -1,29 +1,34 @@
 {% set fringeId = "foot" %}{% set fringeClass = "fringe-foot" %}{% include "partials/fringe.njk" %}
+{%- set mine = collections.articles | inLang(lang) -%}
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <p class="brand-word">boho<span class="brand-dot">·</span>chic</p>
-      <p>{{ site.description }}</p>
-      <p class="footer-small">Textos de la {{ site.editorial }}. Sin datos inventados ni reseñas pagadas: <a href="/sobre/">cómo trabajamos</a>.</p>
+      <p>{{ t.siteDescription }}</p>
+      <p class="footer-small">{{ t.footer.small | fmt({ editorial: t.editorial }) }} <a href="{{ lang | route('about') }}">{{ t.footer.howLink }}</a>.</p>
     </div>
-    <nav aria-label="Moda">
-      <p class="footer-head"><a href="/moda/">Moda</a></p>
-      <ul>{% for item in collections.moda %}<li><a href="{{ item.url }}">{{ item.data.title | truncate(46) }}</a></li>{% endfor %}</ul>
+    {%- for cat in categories %}
+    <nav aria-label="{{ t.categories[cat].label }}">
+      <p class="footer-head"><a href="{{ lang | route('hub', cat) }}">{{ t.categories[cat].label }}</a></p>
+      <ul>{% for item in mine | inCategory(cat) | limit(7) %}<li><a href="{{ item.url }}">{{ item.data.title | truncate(44) }}</a></li>{% endfor %}</ul>
     </nav>
-    <nav aria-label="Hogar">
-      <p class="footer-head"><a href="/hogar/">Hogar</a></p>
-      <ul>{% for item in collections.hogar %}<li><a href="{{ item.url }}">{{ item.data.title | truncate(46) }}</a></li>{% endfor %}</ul>
-    </nav>
-    <nav aria-label="Más">
-      <p class="footer-head">Explora</p>
+    {%- endfor %}
+    <nav aria-label="{{ t.footer.explore }}">
+      <p class="footer-head">{{ t.footer.explore }}</p>
       <ul>
-        <li><a href="/glosario/">Glosario boho</a></li>
-        <li><a href="/temas/">Todos los temas</a></li>
-        <li><a href="/buscar/">Buscar</a></li>
-        <li><a href="/sobre/">Sobre nosotros</a></li>
-        <li><a href="/feed.xml">Suscríbete por RSS</a></li>
+        <li><a href="{{ lang | route('quiz') }}">{{ t.quiz.heading }}</a></li>
+        <li><a href="{{ lang | route('palette') }}">{{ t.palette.heading }}</a></li>
+        <li><a href="{{ lang | route('glossary') }}">{{ t.glossary.heading }}</a></li>
+        <li><a href="{{ lang | route('topics') }}">{{ t.footer.allTopics }}</a></li>
+        <li><a href="{{ lang | route('about') }}">{{ t.about.heading }}</a></li>
+        <li><a href="{{ lang | route('feed') }}">{{ t.footer.rss }}</a></li>
       </ul>
     </nav>
   </div>
-  <p class="wrap footer-copy">© {% year %} {{ site.name }} · boho-chic.net</p>
+  <div class="wrap footer-copy">
+    <p>© {% year %} {{ site.name }} · boho-chic.net</p>
+    <ul class="footer-langs" aria-label="{{ t.nav.language }}">
+      {%- for l in langs %}{% if i18n[l] %}<li><a href="{{ l | langHome }}" hreflang="{{ hreflangCodes[l] }}" lang="{{ hreflangCodes[l] }}">{{ i18n[l].langName }}</a></li>{% endif %}{% endfor %}
+    </ul>
+  </div>
 </footer>

@@ -3,8 +3,21 @@
 /feed           /feed.xml   301
 /atom.xml       /feed.xml   301
 /sitemap        /sitemap.xml 301
-/about          /sobre/     301
-/glossary       /glosario/  301
+/about          /en/about/  301
+/glossary       /en/glossary/ 301
 /search         /buscar/    301
 /moda/index.html  /moda/    301
 /hogar/index.html /hogar/   301
+/test           /test-estilo-boho/ 301
+/quiz           /en/boho-style-quiz/ 301
+# Temas renombrados en la versión multilingüe
+/temas/guia-basica/   /temas/guias-basicas/       301
+/temas/exterior/      /temas/terraza-y-exterior/  301
+/temas/diy/           /temas/hazlo-tu/            301
+/temas/pequenos-espacios/ /temas/espacios-pequenos/ 301
+# Prefijos de idioma sin barra final
+/en  /en/  301
+/fr  /fr/  301
+/de  /de/  301
+/it  /it/  301
+/pt  /pt/  301

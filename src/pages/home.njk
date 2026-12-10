@@ -1,0 +1,131 @@
+---
+layout: base.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('home') }}"
+pageId: home
+motif: atrapasuenos
+bodyClass: home
+schemaType: CollectionPage
+eleventyComputed:
+  title: "{{ i18n[lang].home.title }}"
+  seoTitle: "{{ i18n[lang].home.seoTitle }}"
+  description: "{{ i18n[lang].home.description }}"
+  ogTitle: "{{ i18n[lang].home.ogTitle }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set mine = collections.articles | inLang(lang) -%}
+{%- set pillarF = mine | byKey("que-es-el-estilo-boho-chic") -%}
+{%- set pillarH = mine | byKey("decoracion-boho-chic-guia") -%}
+<section class="hero" data-hero>
+  <div class="hero-sky" aria-hidden="true"></div>
+  <div class="hero-feathers" aria-hidden="true">
+    {%- for i in range(0, 6) %}<span class="fall f{{ i }}">{% feather i %}</span>{% endfor %}
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="tag-hand">{{ t.home.eyebrow }}</p>
+      <h1>{{ t.home.h1a }} <em>{{ t.home.h1b }}</em></h1>
+      <p class="lead">{{ t.home.lead }}</p>
+      <p class="ctas">
+        <a class="btn btn-sun" href="{{ lang | route('hub', 'fashion') }}">{{ t.home.ctaFashion }}</a>
+        <a class="btn btn-ghost" href="{{ lang | route('hub', 'home') }}">{{ t.home.ctaHome }}</a>
+      </p>
+    </div>
+    <div class="hero-scene">
+      {% include "partials/hero-scene.njk" %}
+      <p class="scene-hint tag-hand" aria-hidden="true"><span class="h-day">{{ t.home.sceneHint }}</span><span class="h-night">{{ t.home.sceneHintNight }}</span></p>
+    </div>
+  </div>
+</section>
+{% set fringeId = "hero" %}{% set fringeClass = "fringe-hero" %}{% include "partials/fringe.njk" %}
+
+<section class="wrap section" aria-labelledby="start-h">
+  <header class="section-head">
+    <p class="tag-hand">{{ t.home.startEyebrow }}</p>
+    <h2 id="start-h">{{ t.home.startTitle }}</h2>
+  </header>
+  <div class="grid grid-2 pillars">
+    {%- set cardClass = "card-wide" %}
+    {%- for item in [pillarF, pillarH] %}{% if item %}{% include "partials/card.njk" %}{% endif %}{% endfor %}
+    {%- set cardClass = "" %}
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="fashion-h">
+  <header class="section-head section-head-row">
+    <div><p class="tag-hand">{{ t.home.fashionEyebrow }}</p><h2 id="fashion-h">{{ t.home.fashionTitle }}</h2></div>
+    <a class="more" href="{{ lang | route('hub', 'fashion') }}">{{ t.home.seeAll }} <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="grid grid-3">
+    {%- for item in mine | inCategory("fashion") | reject("equalto", pillarF) | limit(6) %}{% include "partials/card.njk" %}{% endfor %}
+  </div>
+</section>
+
+<section class="tools-band" aria-labelledby="tools-h">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="tag-hand">{{ t.home.toolsEyebrow }}</p>
+      <h2 id="tools-h">{{ t.home.toolsTitle }}</h2>
+    </header>
+    <div class="grid grid-2 tools">
+      <a class="tool-card" href="{{ lang | route('quiz') }}" data-tilt>
+        <span class="tool-art" style="{{ 'luna' | motifBg }}">{% motif "luna" %}</span>
+        <span class="tool-body"><strong>{{ t.quiz.heading }}</strong><span>{{ t.home.quizCard }}</span></span>
+      </a>
+      <a class="tool-card" href="{{ lang | route('palette') }}" data-tilt>
+        <span class="tool-art" style="{{ 'sol' | motifBg }}">{% motif "sol" %}</span>
+        <span class="tool-body"><strong>{{ t.palette.heading }}</strong><span>{{ t.home.paletteCard }}</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="styles-h">
+  <header class="section-head section-head-row">
+    <div><p class="tag-hand">{{ t.home.stylesEyebrow }}</p><h2 id="styles-h">{{ t.home.stylesTitle }}</h2></div>
+    <a class="more" href="{{ lang | route('hub', 'styles') }}">{{ t.home.seeAll }} <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="grid grid-3">
+    {%- for item in mine | inCategory("styles") | limit(6) %}{% include "partials/card.njk" %}{% endfor %}
+  </div>
+</section>
+
+<section class="palette-band" aria-labelledby="palette-h">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="tag-hand">{{ t.home.paletteEyebrow }}</p>
+      <h2 id="palette-h">{{ t.home.paletteTitle }}</h2>
+      <p class="section-lead">{{ t.home.paletteLead }}</p>
+    </header>
+    {%- set swHex = [site.palette.ink, site.palette.plum, site.palette.madder, site.palette.saffron, site.palette.sage, site.palette.rose] %}
+    <ul class="swatches">
+      {%- for sw in t.home.swatches %}
+      <li style="--sw:{{ swHex[loop.index0] }}"><span class="sw"></span><strong>{{ sw.name }}</strong><span>{{ sw.use }}</span></li>
+      {%- endfor %}
+    </ul>
+    <p><a class="more" href="{{ lang | route('palette') }}">{{ t.home.paletteLink }} <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="home-h">
+  <header class="section-head section-head-row">
+    <div><p class="tag-hand">{{ t.home.homeEyebrow }}</p><h2 id="home-h">{{ t.home.homeTitle }}</h2></div>
+    <a class="more" href="{{ lang | route('hub', 'home') }}">{{ t.home.seeAll }} <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="grid grid-3">
+    {%- for item in mine | inCategory("home") | reject("equalto", pillarH) | limit(6) %}{% include "partials/card.njk" %}{% endfor %}
+  </div>
+</section>
+
+{%- set terms = glossary[lang] or glossary.es %}
+<section class="wrap section glossary-teaser" aria-labelledby="glossary-h">
+  <header class="section-head section-head-row">
+    <div><p class="tag-hand">{{ t.home.glossaryEyebrow }}</p><h2 id="glossary-h">{{ t.home.glossaryTitle }}</h2></div>
+    <a class="more" href="{{ lang | route('glossary') }}">{{ t.home.glossaryMore | fmt({ n: terms.length }) }} <span aria-hidden="true">→</span></a>
+  </header>
+  <dl class="terms">
+    {%- for term in terms %}{% if term.related and loop.index0 % 4 == 0 %}
+    <div><dt><a href="{{ lang | route('glossary') }}#{{ term.id }}">{{ term.term }}</a></dt><dd>{{ term.definition | truncate(150) }}</dd></div>
+    {%- endif %}{% endfor %}
+  </dl>
+</section>

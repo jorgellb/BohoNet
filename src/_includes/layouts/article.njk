@@ -1,36 +1,37 @@
 ---
 layout: base.njk
 ---
-{%- set cat = site.categories[category] -%}
+{%- set t = i18n[lang] -%}
 {%- set toc = content | toc -%}
+<div class="read-progress" aria-hidden="true"><span class="rp-thread"></span><span class="rp-feather">{% feather 0 %}</span></div>
 <article class="article">
   <header class="article-head wrap">
     <div class="article-intro">
       {% include "partials/breadcrumbs.njk" %}
-      <p class="tag-hand"><a href="{{ cat.url }}">{{ cat.label }}</a></p>
+      <p class="tag-hand"><a href="{{ lang | route('hub', category) }}">{{ t.categories[category].label }}</a></p>
       <h1>{{ title }}</h1>
       <p class="lead">{{ description }}</p>
       <p class="meta">
-        Por <a href="/sobre/">{{ site.editorial }}</a> ·
-        <time datetime="{{ page.date | dateIso }}">{{ page.date | dateEs }}</time>
-        {%- if updated %} · actualizado <time datetime="{{ updated | dateIso }}">{{ updated | dateEs }}</time>{% endif %}
-        · {{ content | readingTime }} min de lectura
+        {{ t.article.by }} <a href="{{ lang | route('about') }}">{{ t.editorial }}</a> ·
+        <time datetime="{{ page.date | dateIso }}">{{ page.date | dateLocal(lang) }}</time>
+        {%- if updated %} · {{ t.article.updated }} <time datetime="{{ updated | dateIso }}">{{ updated | dateLocal(lang) }}</time>{% endif %}
+        · {{ content | readingTime }} {{ t.article.minRead }}
       </p>
-      <ul class="chips" aria-label="Temas">
-        {%- for t in tags %}<li><a href="/temas/{{ t }}/">{{ t | tagLabel }}</a></li>{% endfor %}
+      <ul class="chips" aria-label="{{ t.a11y.topics }}">
+        {%- for tag in tags %}<li><a href="{{ lang | route('topic', tag) }}">{{ tag | tagLabel(lang) }}</a></li>{% endfor %}
       </ul>
     </div>
-    <div class="article-art" style="{{ motif | motifBg }}">{% motif motif, "", "Ilustración: " + title %}</div>
+    <div class="article-art" style="{{ motif | motifBg }}" data-tilt>{% motif motif, "", t.article.illustration + ": " + title %}</div>
   </header>
 
   <div class="article-layout wrap">
     {%- if toc.length > 2 %}
     <aside class="toc" aria-labelledby="toc-title">
       <details open>
-        <summary id="toc-title">En este artículo</summary>
+        <summary id="toc-title">{{ t.article.inThis }}</summary>
         <ol>
           {%- for h in toc %}<li><a href="#{{ h.id }}">{{ h.text }}</a></li>{% endfor %}
-          {%- if faq %}<li><a href="#preguntas-frecuentes">Preguntas frecuentes</a></li>{% endif %}
+          {%- if faq %}<li><a href="#faq">{{ t.article.faq }}</a></li>{% endif %}
         </ol>
       </details>
     </aside>
@@ -39,8 +40,8 @@ layout: base.njk
       {{ content | safe }}
 
       {%- if faq %}
-      <section class="faq" aria-labelledby="preguntas-frecuentes">
-        <h2 id="preguntas-frecuentes">Preguntas frecuentes</h2>
+      <section class="faq" aria-labelledby="faq">
+        <h2 id="faq">{{ t.article.faq }}</h2>
         {%- for f in faq %}
         <details{% if loop.first %} open{% endif %}>
           <summary>{{ f.q }}</summary>
@@ -53,9 +54,9 @@ layout: base.njk
   </div>
 </article>
 
-{%- set relatedItems = collections.articles | related(page, { tags: tags, category: category }, 3) %}
+{%- set relatedItems = collections.articles | related(page, { tags: tags, category: category, lang: lang }, 3) %}
 <section class="related wrap" aria-labelledby="sigue-leyendo">
-  <h2 id="sigue-leyendo">Sigue leyendo</h2>
+  <h2 id="sigue-leyendo">{{ t.article.related }}</h2>
   <div class="grid grid-3">
     {%- for item in relatedItems %}{% include "partials/card.njk" %}{% endfor %}
   </div>

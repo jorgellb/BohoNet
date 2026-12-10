@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { createRequire } from "node:module";
-import { feedPlugin, dateToRfc3339 } from "@11ty/eleventy-plugin-rss";
+import { dateToRfc3339 } from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
 import markdownItAnchor from "markdown-it-anchor";
 import { minify as minifyHtml } from "html-minifier-terser";
@@ -8,12 +8,13 @@ import { transform as transformCss } from "lightningcss";
 import { motifSvg, motifBackground, feather, pampasPlume, MOTIF_NAMES } from "./lib/motifs.js";
 import { renderOgImages, renderIcons } from "./lib/og.js";
 import { schemaGraph } from "./lib/schema.js";
+import { LANGS, CATEGORIES, DEFAULT_LANG, X_DEFAULT_LANG, HREFLANG, route, langFromInput, langFromUrl, fmt, setTopicSlugs } from "./lib/i18n.js";
+import { PALETTES, QUIZ_STYLES } from "./lib/palettes.js";
 import site from "./src/_data/site.js";
-import tagLabels from "./src/_data/topicLabels.js";
 
 const require = createRequire(import.meta.url);
 const isProd = process.env.ELEVENTY_ENV === "production";
-const ARTICLES_GLOB = "src/{moda,hogar}/*.md";
+const ARTICLES_GLOB = "src/content/*/*/*.md";
 
 const fonts = {
   "caprasimo-400.woff2": "@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2",
@@ -22,16 +23,50 @@ const fonts = {
   "caveat.woff2": "@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
 };
 
+// Diccionarios de interfaz (src/_data/i18n/<lang>.json); si falta uno se usa el español.
+const dict = (lang) => {
+  const file = `src/_data/i18n/${lang}.json`;
+  return JSON.parse(readFileSync(existsSync(file) ? file : `src/_data/i18n/${DEFAULT_LANG}.json`, "utf8"));
+};
+
 const ogSlug = (url) => (url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-"));
+const byDateDesc = (a, b) => b.date - a.date || a.url.localeCompare(b.url);
+
+// Estado compartido de cada build (se rellena en las colecciones, antes de renderizar).
+let TMAP = {}; // translationKey -> { lang: { url, title } }
+let TOPICS = new Set(); // "lang:slug" de las páginas de tema existentes
 let ogCards = [];
 
+function resolveKey(key, lang) {
+  if (key.startsWith("hub:")) return route("hub", lang, key.slice(4));
+  if (["glossary", "quiz", "palette", "topics", "about", "search", "home"].includes(key)) return route(key, lang);
+  const entry = TMAP[key];
+  if (!entry) throw new Error(`[boho] {% link "${key}" %}: no existe ningún artículo con esa clave`);
+  return (entry[lang] || entry[DEFAULT_LANG]).url;
+}
+
+/** Versiones de una página en cada idioma: [{ lang, url }] */
+function alternatesFor(data) {
+  if (data.isArticle && data.translationKey && TMAP[data.translationKey]) {
+    return LANGS.filter((l) => TMAP[data.translationKey][l]).map((l) => ({ lang: l, url: TMAP[data.translationKey][l].url }));
+  }
+  if (data.pageId === "topic") {
+    return LANGS.filter((l) => TOPICS.has(`${l}:${data.pageParam}`)).map((l) => ({ lang: l, url: route("topic", l, data.pageParam) }));
+  }
+  if (data.pageId) return LANGS.map((l) => ({ lang: l, url: route(data.pageId, l, data.pageParam) }));
+  return [];
+}
+
 export default function (eleventyConfig) {
+  // URLs de temas en el idioma de cada página (p. ej. /en/topics/kitchen/).
+  const slugifyTopic = (s) => s.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  setTopicSlugs(Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(Object.entries(dict(l).topics.labels).map(([k, v]) => [k, slugifyTopic(v)]))])));
+
   // ---------- Archivos estáticos ----------
   for (const [name, mod] of Object.entries(fonts)) {
     eleventyConfig.addPassthroughCopy({ [require.resolve(mod)]: `assets/fonts/${name}` });
   }
   eleventyConfig.addPassthroughCopy({ "src/assets/js": "assets/js" });
-  eleventyConfig.addPassthroughCopy({ "src/assets/img": "assets/img" });
   eleventyConfig.addPassthroughCopy({ "src/static": "/" });
   eleventyConfig.addWatchTarget("src/assets/css/");
   eleventyConfig.addWatchTarget("lib/");
@@ -43,49 +78,93 @@ export default function (eleventyConfig) {
     slugify: (s) => slugify(s),
     tabIndex: false,
   });
-  md.renderer.rules.table_open = () => '<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla">\n<table>\n';
+  md.renderer.rules.table_open = () => '<div class="table-wrap" tabindex="0" role="region">\n<table>\n';
   md.renderer.rules.table_close = () => "</table>\n</div>\n";
   const defaultLink = md.renderer.rules.link_open || ((t, i, o, e, s) => s.renderToken(t, i, o));
   md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
     const href = tokens[idx].attrGet("href") || "";
-    if (/^https?:\/\//.test(href) && !href.startsWith(site.url)) {
-      tokens[idx].attrSet("rel", "noopener");
-    }
+    if (/^https?:\/\//.test(href) && !href.startsWith(site.url)) tokens[idx].attrSet("rel", "noopener");
     return defaultLink(tokens, idx, options, env, self);
   };
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addFilter("md", (s) => md.renderInline(s || ""));
+  eleventyConfig.addFilter("mdBlock", (s) => md.render(s || ""));
+
+  // ---------- Datos globales ----------
+  eleventyConfig.addGlobalData("langs", LANGS);
+  eleventyConfig.addGlobalData("categories", CATEGORIES);
+  eleventyConfig.addGlobalData("hubPages", LANGS.flatMap((lang) => CATEGORIES.map((cat) => ({ lang, cat }))));
+  eleventyConfig.addGlobalData("motifNames", MOTIF_NAMES);
+  eleventyConfig.addGlobalData("hreflangCodes", HREFLANG);
+  // CSS crítico: todo el CSS se inyecta en <head> minificado.
+  eleventyConfig.addGlobalData("inlineCss", () => {
+    const code = readFileSync("src/assets/css/main.css");
+    return transformCss({ filename: "main.css", code, minify: true, targets: { chrome: 100 << 16, safari: 15 << 16, firefox: 100 << 16 } }).code.toString();
+  });
 
   // ---------- Colecciones ----------
-  const byDateDesc = (a, b) => b.date - a.date;
-  eleventyConfig.addCollection("articles", (api) => api.getFilteredByGlob(ARTICLES_GLOB).sort(byDateDesc));
-  // El plugin de feed espera orden ascendente (invierte la colección).
-  eleventyConfig.addCollection("articlesAsc", (api) => api.getFilteredByGlob(ARTICLES_GLOB).sort((a, b) => a.date - b.date));
-  eleventyConfig.addCollection("moda", (api) => api.getFilteredByGlob("src/moda/*.md").sort(byDateDesc));
-  eleventyConfig.addCollection("hogar", (api) => api.getFilteredByGlob("src/hogar/*.md").sort(byDateDesc));
-  eleventyConfig.addCollection("topics", (api) => {
-    const articles = api.getFilteredByGlob(ARTICLES_GLOB).sort(byDateDesc);
-    return Object.entries(tagLabels)
-      .map(([slug, label]) => ({ slug, label, items: articles.filter((a) => (a.data.tags || []).includes(slug)) }))
-      .filter((t) => t.items.length > 0);
+  eleventyConfig.addCollection("articles", (api) => {
+    const all = api.getFilteredByGlob(ARTICLES_GLOB).sort(byDateDesc);
+    TMAP = {};
+    for (const item of all) {
+      const key = item.data.translationKey;
+      if (!key) throw new Error(`[boho] ${item.inputPath}: falta translationKey`);
+      TMAP[key] ??= {};
+      if (TMAP[key][item.data.lang]) throw new Error(`[boho] clave duplicada ${key} en ${item.data.lang}`);
+      TMAP[key][item.data.lang] = { url: item.url, title: item.data.title };
+    }
+    return all;
   });
-  // Lista de tarjetas OG: una por página publicada que no fije su propia imagen.
+  eleventyConfig.addCollection("topicPages", (api) => {
+    const all = api.getFilteredByGlob(ARTICLES_GLOB).sort(byDateDesc);
+    const pages = [];
+    for (const lang of LANGS) {
+      const labels = dict(lang).topics.labels;
+      const inLang = all.filter((a) => a.data.lang === lang);
+      for (const [slug, label] of Object.entries(labels)) {
+        const items = inLang.filter((a) => (a.data.tags || []).includes(slug));
+        if (items.length) pages.push({ lang, slug, label, items });
+      }
+    }
+    TOPICS = new Set(pages.map((p) => `${p.lang}:${p.slug}`));
+    return pages;
+  });
+  // Tarjetas OG: una por página publicada que no fije su propia imagen.
   eleventyConfig.addCollection("ogCards", (api) => {
     ogCards = api
       .getAll()
       .filter((item) => item.url && item.url.endsWith("/") && !item.data.ogImage)
-      .map((item) => ({
-        file: `og/${ogSlug(item.url)}.png`,
-        title: item.data.ogTitle || item.data.title || site.name,
-        eyebrow: item.data.category ? `${site.categories[item.data.category].label} / Boho Chic` : "Boho Chic",
-        motif: item.data.motif || "atrapasuenos",
-      }));
+      .map((item) => {
+        const lang = item.data.lang || langFromUrl(item.url);
+        const d = dict(lang);
+        const label = item.data.category ? d.categories[item.data.category]?.label : null;
+        return {
+          file: `og/${ogSlug(item.url)}.png`,
+          title: item.data.ogTitle || item.data.title || site.name,
+          eyebrow: label ? `${label} / Boho Chic` : "Boho Chic",
+          motif: item.data.motif || "atrapasuenos",
+        };
+      });
     return ogCards;
   });
 
   // ---------- Filtros ----------
-  const dateFmt = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-  eleventyConfig.addFilter("dateEs", (d) => dateFmt.format(new Date(d)));
+  eleventyConfig.addFilter("route", (lang, id, param) => route(id, lang, param));
+  eleventyConfig.addFilter("linkTo", (key, lang) => resolveKey(key, lang));
+  eleventyConfig.addFilter("fmt", (str, vars) => fmt(str, vars));
+  eleventyConfig.addFilter("inLang", (items, lang) => (items || []).filter((i) => i.data.lang === lang));
+  eleventyConfig.addFilter("inCategory", (items, cat) => (items || []).filter((i) => i.data.category === cat));
+  eleventyConfig.addFilter("byKey", (items, key) => (items || []).find((i) => i.data.translationKey === key));
+  eleventyConfig.addFilter("findTopic", (pages, lang, slug) => (pages || []).find((p) => p.lang === lang && p.slug === slug) || { items: [] });
+  eleventyConfig.addFilter("topicsFor", (pages, lang, cat) =>
+    (pages || []).filter((p) => p.lang === lang && p.items.some((i) => i.data.category === cat)).map((p) => ({ ...p, items: p.items.filter((i) => i.data.category === cat) })).filter((p) => p.items.length > 1),
+  );
+  eleventyConfig.addFilter("alternates", (data) => alternatesFor(data));
+  eleventyConfig.addFilter("xDefault", (alts) => (alts.find((a) => a.lang === X_DEFAULT_LANG) || alts.find((a) => a.lang === DEFAULT_LANG) || alts[0])?.url);
+  eleventyConfig.addFilter("langHome", (lang) => route("home", lang));
+  eleventyConfig.addFilter("dateLocal", (d, lang) =>
+    new Intl.DateTimeFormat(dict(lang).intl, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(d)),
+  );
   eleventyConfig.addFilter("dateIso", (d) => new Date(d).toISOString().slice(0, 10));
   eleventyConfig.addFilter("dateRfc3339", dateToRfc3339);
   eleventyConfig.addFilter("ogSlug", ogSlug);
@@ -94,58 +173,67 @@ export default function (eleventyConfig) {
     const [c1, c2] = motifBackground(name, site.palette);
     return `--c1:${c1};--c2:${c2}`;
   });
-  eleventyConfig.addFilter("tagLabel", (slug) => tagLabels[slug] || slug);
+  eleventyConfig.addFilter("tagLabel", (slug, lang) => dict(lang).topics.labels[slug] || slug);
   eleventyConfig.addFilter("limit", (arr, n) => (arr || []).slice(0, n));
-  eleventyConfig.addFilter("wordCount", (html) => String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length);
   eleventyConfig.addFilter("readingTime", (html) => {
     const words = String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
     return Math.max(1, Math.round(words / 220));
   });
-  // Índice de contenidos a partir de los h2 renderizados.
   eleventyConfig.addFilter("toc", (html) =>
-    [...String(html || "").matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, text]) => ({
-      id,
-      text: text.replace(/<[^>]+>/g, "").trim(),
-    })),
+    [...String(html || "").matchAll(/<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, text]) => ({ id, text: text.replace(/<[^>]+>/g, "").trim() })),
   );
-  // Artículos relacionados: misma categoría y temas compartidos primero.
   eleventyConfig.addFilter("related", (articles, page, data, n = 3) => {
     const tags = new Set(data.tags || []);
     return (articles || [])
-      .filter((a) => a.url !== page.url)
-      .map((a) => ({
-        a,
-        score: (a.data.tags || []).filter((t) => tags.has(t)).length * 2 + (a.data.category === data.category ? 1 : 0),
-      }))
+      .filter((a) => a.url !== page.url && a.data.lang === data.lang)
+      .map((a) => ({ a, score: (a.data.tags || []).filter((t) => tags.has(t)).length * 2 + (a.data.category === data.category ? 1 : 0) }))
       .sort((x, y) => y.score - x.score || y.a.date - x.a.date)
       .slice(0, n)
       .map((x) => x.a);
   });
-  eleventyConfig.addFilter("schema", (data) => JSON.stringify(schemaGraph(data, site)).replace(/</g, "\\u003c"));
-  eleventyConfig.addFilter("groupByLetter", (terms) => {
+  eleventyConfig.addFilter("schema", (data) =>
+    JSON.stringify(schemaGraph({ ...data, alternates: alternatesFor(data) }, site, dict(data.lang))).replace(/</g, "\\u003c"),
+  );
+  eleventyConfig.addFilter("groupByLetter", (terms, lang) => {
     const groups = new Map();
-    for (const t of terms || []) {
+    const sorted = [...(terms || [])].sort((a, b) => a.term.localeCompare(b.term, lang));
+    for (const t of sorted) {
       const letter = t.term.normalize("NFD").replace(/[̀-ͯ]/g, "")[0].toUpperCase();
       if (!groups.has(letter)) groups.set(letter, []);
       groups.get(letter).push(t);
     }
     return [...groups].map(([letter, items]) => ({ letter, items }));
   });
+  eleventyConfig.addFilter("json", (v) => JSON.stringify(v).replace(/</g, "\\u003c"));
+  // Datos del test de estilo: preguntas del diccionario + guías de cada estilo en ese idioma.
+  eleventyConfig.addFilter("quizResults", (articles, lang) =>
+    QUIZ_STYLES.map((key) => {
+      const item = (articles || []).find((a) => a.data.translationKey === key && a.data.lang === lang) || (articles || []).find((a) => a.data.translationKey === key);
+      return item ? { key, url: item.url, title: item.data.title, description: item.data.description, motif: item.data.motif } : null;
+    }).filter(Boolean),
+  );
+  eleventyConfig.addFilter("paletteMoods", (lang) =>
+    dict(lang).palette.moods.map((m) => ({ id: m.id, name: m.name, colors: m.colors.map((name, i) => ({ name, hex: PALETTES[m.id][i] })) })),
+  );
 
   // ---------- Shortcodes ----------
+  // Enlace interno por clave: resuelve la URL en el idioma de la página actual.
+  eleventyConfig.addShortcode("link", function (key) {
+    const lang = this.page?.inputPath?.includes("/content/") ? langFromInput(this.page.inputPath) : langFromUrl(this.page?.url);
+    return resolveKey(key, lang);
+  });
   let motifCounter = 0;
   eleventyConfig.addShortcode("motif", (name, cls = "", title = "") => {
     motifCounter += 1;
     return motifSvg(name, { palette: site.palette, id: `m${motifCounter}`, cls, title });
   });
-  // Pluma suelta (decoración del hero), en un SVG propio.
   eleventyConfig.addShortcode("feather", (variant = 0) => {
     const p = site.palette;
     const sets = [
-      { a: p.saffron, b: p.rose, line: p.ink, cut: p.plum },
-      { a: p.rose, b: p.madder, line: p.ink, cut: p.plum },
-      { a: p.linen, b: p.sage, line: p.ink, cut: p.plum },
-      { a: p.saffron, b: p.turq, line: p.ink, cut: p.plum },
+      { a: p.saffron, b: p.rose, line: p.ink },
+      { a: p.rose, b: p.madder, line: p.ink },
+      { a: p.linen, b: p.sage, line: p.ink },
+      { a: p.saffron, b: p.turq, line: p.ink },
     ];
     return `<svg viewBox="-30 -4 60 128" aria-hidden="true" focusable="false">${feather(0, 0, 120, 0, sets[variant % sets.length])}</svg>`;
   });
@@ -153,29 +241,7 @@ export default function (eleventyConfig) {
     const p = site.palette;
     return pampasPlume(sx, sy, bx, by, tx, ty, w, { stem: p.saffron, fluff: p[tone], rib: p.saffron });
   });
-  eleventyConfig.addFilter("byUrl", (items, url) => (items || []).find((i) => i.url === url));
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
-
-  // CSS crítico: todo el CSS (pequeño) se inyecta en <head> minificado.
-  eleventyConfig.addGlobalData("inlineCss", () => {
-    const code = readFileSync("src/assets/css/main.css");
-    return transformCss({ filename: "main.css", code, minify: true, targets: { chrome: 100 << 16, safari: 15 << 16, firefox: 100 << 16 } }).code.toString();
-  });
-  eleventyConfig.addGlobalData("motifNames", MOTIF_NAMES);
-
-  // ---------- RSS / Atom ----------
-  eleventyConfig.addPlugin(feedPlugin, {
-    type: "atom",
-    outputPath: "/feed.xml",
-    collection: { name: "articlesAsc", limit: 30 },
-    metadata: {
-      language: "es",
-      title: `${site.name} — ${site.tagline}`,
-      subtitle: site.description,
-      base: `${site.url}/`,
-      author: { name: site.editorial },
-    },
-  });
 
   // ---------- Minificado HTML en producción ----------
   if (isProd) {
@@ -196,8 +262,7 @@ export default function (eleventyConfig) {
   // ---------- Imágenes OG e iconos tras el build ----------
   eleventyConfig.on("eleventy.after", async ({ dir }) => {
     const n = await renderOgImages(ogCards, site.palette, dir.output);
-    const favicon = readFileSync("src/static/favicon.svg", "utf8");
-    await renderIcons(favicon, dir.output);
+    await renderIcons(readFileSync("src/static/favicon.svg", "utf8"), dir.output);
     console.log(`[boho] ${ogCards.length} tarjetas OG (${n} nuevas renderizadas)`);
   });
 

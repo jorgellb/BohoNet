@@ -1,0 +1,58 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('palette') }}"
+pageId: palette
+motif: sol
+pageClass: page-palette
+eleventyComputed:
+  title: "{{ i18n[lang].palette.title }}"
+  heading: "{{ i18n[lang].palette.heading }}"
+  navLabel: "{{ i18n[lang].palette.heading }}"
+  eyebrow: "{{ i18n[lang].palette.eyebrow }}"
+  description: "{{ i18n[lang].palette.description }}"
+  lead: "{{ i18n[lang].palette.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set moods = lang | paletteMoods -%}
+<div class="pg" data-palette hidden data-copied="{{ t.palette.copied }}" data-copy="{{ t.palette.copy }}">
+  <div class="pg-moods" role="radiogroup" aria-label="{{ t.palette.moodLabel }}">
+    {%- for m in moods %}
+    <button type="button" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-mood="{{ m.id }}" style="--a:{{ m.colors[1].hex }};--b:{{ m.colors[3].hex }}">{{ m.name }}</button>
+    {%- endfor %}
+  </div>
+  <div class="pg-main">
+    <ol class="pg-swatches" aria-live="polite"></ol>
+    <figure class="pg-room" aria-label="{{ t.palette.previewLabel }}">
+      <svg viewBox="0 0 400 260" role="img" aria-label="{{ t.palette.previewLabel }}">
+        <rect class="r-wall" width="400" height="260"/>
+        <path class="r-arch" d="M250 210V110a55 55 0 0 1 110 0v100z"/>
+        <rect class="r-floor" y="210" width="400" height="50"/>
+        <ellipse class="r-rug" cx="170" cy="232" rx="140" ry="18"/>
+        <path class="r-rug-band" d="M60 232h220" stroke-width="4" stroke-dasharray="10 8"/>
+        <path class="r-sofa" d="M70 205v-48q0-14 14-14h150q14 0 14 14v48z"/>
+        <rect class="r-cushion" x="92" y="150" width="44" height="34" rx="9"/>
+        <rect class="r-cushion2" x="186" y="150" width="44" height="34" rx="9"/>
+        <path class="r-wood" d="M80 205v12M238 205v12" stroke-width="6" stroke-linecap="round"/>
+        <path class="r-wood" d="M330 210v-60" stroke-width="5"/>
+        <path class="r-leaf" d="M330 150q-34-18-24-58 28 18 24 58zm0-6q30-24 18-62-26 26-18 62zm0 14q-40 0-52-30 34-4 52 30z"/>
+        <path class="r-lamp" d="M40 60h36l-8 26H48z"/>
+        <path class="r-wood" d="M58 0v60" stroke-width="2"/>
+      </svg>
+    </figure>
+  </div>
+  <p class="ctas"><button type="button" class="btn btn-sun" data-shuffle>{{ t.palette.shuffle }}</button> <button type="button" class="btn btn-ghost" data-copy-all>{{ t.palette.copyAll }}</button></p>
+  <p class="pg-tip">{{ t.palette.tip }}</p>
+  <script type="application/json" data-palette-data>{{ { moods: moods, roles: t.palette.roles, lock: t.palette.lock } | json | safe }}</script>
+</div>
+<noscript><p>{{ t.palette.noscript }}</p></noscript>
+<div class="pg-static">
+  {%- for m in moods %}
+  <section aria-labelledby="pm-{{ m.id }}">
+    <h2 id="pm-{{ m.id }}">{{ m.name }}</h2>
+    <ul class="pg-static-list">
+      {%- for c in m.colors %}<li style="--sw:{{ c.hex }}"><span class="sw"></span><strong>{{ c.name }}</strong> <code>{{ c.hex }}</code> <span>{{ t.palette.roles[loop.index0] }}</span></li>{% endfor %}
+    </ul>
+  </section>
+  {%- endfor %}
+</div>

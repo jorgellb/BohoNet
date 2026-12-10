@@ -7,6 +7,8 @@ import { join, relative } from "node:path";
 
 const SITE = new URL("../_site/", import.meta.url).pathname;
 const ORIGIN = "https://boho-chic.net";
+const LANGS = ["es", "en", "fr", "de", "it", "pt"];
+const langOf = (rel) => (rel.match(/^\/(en|fr|de|it|pt)\//) || [, "es"])[1];
 
 function walk(dir) {
   return readdirSync(dir).flatMap((name) => {
@@ -19,11 +21,12 @@ const htmlFiles = walk(SITE).filter((f) => f.endsWith(".html"));
 const pages = htmlFiles.map((file) => {
   const html = readFileSync(file, "utf8");
   const rel = "/" + relative(SITE, file).replace(/index\.html$/, "");
-  return { file, rel, html };
+  return { file, rel, html, lang: langOf(rel) };
 });
 const indexable = pages.filter((p) => !/<meta name="robots" content="[^"]*noindex/.test(p.html));
 
-const pick = (html, re) => (html.match(re) || [])[1];
+const decode = (s) => s?.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+const pick = (html, re) => decode((html.match(re) || [])[1]);
 const title = (html) => pick(html, /<title>([^<]*)<\/title>/);
 const description = (html) => pick(html, /<meta name="description" content="([^"]*)"/);
 const canonical = (html) => pick(html, /<link rel="canonical" href="([^"]*)"/);
@@ -32,9 +35,9 @@ test("hay páginas generadas", () => {
   assert.ok(pages.length >= 20, `solo ${pages.length} páginas`);
 });
 
-test("cada página tiene lang=es, un único h1, title y description en rango", () => {
-  for (const { rel, html } of pages) {
-    assert.match(html, /<html lang="es"/, `${rel}: falta lang`);
+test("cada página declara el lang de su URL, un único h1, title y description en rango", () => {
+  for (const { rel, html, lang } of pages) {
+    assert.match(html, new RegExp(`<html lang="${lang}"`), `${rel}: lang no coincide con ${lang}`);
     const h1s = html.match(/<h1[\s>]/g) || [];
     assert.equal(h1s.length, 1, `${rel}: ${h1s.length} h1`);
     const t = title(html);
@@ -55,12 +58,12 @@ test("canonical absoluto con barra final y og:image existente", () => {
   }
 });
 
-test("titles y descriptions únicos entre páginas indexables", () => {
+test("titles y descriptions únicos entre páginas indexables del mismo idioma", () => {
   const seenT = new Map();
   const seenD = new Map();
-  for (const { rel, html } of indexable) {
-    const t = title(html);
-    const d = description(html);
+  for (const { rel, html, lang } of indexable) {
+    const t = `${lang}:${title(html)}`;
+    const d = `${lang}:${description(html)}`;
     assert.ok(!seenT.has(t), `title duplicado: ${rel} y ${seenT.get(t)}`);
     assert.ok(!seenD.has(d), `description duplicada: ${rel} y ${seenD.get(d)}`);
     seenT.set(t, rel);
@@ -76,7 +79,7 @@ test("todo JSON-LD es JSON válido y los artículos declaran BlogPosting y Bread
       const data = JSON.parse(json);
       return (data["@graph"] || [data]).map((n) => n["@type"]);
     });
-    if (/^\/(moda|hogar)\/[^/]+\/$/.test(rel)) {
+    if (/<meta property="og:type" content="article"/.test(html)) {
       assert.ok(types.includes("BlogPosting"), `${rel}: falta BlogPosting`);
       assert.ok(types.includes("BreadcrumbList"), `${rel}: falta BreadcrumbList`);
     }
@@ -107,10 +110,13 @@ test("sitemap.xml lista todas las páginas indexables y ninguna noindex", () => 
   assert.equal(locs.size, indexable.length, "el sitemap contiene URLs no indexables");
 });
 
-test("robots.txt, feed, _headers, _redirects y manifest existen", () => {
+test("robots.txt, feeds, _headers, _redirects y manifest existen", () => {
   const robots = readFileSync(join(SITE, "robots.txt"), "utf8");
   assert.match(robots, new RegExp(`Sitemap: ${ORIGIN}/sitemap.xml`));
-  assert.match(readFileSync(join(SITE, "feed.xml"), "utf8"), /<feed xmlns="http:\/\/www.w3.org\/2005\/Atom"/);
+  for (const l of LANGS) {
+    const prefix = l === "es" ? "" : `${l}/`;
+    assert.match(readFileSync(join(SITE, prefix + "feed.xml"), "utf8"), new RegExp(`<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${l}"`));
+  }
   for (const f of ["_headers", "_redirects", "site.webmanifest", "404.html"]) {
     assert.ok(existsSync(join(SITE, f)), `falta ${f}`);
   }
@@ -126,9 +132,94 @@ test("el último elemento de BreadcrumbList es la propia página", () => {
   }
 });
 
-test("el feed Atom empieza por el artículo más reciente", () => {
-  const feed = readFileSync(join(SITE, "feed.xml"), "utf8");
-  const dates = [...feed.matchAll(/<entry>[\s\S]*?<updated>([^<]+)<\/updated>/g)].map((m) => Date.parse(m[1]));
-  assert.ok(dates.length > 1, "feed sin entradas");
-  for (let i = 1; i < dates.length; i++) assert.ok(dates[i - 1] >= dates[i], "el feed no está en orden descendente");
+test("cada feed Atom empieza por el artículo más reciente y solo lista su idioma", () => {
+  for (const l of LANGS) {
+    const feed = readFileSync(join(SITE, l === "es" ? "feed.xml" : `${l}/feed.xml`), "utf8");
+    const dates = [...feed.matchAll(/<published>([^<]+)<\/published>/g)].map((m) => Date.parse(m[1]));
+    assert.ok(dates.length > 1, `${l}: feed sin entradas`);
+    for (let i = 1; i < dates.length; i++) assert.ok(dates[i - 1] >= dates[i], `${l}: el feed no está en orden descendente`);
+    for (const [, href] of feed.matchAll(/<entry>[\s\S]*?<link href="([^"]+)"/g)) {
+      assert.equal(langOf(href.slice(ORIGIN.length)), l, `${l}: el feed incluye ${href}`);
+    }
+  }
+});
+
+// ---------- Internacionalización ----------
+const hreflangs = (html) => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map(([, hl, href]) => ({ hl, href }));
+const byUrl = new Map(pages.map((p) => [ORIGIN + p.rel, p]));
+
+test("hreflang: recíproco, incluye la propia página, x-default y apunta a páginas indexables del idioma correcto", () => {
+  let withAlts = 0;
+  for (const { rel, html, lang } of indexable) {
+    const alts = hreflangs(html);
+    if (!alts.length) continue;
+    withAlts++;
+    const self = ORIGIN + rel;
+    assert.ok(alts.some((a) => a.hl === lang && a.href === self), `${rel}: falta hreflang a sí misma`);
+    assert.ok(alts.some((a) => a.hl === "x-default"), `${rel}: falta x-default`);
+    for (const { hl, href } of alts) {
+      if (hl === "x-default") continue;
+      const target = byUrl.get(href);
+      assert.ok(target, `${rel}: hreflang ${hl} a página inexistente ${href}`);
+      assert.equal(target.lang, hl, `${rel}: hreflang ${hl} apunta a página en ${target.lang}`);
+      assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(target.html), `${rel}: hreflang a página noindex ${href}`);
+      assert.ok(hreflangs(target.html).some((a) => a.href === self), `${rel}: ${href} no enlaza de vuelta`);
+    }
+  }
+  assert.ok(withAlts > 200, `solo ${withAlts} páginas con hreflang`);
+});
+
+test("cada artículo existe en los 6 idiomas", () => {
+  const articles = indexable.filter((p) => /<meta property="og:type" content="article"/.test(p.html));
+  for (const l of LANGS) {
+    const n = articles.filter((p) => p.lang === l).length;
+    assert.equal(n, articles.length / LANGS.length, `${l}: ${n} artículos`);
+  }
+  for (const { rel, html } of articles) {
+    assert.equal(hreflangs(html).filter((a) => a.hl !== "x-default").length, LANGS.length, `${rel}: no enlaza los 6 idiomas`);
+  }
+});
+
+test("los enlaces internos de una página traducida se quedan en su idioma (salvo el selector de idioma)", () => {
+  for (const { rel, html, lang } of pages) {
+    if (lang === "es") continue;
+    for (const [tag, href] of html.matchAll(/<a [^>]*href="(\/[^"#?]*)"[^>]*>/g)) {
+      if (/hreflang=/.test(tag)) continue;
+      assert.ok(href.startsWith(`/${lang}/`), `${rel}: enlace fuera de su idioma ${href}`);
+    }
+  }
+});
+
+test("el sitemap declara alternativas hreflang", () => {
+  const sitemap = readFileSync(join(SITE, "sitemap.xml"), "utf8");
+  assert.match(sitemap, /xmlns:xhtml="http:\/\/www.w3.org\/1999\/xhtml"/);
+  const n = (sitemap.match(/<xhtml:link rel="alternate" hreflang="x-default"/g) || []).length;
+  assert.ok(n > 200, `solo ${n} URLs con alternativas`);
+});
+
+test("cada idioma tiene su índice de búsqueda con sus artículos", () => {
+  for (const l of LANGS) {
+    const idx = JSON.parse(readFileSync(join(SITE, l === "es" ? "search-index.json" : `${l}/search-index.json`), "utf8"));
+    assert.ok(idx.length >= 30, `${l}: ${idx.length} entradas`);
+    for (const e of idx) assert.equal(langOf(e.url), l, `${l}: el índice incluye ${e.url}`);
+  }
+});
+
+test("cada redirección de _redirects apunta a una página existente", () => {
+  const lines = readFileSync(join(SITE, "_redirects"), "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+  for (const line of lines) {
+    const [from, to, code] = line.trim().split(/\s+/);
+    assert.equal(code, "301", `${from}: código ${code}`);
+    const target = to.endsWith("/") ? join(SITE, to, "index.html") : join(SITE, to);
+    assert.ok(existsSync(target), `${from} → ${to} no existe`);
+  }
+});
+
+test("llms.txt resume el sitio con enlaces válidos en los 6 idiomas", () => {
+  const txt = readFileSync(join(SITE, "llms.txt"), "utf8");
+  assert.match(txt, /^# Boho Chic/);
+  for (const [, url] of txt.matchAll(/\]\((https:\/\/boho-chic\.net[^)]*)\)/g)) {
+    assert.ok(byUrl.has(url), `llms.txt enlaza a ${url}, que no existe`);
+  }
+  for (const l of LANGS) assert.ok(txt.includes(`## `), "faltan secciones");
 });

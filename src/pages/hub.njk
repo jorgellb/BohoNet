@@ -1,0 +1,18 @@
+---
+layout: hub.njk
+pagination: { data: hubPages, size: 1, alias: hp, addAllPagesToCollections: true }
+permalink: "{{ hp.lang | route('hub', hp.cat) }}"
+pageId: hub
+schemaType: CollectionPage
+eleventyComputed:
+  lang: "{{ hp.lang }}"
+  pageParam: "{{ hp.cat }}"
+  motif: "{{ site.categoryMotifs[hp.cat] }}"
+  title: "{{ i18n[hp.lang].categories[hp.cat].title }}"
+  heading: "{{ i18n[hp.lang].categories[hp.cat].heading }}"
+  navLabel: "{{ i18n[hp.lang].categories[hp.cat].label }}"
+  eyebrow: "{{ i18n[hp.lang].categories[hp.cat].eyebrow }}"
+  description: "{{ i18n[hp.lang].categories[hp.cat].description }}"
+---
+{%- for p in i18n[lang].categories[pageParam].intro %}<p>{{ p }}</p>{% endfor %}
+{%- if pageParam == "styles" %}<p><a class="btn btn-sun" href="{{ lang | route('quiz') }}">{{ i18n[lang].quiz.heading }}</a></p>{% endif %}

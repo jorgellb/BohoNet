@@ -3,8 +3,17 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="utf-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- for item in collections.all %}{% if item.url and item.url.endsWith("/") and not item.data.noindex %}
-  <url><loc>{{ item.url | abs }}</loc><lastmod>{{ (item.data.updated or item.date) | dateIso }}</lastmod></url>
+{%- set alts = { isArticle: item.data.isArticle, translationKey: item.data.translationKey, pageId: item.data.pageId, pageParam: item.data.pageParam } | alternates %}
+  <url>
+    <loc>{{ item.url | abs }}</loc>
+    <lastmod>{{ (item.data.updated or item.date) | dateIso }}</lastmod>
+    {%- if alts.length > 1 %}{% for a in alts %}
+    <xhtml:link rel="alternate" hreflang="{{ hreflangCodes[a.lang] }}" href="{{ a.url | abs }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ alts | xDefault | abs }}"/>
+    {%- endif %}
+  </url>
 {%- endif %}{% endfor %}
 </urlset>

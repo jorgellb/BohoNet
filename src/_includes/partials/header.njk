@@ -1,16 +1,41 @@
+{%- set navItems = [
+  { label: t.nav.fashion, url: lang | route("hub", "fashion") },
+  { label: t.nav.home, url: lang | route("hub", "home") },
+  { label: t.nav.styles, url: lang | route("hub", "styles") },
+  { label: t.nav.quiz, url: lang | route("quiz") },
+  { label: t.nav.glossary, url: lang | route("glossary") }
+] -%}
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="{{ site.name }}, ir al inicio">
+    <a class="brand" href="{{ lang | langHome }}" aria-label="{{ site.name }}, {{ t.a11y.goHome }}">
       <span class="brand-hang" aria-hidden="true">{% motif "atrapasuenos", "brand-dc" %}</span>
       <span class="brand-word">boho<span class="brand-dot">·</span>chic</span>
     </a>
-    <nav class="site-nav" aria-label="Principal">
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">{{ t.nav.menu }}</span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.a11y.mainNav }}">
       <ul>
-        {%- for item in site.nav %}
+        {%- for item in navItems %}
         <li><a href="{{ item.url }}"{% if page.url.startsWith(item.url) %} aria-current="{{ 'page' if page.url == item.url else 'true' }}"{% endif %}>{{ item.label }}</a></li>
         {%- endfor %}
-        <li><a class="nav-search" href="/buscar/" aria-label="Buscar en el sitio"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a></li>
       </ul>
     </nav>
+    <div class="header-tools">
+      <a class="icon-btn" href="{{ lang | route('search') }}" aria-label="{{ t.nav.search }}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      <button class="icon-btn theme-btn" type="button" aria-label="{{ t.nav.themeToggle }}" aria-pressed="false">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+      </button>
+      <details class="lang-switch">
+        <summary aria-label="{{ t.nav.language }}: {{ t.langName }}"><span aria-hidden="true">{{ lang | upper }}</span></summary>
+        <ul>
+          {%- for l in langs %}
+          {%- set altUrl = (alts | selectattr("lang", "equalto", l) | first).url if alts.length else null %}
+          <li><a href="{{ altUrl or (l | langHome) }}" hreflang="{{ hreflangCodes[l] }}" lang="{{ hreflangCodes[l] }}"{% if l == lang %} aria-current="true"{% endif %}>{{ i18n[l].langName if i18n[l] else l }}</a></li>
+          {%- endfor %}
+        </ul>
+      </details>
+    </div>
   </div>
 </header>

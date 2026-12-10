@@ -1,0 +1,37 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('glossary') }}"
+pageId: glossary
+motif: macrame
+pageClass: page-glossary
+eleventyComputed:
+  title: "{{ i18n[lang].glossary.title }}"
+  heading: "{{ i18n[lang].glossary.heading }}"
+  navLabel: "{{ i18n[lang].glossary.heading }}"
+  eyebrow: "{{ i18n[lang].glossary.eyebrow }}"
+  description: "{{ i18n[lang].glossary.description }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set groups = (glossary[lang] or glossary.es) | groupByLetter(lang) -%}
+<div class="gl-filter" data-glossary-filter hidden>
+  <label for="gl-q">{{ t.glossary.filter }}</label>
+  <input id="gl-q" type="search" placeholder="{{ t.glossary.filterPlaceholder }}" autocomplete="off">
+  <p class="gl-empty" hidden>{{ t.glossary.noResults }}</p>
+</div>
+<nav class="letters" aria-label="{{ t.glossary.letters }}">
+  {%- for g in groups %}<a href="#letter-{{ g.letter | lower }}">{{ g.letter }}</a>{% endfor %}
+</nav>
+{%- for g in groups %}
+<section class="gl-group">
+<h2 id="letter-{{ g.letter | lower }}" class="letter-head">{{ g.letter }}</h2>
+<dl class="glossary">
+  {%- for term in g.items %}
+  <div id="{{ term.id }}" class="gl-term">
+    <dt>{{ term.term }}</dt>
+    <dd>{{ term.definition }}{% if term.related %} <a href="{{ term.related | linkTo(lang) }}">{{ t.glossary.more }} {{ term.term | lower }}</a>{% endif %}</dd>
+  </div>
+  {%- endfor %}
+</dl>
+</section>
+{%- endfor %}

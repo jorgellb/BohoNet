@@ -1,8 +1,13 @@
 ---
 layout: base.njk
 ---
-{%- set items = topic.items if topic else collections[listCollection] -%}
-{%- set cat = site.categories[category] -%}
+{%- set t = i18n[lang] -%}
+{%- if pageId == "hub" -%}
+{%- set hubItems = collections.articles | inLang(lang) | inCategory(pageParam) -%}
+{%- set hubTopics = collections.topicPages | topicsFor(lang, pageParam) -%}
+{%- else -%}
+{%- set hubItems = (collections.topicPages | findTopic(lang, pageParam)).items -%}
+{%- endif -%}
 <section class="hub-head wrap">
   {% include "partials/breadcrumbs.njk" %}
   <div class="hub-intro">
@@ -11,17 +16,17 @@ layout: base.njk
       <h1>{{ heading or title }}</h1>
       <div class="lead-block">{{ content | safe }}</div>
     </div>
-    <div class="hub-art" style="{{ motif | motifBg }}">{% motif motif %}</div>
+    <div class="hub-art" style="{{ motif | motifBg }}" data-tilt>{% motif motif %}</div>
   </div>
-  {%- if topicList %}
-  <ul class="chips" aria-label="Temas de {{ cat.label }}">
-    {%- for t in collections.topics %}{% if t.slug in topicList %}<li><a href="/temas/{{ t.slug }}/">{{ t.label }} <span>{{ t.items.length }}</span></a></li>{% endif %}{% endfor %}
+  {%- if hubTopics and hubTopics.length %}
+  <ul class="chips" aria-label="{{ t.a11y.topics }}">
+    {%- for tp in hubTopics %}<li><a href="{{ lang | route('topic', tp.slug) }}">{{ tp.label }} <span>{{ tp.items.length }}</span></a></li>{% endfor %}
   </ul>
   {%- endif %}
 </section>
-<section class="wrap hub-list" aria-label="Artículos">
+<section class="wrap hub-list" aria-label="{{ heading or title }}">
   <div class="grid grid-3">
     {%- set headingLevel = 2 %}
-    {%- for item in items %}{% include "partials/card.njk" %}{% endfor %}
+    {%- for item in hubItems %}{% include "partials/card.njk" %}{% endfor %}
   </div>
 </section>

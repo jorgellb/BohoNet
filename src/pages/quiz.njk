@@ -1,0 +1,55 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('quiz') }}"
+pageId: quiz
+motif: luna
+pageClass: page-quiz
+eleventyComputed:
+  title: "{{ i18n[lang].quiz.title }}"
+  heading: "{{ i18n[lang].quiz.heading }}"
+  navLabel: "{{ i18n[lang].quiz.heading }}"
+  eyebrow: "{{ i18n[lang].quiz.eyebrow }}"
+  description: "{{ i18n[lang].quiz.description }}"
+  lead: "{{ i18n[lang].quiz.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set results = collections.articles | quizResults(lang) -%}
+<div class="quiz" data-quiz hidden>
+  <div class="quiz-stage" aria-live="polite">
+    <div class="quiz-start">
+      <div class="quiz-orb" aria-hidden="true">{% motif "atrapasuenos" %}</div>
+      <button class="btn btn-sun" type="button" data-quiz-start>{{ t.quiz.start }}</button>
+    </div>
+    {%- for q in t.quiz.questions %}
+    <fieldset class="quiz-q" data-q="{{ loop.index0 }}" hidden>
+      <legend><span class="quiz-count">{{ t.quiz.progress | fmt({ i: loop.index, n: t.quiz.questions.length }) }}</span>{{ q.q }}</legend>
+      <div class="quiz-answers">
+        {%- for a in q.a %}
+        <button type="button" class="quiz-a" data-style="{{ loop.index0 }}">{{ a }}</button>
+        {%- endfor %}
+      </div>
+      {%- if not loop.first %}<button type="button" class="quiz-back" data-quiz-back>← {{ t.quiz.back }}</button>{% endif %}
+    </fieldset>
+    {%- endfor %}
+    {%- for r in results %}
+    <section class="quiz-result" data-result="{{ loop.index0 }}" hidden tabindex="-1" aria-labelledby="qr-{{ loop.index0 }}">
+      <div class="quiz-result-art" style="{{ r.motif | motifBg }}">{% motif r.motif %}</div>
+      <div>
+        <p class="tag-hand">{{ t.quiz.resultEyebrow }}</p>
+        <h2 id="qr-{{ loop.index0 }}">{{ r.title }}</h2>
+        <p>{{ r.description }}</p>
+        <p class="ctas"><a class="btn btn-sun" href="{{ r.url }}">{{ t.quiz.readGuide }}</a> <button type="button" class="btn btn-ghost" data-quiz-restart>{{ t.quiz.restart }}</button></p>
+        <p class="quiz-also" data-also></p>
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+  <div class="quiz-progress" aria-hidden="true"><span></span></div>
+  <script type="application/json" data-quiz-data>{{ { also: t.quiz.alsoLike, results: results } | json | safe }}</script>
+</div>
+<noscript><p>{{ t.quiz.noscript }}</p></noscript>
+<h2 class="quiz-all-h">{{ t.categories.styles.heading }}</h2>
+<ul class="quiz-all">
+  {%- for r in results %}<li><a href="{{ r.url }}">{{ r.title }}</a></li>{% endfor %}
+</ul>

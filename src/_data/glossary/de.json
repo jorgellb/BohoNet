@@ -1,0 +1,224 @@
+[
+  {
+    "id": "dosel",
+    "term": "Baldachin",
+    "definition": "Konstruktion oder Stoff, die über einem Bett oder einer Ecke aufgehängt wird, um einen intimeren Raum zu schaffen. In der Boho-Einrichtung wird er mit leichten Stoffen wie Baumwolle, Leinen oder Gaze verwendet.",
+    "related": "dormitorio-boho-chic"
+  },
+  {
+    "id": "batik",
+    "term": "Batik",
+    "definition": "Reservierfärbetechnik, bei der vor dem Eintauchen in die Farbe Wachs auf den Stoff aufgetragen wird, typisch für Südostasien. Sie ergibt unregelmäßige Muster in intensiven Farben.",
+    "related": null
+  },
+  {
+    "id": "blusa-campesina",
+    "term": "Bauernbluse",
+    "definition": "Bluse mit weitem, oft elastischem oder mit Kordel gerafftem Ausschnitt und voluminösen Ärmeln, häufig mit Stickereien verziert. Sie ist eines der bekanntesten Kleidungsstücke des Boho Chic.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "alfombra-bereber",
+    "term": "Berberteppich",
+    "definition": "Von berberischen Gemeinschaften in Nordafrika, vor allem in Marokko, von Hand gewebter Teppich. Er besteht meist aus Wolle, hat Naturtöne und geometrische Muster und bringt Wärme und Textur in Wohn- und Schlafzimmer.",
+    "related": "salon-boho-chic"
+  },
+  {
+    "id": "bohemio",
+    "term": "Bohemien",
+    "definition": "Im 19. Jahrhundert die Bezeichnung für die Pariser Künstler und Schriftsteller, die abseits der bürgerlichen Konventionen lebten. Sie gaben einer freien Lebens- und Kleidungsweise ihren Namen, und von ihnen stammt die Abkürzung „Boho“.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "boho-chic",
+    "term": "Boho Chic",
+    "definition": "Stil, der die Freiheit der Boheme-Ästhetik mit einem gepflegten, zeitgemäßen Finish verbindet. Erkennbar ist er an fließenden Silhouetten, Naturmaterialien, Erdtönen und handwerklichen Details, in der Mode ebenso wie in der Einrichtung.",
+    "related": "que-es-el-estilo-boho-chic"
+  },
+  {
+    "id": "crochet",
+    "term": "Crochet",
+    "definition": "Textiltechnik mit der Häkelnadel, die durchbrochene oder dichte Maschen bildet. Im Boho-Stil kommt sie bei Kleidern, Tops, Taschen und Westen vor und gibt ihnen eine handwerkliche, sommerliche Note.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "fedora",
+    "term": "Fedora",
+    "definition": "Filzhut mit flexibler Krempe und in Längsrichtung eingedrückter Krone. Im Boho-Stil wird er vor allem im Herbst und Winter getragen, oft mit Band oder Flechtborte.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "flecos",
+    "term": "Fransen",
+    "definition": "Streifen aus Leder, Stoff oder Garn, die von einem Kleidungsstück oder Accessoire herabhängen. Sie sind ein typisches Element des Stils bei Westen, Taschen, Stiefeln und Tüchern und wirken am besten an nur einem Teil des Outfits.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "gasa",
+    "term": "Gaze",
+    "definition": "Leichtes, feines und halbtransparentes Gewebe, das aus Seide, Baumwolle oder Kunstfasern bestehen kann. Es fällt sehr bewegt und wird deshalb für Kleider, Kimonos und fließende Blusen verwendet.",
+    "related": "vestidos-boho-chic"
+  },
+  {
+    "id": "planta-colgante",
+    "term": "Hängepflanze",
+    "definition": "Pflanze, deren Triebe kaskadenartig herabfallen, wie die Efeutute oder die Grünlilie, und die mit Halterungen aus Makramee oder in Körben aufgehängt wird. Sie ist ein klassisches Mittel, um einem Raum Grün zu geben, ohne Bodenfläche zu belegen.",
+    "related": "plantas-decoracion-boho"
+  },
+  {
+    "id": "hippie",
+    "term": "Hippie",
+    "definition": "Person, die zur in den 60er Jahren entstandenen Gegenkulturbewegung gehört, vor allem in den USA. Ihre Kleidung mit Fransen, Blumenmustern, Tie-Dye und handgemachtem Schmuck ist eine der Grundlagen des Boho-Stils.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "ikat",
+    "term": "Ikat",
+    "definition": "Färbetechnik, bei der die Fäden vor dem Weben abgebunden und gefärbt werden, was Muster mit verschwommenen Konturen ergibt. Sie findet sich in Textiltraditionen Asiens, Afrikas und Amerikas.",
+    "related": null
+  },
+  {
+    "id": "yute",
+    "term": "Jute",
+    "definition": "Raue, widerstandsfähige Pflanzenfaser in goldener Farbe, aus der Seile, Teppiche und Säcke hergestellt werden. Im Boho-Stil kommt sie bei Teppichen, Tischläufern und Körben zum Einsatz.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "caftan",
+    "term": "Kaftan",
+    "definition": "Langes, weites Obergewand, vorne offen oder geschlossen, orientalischen Ursprungs und in Nordafrika weit verbreitet. In den 60er und 70er Jahren wurde er im Westen als von der Boheme inspiriertes Kleidungsstück beliebt.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "kilim",
+    "term": "Kelim",
+    "definition": "Flachgewebe ohne Flor, türkischen Ursprungs und aus benachbarten Regionen, mit geometrischen Motiven und lebhaften Farben. Es wird als Teppich, Wandbehang oder Kissenbezug verwendet.",
+    "related": "salon-boho-chic"
+  },
+  {
+    "id": "kimono",
+    "term": "Kimono",
+    "definition": "Traditionelles japanisches Kleidungsstück mit weiten Ärmeln und überkreuztem Verschluss. In der westlichen Mode bezeichnet man so eine leichte, vorne offene Überjacke, die über Kleidern oder T-Shirts getragen wird.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "lino",
+    "term": "Leinen",
+    "definition": "Pflanzenfaser aus der Flachspflanze, die ein kühles, widerstandsfähiges und leicht knitterndes Gewebe ergibt. Es wird häufig für Sommerkleidung und Heimtextilien in natürlicher Optik verwendet.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "macrame",
+    "term": "Makramee",
+    "definition": "Handwerkliche Knüpftechnik mit Schnüren, ganz ohne Nadeln und Webstuhl, für Wandbehänge, Blumenampeln und Accessoires. Es ist eines der Dekoelemente, die am stärksten mit dem Boho-Stil verbunden werden.",
+    "related": "macrame-diy-principiantes"
+  },
+  {
+    "id": "paisley",
+    "term": "Paisley",
+    "definition": "Muster mit Motiven in Form eines gekrümmten Tropfens, persischen und indischen Ursprungs. Sein Name stammt vom schottischen Ort Paisley, wo Stoffe mit diesem Design gefertigt wurden.",
+    "related": null
+  },
+  {
+    "id": "palazzo",
+    "term": "Palazzo-Hose",
+    "definition": "Hose mit sehr weitem Bein und fließendem Fall, die an der Hüfte ansetzt. Man trägt sie mit eng anliegenden oder in die Hose gesteckten Blusen, um das Volumen auszugleichen.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "pampa",
+    "term": "Pampasgras",
+    "definition": "Ziergras mit großen Federbüschen aus Südamerika, das frisch oder getrocknet verwendet wird. Es bringt Höhe und einen naturweißen bis goldenen Ton in Vasen und Brautsträuße.",
+    "related": "plantas-decoracion-boho"
+  },
+  {
+    "id": "panama",
+    "term": "Panamahut",
+    "definition": "Strohhut aus Toquilla-Stroh, trotz seines Namens in Ecuador von Hand geflochten. Er ist leicht, hat eine mittlere oder breite Krempe und wird im Frühling und Sommer viel getragen.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "silla-pavo-real",
+    "term": "Pfauenstuhl",
+    "definition": "Stuhl aus Rattan oder Weide mit sehr hoher, fächerförmiger Rückenlehne, die an einen Thron erinnert. Er ist ein sehr bekanntes Dekostück in Leseecken und auf Boho-Terrassen.",
+    "related": "terraza-boho-chic"
+  },
+  {
+    "id": "poncho",
+    "term": "Poncho",
+    "definition": "Überwurf in Form eines Stoffstücks mit einer Öffnung in der Mitte für den Kopf, ursprünglich aus Amerika. In der Boho-Mode trägt man ihn über feinen Pullovern, mit Jeans oder geraden Hosen.",
+    "related": "boho-chic-invierno"
+  },
+  {
+    "id": "puf",
+    "term": "Pouf",
+    "definition": "Niedriger, weicher Sitz ohne Rückenlehne, der aus Leder, Stoff oder geflochtenem Material bestehen kann. Er dient in Boho-Wohnzimmern als zusätzlicher Sitz oder Fußhocker.",
+    "related": "salon-boho-chic"
+  },
+  {
+    "id": "prerrafaelita",
+    "term": "Präraffaelitisch",
+    "definition": "Bezogen auf die Präraffaeliten-Bruderschaft, eine 1848 gegründete Gruppe britischer Maler. Ihre Porträts von Frauen in weiten Kleidern und mit offenem Haar prägten die Idee einer freieren, künstlerischeren Kleidung.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "ratan",
+    "term": "Rattan",
+    "definition": "Kletterpalme aus Südostasien, deren biegsame, widerstandsfähige Stängel zur Herstellung von Möbeln und Körben dienen. Sie wird oft mit Weide verwechselt, ist aber eine andere Faser.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "encaje",
+    "term": "Spitze",
+    "definition": "Durchbrochenes Gewebe mit dekorativen Motiven, von Hand oder maschinell gefertigt. Sie ist besonders typisch für Boho-Brautkleider und romantische Details an Blusen und Kleidern.",
+    "related": "vestidos-boho-chic"
+  },
+  {
+    "id": "suzani",
+    "term": "Suzani",
+    "definition": "Bestickte Textilie aus Zentralasien mit großen Blumen- und Kreismotiven auf Baumwolle oder Seide. Sie wird als Tagesdecke, Wandbehang oder Kissenbezug verwendet.",
+    "related": "dormitorio-boho-chic"
+  },
+  {
+    "id": "terracota",
+    "term": "Terrakotta",
+    "definition": "Orangebrauner Farbton, der an gebrannten Ton erinnert; der Begriff stammt aus dem Italienischen und bedeutet „gebrannte Erde“. Er ist eine der Grundfarben der Boho-Palette, in der Mode ebenso wie in der Einrichtung.",
+    "related": "paleta-colores-boho"
+  },
+  {
+    "id": "tie-dye",
+    "term": "Tie-Dye",
+    "definition": "Färbetechnik, bei der Bereiche des Stoffes vor dem Auftragen der Farbe abgebunden oder gefaltet werden, was Muster aus Kreisen oder Spiralen erzeugt. Sie wird mit der Hippie-Ästhetik der 60er Jahre verbunden.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "atrapasuenos",
+    "term": "Traumfänger",
+    "definition": "Ring aus Zweigen mit einem gewebten Netz in der Mitte, geschmückt mit Federn und Perlen, ursprünglich aus der Kultur der Ojibwe. Heute dient er vor allem als Dekoobjekt in Schlafzimmern und bei Feiern.",
+    "related": "decoracion-boho-chic-guia"
+  },
+  {
+    "id": "turquesa",
+    "term": "Türkis",
+    "definition": "Blaugrüner Stein, der in handwerklichem Silberschmuck sehr präsent ist. Er ist der Edelstein, der am stärksten mit dem Boho-Stil verbunden wird, und kommt auf Erdtönen und Weiß besonders gut zur Geltung.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "tapiz",
+    "term": "Wandteppich",
+    "definition": "Dekoratives Textil, das an der Wand hängt und von Hand gewebt oder geknüpft ist. In der Boho-Einrichtung entstehen sie mit Techniken wie Makramee oder Webrahmen.",
+    "related": "macrame-diy-principiantes"
+  },
+  {
+    "id": "mimbre",
+    "term": "Weide",
+    "definition": "Biegsame Faser aus den Ruten der Korbweide, einer Weidenart, die zu Körben, Möbeln und Lampen geflochten wird. Sie bringt warme Textur und eine handwerkliche Optik.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "ante",
+    "term": "Wildleder",
+    "definition": "Gegerbte Haut mit samtiger Oberfläche und weichem Griff. Es ist typisch für Westen, Stiefeletten und Taschen mit Fransen und sollte mit einem speziellen Spray vor Feuchtigkeit geschützt werden.",
+    "related": "prendas-esenciales-boho-chic"
+  }
+]

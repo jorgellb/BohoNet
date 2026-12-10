@@ -1,5 +1,5 @@
 {%- if breadcrumbs.length > 1 %}
-<nav class="crumbs" aria-label="Ruta de navegación">
+<nav class="crumbs" aria-label="{{ t.a11y.breadcrumb }}">
   <ol>
     {%- for b in breadcrumbs %}
     <li>{% if loop.last %}<span aria-current="page">{{ b.label }}</span>{% else %}<a href="{{ b.url }}">{{ b.label }}</a>{% endif %}</li>

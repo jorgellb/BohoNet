@@ -1,0 +1,224 @@
+[
+  {
+    "id": "batik",
+    "term": "Batik",
+    "definition": "A wax-resist dyeing technique in which wax is applied to the fabric before it is dipped in dye, typical of Southeast Asia. It produces irregular, vividly colored prints.",
+    "related": null
+  },
+  {
+    "id": "alfombra-bereber",
+    "term": "Berber rug",
+    "definition": "A rug hand-woven by Berber communities of North Africa, above all in Morocco. It is usually made of wool, in natural tones with geometric patterns, and adds warmth and texture to living rooms and bedrooms.",
+    "related": "salon-boho-chic"
+  },
+  {
+    "id": "bohemio",
+    "term": "Bohemian",
+    "definition": "In the 19th century, a term for the Parisian artists and writers who lived outside bourgeois conventions. It gave its name to a free way of living and dressing, and the abbreviation “boho” comes from it.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "boho-chic",
+    "term": "Boho chic",
+    "definition": "A style that combines the freedom of bohemian aesthetics with a polished, contemporary finish. It is recognized by flowing silhouettes, natural materials, earth tones and handcrafted details, in both fashion and decor.",
+    "related": "que-es-el-estilo-boho-chic"
+  },
+  {
+    "id": "caftan",
+    "term": "Caftan",
+    "definition": "A long, loose tunic, open or closed at the front, of Eastern origin and widespread across North Africa. It became popular in the West in the 1960s and 70s as a bohemian-inspired garment.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "dosel",
+    "term": "Canopy",
+    "definition": "A frame or fabric hung over a bed or a corner to create a more intimate space. In boho decor it is used with light fabrics such as cotton, linen or gauze.",
+    "related": "dormitorio-boho-chic"
+  },
+  {
+    "id": "gasa",
+    "term": "Chiffon",
+    "definition": "A light, fine, semi-sheer fabric that can be made of silk, cotton or synthetic fibers. It drapes with a lot of movement, so it is used in dresses, kimonos and flowing blouses.",
+    "related": "vestidos-boho-chic"
+  },
+  {
+    "id": "crochet",
+    "term": "Crochet",
+    "definition": "A technique of making fabric with a hook that forms openwork or dense stitches. In boho it is used in dresses, tops, bags and vests, with a handmade, summery feel.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "atrapasuenos",
+    "term": "Dream catcher",
+    "definition": "A hoop of branches with a woven web in the center, decorated with feathers and beads, originating in Ojibwe culture. Today it is used mostly as a decorative object in bedrooms and at celebrations.",
+    "related": "decoracion-boho-chic-guia"
+  },
+  {
+    "id": "fedora",
+    "term": "Fedora",
+    "definition": "A felt hat with a flexible brim and a crown creased lengthwise. In boho it is worn mostly in fall and winter, often with a band or a braided trim.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "flecos",
+    "term": "Fringe",
+    "definition": "Strips of leather, fabric or thread that hang from a garment or accessory. It is a typical element of the style on vests, bags, boots and shawls, and works best on a single piece of the outfit.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "planta-colgante",
+    "term": "Hanging plant",
+    "definition": "A plant whose stems cascade downward, such as pothos or spider plant, hung from macrame holders or baskets. It is a classic way to add greenery to a space without taking up floor area.",
+    "related": "plantas-decoracion-boho"
+  },
+  {
+    "id": "hippie",
+    "term": "Hippie",
+    "definition": "A person associated with the countercultural movement that emerged in the 1960s, especially in the United States. Their way of dressing, with fringe, floral prints, tie-dye and handmade jewelry, is one of the foundations of boho.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "ikat",
+    "term": "Ikat",
+    "definition": "A dyeing technique in which threads are tied and dyed before the fabric is woven, producing patterns with soft, blurred edges. It is found in textile traditions across Asia, Africa and the Americas.",
+    "related": null
+  },
+  {
+    "id": "yute",
+    "term": "Jute",
+    "definition": "A rough, strong, golden plant fiber used to make ropes, rugs and sacks. In boho it is used in rugs, table runners and baskets.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "kilim",
+    "term": "Kilim",
+    "definition": "A flat-woven, pileless textile from Turkey and neighboring regions, with geometric motifs and bright colors. It is used as a rug, a wall hanging or a cushion cover.",
+    "related": "salon-boho-chic"
+  },
+  {
+    "id": "kimono",
+    "term": "Kimono",
+    "definition": "A traditional Japanese garment with wide sleeves and a wrap closure. In Western fashion the name is used for a light, open-front layer worn over dresses or tees.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "encaje",
+    "term": "Lace",
+    "definition": "An openwork fabric with decorative motifs, made by hand or machine. It is very characteristic of boho wedding dresses and of romantic details on blouses and dresses.",
+    "related": "vestidos-boho-chic"
+  },
+  {
+    "id": "lino",
+    "term": "Linen",
+    "definition": "A plant fiber obtained from the flax plant that makes a cool, strong fabric that tends to wrinkle. It is widely used in summer clothing and in natural-looking home textiles.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "macrame",
+    "term": "Macrame",
+    "definition": "A handcraft technique of knotting cords, with no needles or loom, to create wall hangings, plant hangers and accessories. It is one of the decorative elements most identified with boho.",
+    "related": "macrame-diy-principiantes"
+  },
+  {
+    "id": "paisley",
+    "term": "Paisley",
+    "definition": "A print of curved teardrop-shaped motifs, of Persian and Indian origin. Its name comes from the Scottish town of Paisley, where fabrics with this design were manufactured.",
+    "related": null
+  },
+  {
+    "id": "palazzo",
+    "term": "Palazzo pants",
+    "definition": "Very wide-legged trousers with a fluid drape, starting from the hip. They are worn with fitted or tucked-in tops to balance the volume.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "pampa",
+    "term": "Pampas grass",
+    "definition": "An ornamental grass with large plumes, native to South America, used fresh or dried. It adds height and a raw, golden tone in vases and wedding bouquets.",
+    "related": "plantas-decoracion-boho"
+  },
+  {
+    "id": "panama",
+    "term": "Panama hat",
+    "definition": "A hat of toquilla straw, handwoven in Ecuador despite its name. It is lightweight, with a medium or wide brim, and widely worn in spring and summer.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "silla-pavo-real",
+    "term": "Peacock chair",
+    "definition": "A rattan or wicker chair with a very tall, fan-shaped back, like a throne. It is a very recognizable decorative piece in boho reading nooks and patios.",
+    "related": "terraza-boho-chic"
+  },
+  {
+    "id": "blusa-campesina",
+    "term": "Peasant blouse",
+    "definition": "A blouse with a wide neckline, often elasticated or drawstring, and full sleeves, frequently decorated with embroidery. It is one of the most recognizable garments of boho chic.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "poncho",
+    "term": "Poncho",
+    "definition": "An outer garment made from a single piece of fabric with a central opening for the head, originating in the Americas. In boho fashion it is worn over thin sweaters, with jeans or straight pants.",
+    "related": "boho-chic-invierno"
+  },
+  {
+    "id": "puf",
+    "term": "Pouf",
+    "definition": "A low, soft seat with no back, which can be made of leather, fabric or woven material. It serves as extra seating or a footrest in boho living rooms.",
+    "related": "salon-boho-chic"
+  },
+  {
+    "id": "prerrafaelita",
+    "term": "Pre-Raphaelite",
+    "definition": "Relating to the Pre-Raphaelite Brotherhood, a group of British painters founded in 1848. Their portraits of women in flowing dresses with loose hair influenced the idea of freer, more artistic clothing.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "ratan",
+    "term": "Rattan",
+    "definition": "A climbing palm from Southeast Asia whose flexible, strong stems are used to make furniture and baskets. It is often confused with wicker, though it is a different fiber.",
+    "related": "materiales-naturales-boho"
+  },
+  {
+    "id": "ante",
+    "term": "Suede",
+    "definition": "Tanned leather with a velvety surface and a soft feel. It is common in vests, ankle boots and fringed bags, and it should be protected from moisture with a dedicated suede spray.",
+    "related": "prendas-esenciales-boho-chic"
+  },
+  {
+    "id": "suzani",
+    "term": "Suzani",
+    "definition": "An embroidered textile from Central Asia, with large floral and circular motifs on cotton or silk. It is used as a bedspread, a wall hanging or a cushion cover.",
+    "related": "dormitorio-boho-chic"
+  },
+  {
+    "id": "terracota",
+    "term": "Terracotta",
+    "definition": "A brownish-orange tone reminiscent of baked clay; the term comes from Italian and means “baked earth.” It is one of the base colors of the boho palette, in clothing and in decor.",
+    "related": "paleta-colores-boho"
+  },
+  {
+    "id": "tie-dye",
+    "term": "Tie-dye",
+    "definition": "A dyeing technique in which areas of the fabric are tied or folded before the dye is applied, creating circular or spiral patterns. It is associated with the hippie aesthetic of the 1960s.",
+    "related": "historia-moda-boho"
+  },
+  {
+    "id": "turquesa",
+    "term": "Turquoise",
+    "definition": "A blue-green stone very present in handcrafted silver jewelry. It is the gem most identified with boho style and stands out against earth tones and whites.",
+    "related": "accesorios-boho-chic"
+  },
+  {
+    "id": "tapiz",
+    "term": "Wall hanging",
+    "definition": "A decorative textile hung on the wall, woven or knotted by hand. In boho decor they are made with techniques such as macrame or loom weaving.",
+    "related": "macrame-diy-principiantes"
+  },
+  {
+    "id": "mimbre",
+    "term": "Wicker",
+    "definition": "A flexible fiber obtained from the shoots of the osier, a type of willow, which is woven to make baskets, furniture and lamps. It adds warm texture and a handcrafted look.",
+    "related": "materiales-naturales-boho"
+  }
+]

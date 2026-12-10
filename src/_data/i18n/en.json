@@ -1,0 +1,385 @@
+{
+  "langName": "English",
+  "locale": "en_US",
+  "intl": "en-US",
+  "siteTagline": "Fashion and home with a nomad soul",
+  "siteDescription": "Boho chic style guides for dressing and decorating: clothing, accessories, styles, colors, natural materials, macramé and plants, explained calmly and in detail.",
+  "editorial": "Boho Chic Editorial Team",
+  "nav": {
+    "fashion": "Fashion",
+    "home": "Home",
+    "styles": "Styles",
+    "glossary": "Glossary",
+    "about": "About us",
+    "search": "Search the site",
+    "quiz": "Style quiz",
+    "palette": "Palettes",
+    "menu": "Menu",
+    "language": "Language",
+    "themeToggle": "Switch between sunset and starry night"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "goHome": "go to homepage",
+    "breadcrumb": "Breadcrumb",
+    "topics": "Topics",
+    "table": "Table",
+    "mainNav": "Main",
+    "progress": "Reading progress"
+  },
+  "categories": {
+    "fashion": {
+      "label": "Fashion",
+      "eyebrow": "Dress with a bohemian soul",
+      "heading": "Boho chic fashion",
+      "title": "Boho chic fashion: guides to dressing in bohemian style",
+      "description": "Essential boho chic clothing, dresses, kimonos, accessories and jewelry. Learn to wear bohemian style in every season and for every occasion, even a wedding.",
+      "intro": [
+        "Boho chic clothing favors drape over rigid tailoring, natural fabrics over synthetic ones and pieces with a story over seasonal trends. Here you will find practical guides to building a bohemian wardrobe you will actually wear.",
+        "Which pieces form the foundation, how to choose a dress for your silhouette, which accessories make the difference, how to wear boho to the office or a festival, and how to keep the style going when the cold arrives."
+      ]
+    },
+    "home": {
+      "label": "Home",
+      "eyebrow": "Layered, calm homes",
+      "heading": "Boho chic home",
+      "title": "Boho chic decor: ideas for your bohemian home",
+      "description": "Boho chic decor ideas for the living room, bedroom, kitchen, bathroom and patio: colors, natural materials, plants, warm light and handmade projects.",
+      "intro": [
+        "Decorating in a boho chic way is all about layering: rugs on top of rugs, cushions in different fabrics, plants at several heights and handmade objects that tell you where they come from.",
+        "These guides help you do it without the house looking like a storage room: how to choose a palette, which materials stand up to daily use, how to light a room and how to make your own macramé pieces."
+      ]
+    },
+    "styles": {
+      "label": "Styles",
+      "eyebrow": "Find your version",
+      "heading": "Boho styles",
+      "title": "Boho styles: minimalist, Scandi, glam, tropical and more",
+      "description": "Discover the boho style variations: minimalist, Scandinavian, glam, tropical, 70s vintage and Mediterranean. Key features, palettes and how to apply each one.",
+      "intro": [
+        "Boho is not a single style but a family. There are bohemian homes that are almost bare and others full of velvet; wardrobes of white linen and others of mustard corduroy.",
+        "Each guide explains the key features of one variation, its palette, how to bring it into your home and your wardrobe, and how it differs from its neighbors. If you don't know where to start, take the quiz."
+      ]
+    }
+  },
+  "home": {
+    "title": "Boho chic: fashion and home with a nomad soul",
+    "seoTitle": "Boho Chic: Bohemian Fashion and Decor Style Guides | Boho Chic",
+    "description": "Everything about boho chic style: how to dress and decorate with a bohemian soul. Clothing, styles, colors, natural materials, plants and macramé, step by step.",
+    "ogTitle": "Fashion and home with a nomad soul",
+    "eyebrow": "A bohemian style magazine",
+    "h1a": "Boho chic: fashion and home",
+    "h1b": "with a nomad soul",
+    "lead": "Calm, detailed guides to dressing and decorating with a bohemian spirit: which pieces to choose, how to mix textures, which natural materials last and how to make your own pieces by hand.",
+    "ctaFashion": "Fashion guides",
+    "ctaHome": "Home ideas",
+    "sceneHint": "Tap the sun to let the night fall",
+    "startEyebrow": "If it's your first visit",
+    "startTitle": "Start here",
+    "fashionEyebrow": "Wear",
+    "fashionTitle": "Boho chic fashion",
+    "homeEyebrow": "Live",
+    "homeTitle": "Boho chic decor",
+    "stylesEyebrow": "Find your version",
+    "stylesTitle": "Boho styles",
+    "toolsEyebrow": "A little magic",
+    "toolsTitle": "Tools for dreaming",
+    "quizCard": "Answer five questions and find out which boho variation suits you.",
+    "paletteCard": "Pick a mood, mix colors and take the palette home with you.",
+    "paletteEyebrow": "Colors of earth and sky",
+    "paletteTitle": "The sunset palette",
+    "paletteLead": "Boho takes its colors from what is dyed with plants and minerals and from the sky as evening falls. Six shades that go together almost effortlessly, and the ones we use on this site.",
+    "paletteLink": "Create your own palette",
+    "glossaryEyebrow": "Words of the trade",
+    "glossaryTitle": "A little boho glossary",
+    "glossaryMore": "All {n} definitions",
+    "seeAll": "See all",
+    "swatches": [
+      {
+        "name": "Midnight indigo",
+        "use": "A deep base for walls, velvets and denim."
+      },
+      {
+        "name": "Plum",
+        "use": "Cushions, kimonos and rugs with character."
+      },
+      {
+        "name": "Madder",
+        "use": "The red of kilims, dyed with madder root."
+      },
+      {
+        "name": "Saffron",
+        "use": "Mustard and ochre: the accent that brings light."
+      },
+      {
+        "name": "Sage",
+        "use": "A muted green that connects with plants."
+      },
+      {
+        "name": "Desert rose",
+        "use": "Linen, gauze and tinted limewashed walls."
+      }
+    ],
+    "sceneTitle": "Desert sunset seen through an arch, with dunes, pampas grass and a striped seventies-style sun",
+    "sceneHintNight": "Tap the moon to bring back the dawn"
+  },
+  "article": {
+    "by": "By",
+    "updated": "updated",
+    "minRead": "min read",
+    "min": "min",
+    "inThis": "In this article",
+    "faq": "Frequently asked questions",
+    "related": "Keep reading",
+    "otherLangs": "Also available in",
+    "illustration": "Illustration"
+  },
+  "glossary": {
+    "title": "Boho chic glossary: fashion and decor terms",
+    "heading": "Boho chic glossary",
+    "eyebrow": "Words of the trade",
+    "description": "What macramé, kilim, rattan, ikat, suzani or peasant blouse mean. Clear definitions of boho chic terms in fashion and home decor, from A to Z.",
+    "filter": "Filter terms",
+    "filterPlaceholder": "macramé, kilim, rattan…",
+    "more": "More about",
+    "noResults": "No terms match your search.",
+    "letters": "Glossary letters"
+  },
+  "topics": {
+    "title": "Boho chic topics: index of fashion, home and styles",
+    "heading": "All topics",
+    "eyebrow": "Index",
+    "description": "Index of Boho Chic topics: clothing, accessories, weddings, living room, kitchen, macramé, plants, color, materials and styles, with all their articles.",
+    "topicTitle": "{label}: boho chic style articles",
+    "topicDescription": "Boho Chic articles about {label}: {n} guides to bohemian fashion, home and styles, with practical ideas, materials and combinations to try today.",
+    "topicEyebrow": "Topic",
+    "topicIntro": "All the articles about {label}, from newest to oldest.",
+    "indexLink": "See the full topic index",
+    "labels": {
+      "ropa": "Clothing",
+      "accesorios": "Accessories",
+      "vestidos": "Dresses",
+      "joyas": "Jewelry",
+      "festivales": "Festivals",
+      "bodas": "Weddings",
+      "invierno": "Winter",
+      "historia": "History",
+      "guia-basica": "Basic guides",
+      "textiles": "Textiles",
+      "color": "Color",
+      "salon": "Living room",
+      "dormitorio": "Bedroom",
+      "exterior": "Patio and outdoors",
+      "diy": "DIY",
+      "macrame": "Macramé",
+      "plantas": "Plants",
+      "materiales": "Materials",
+      "cocina": "Kitchen",
+      "bano": "Bathroom",
+      "iluminacion": "Lighting",
+      "pequenos-espacios": "Small spaces",
+      "hombre": "Menswear",
+      "crochet": "Crochet",
+      "inspiracion": "Inspiration"
+    }
+  },
+  "search": {
+    "title": "Search Boho Chic",
+    "heading": "Search",
+    "description": "Search the boho chic fashion, home and style guides by keyword: clothing, materials, colors, rooms or techniques. Find what inspires you in seconds.",
+    "label": "What are you looking for?",
+    "placeholder": "macramé, kimono, rattan…",
+    "button": "Search",
+    "tooShort": "Type at least one word of two letters.",
+    "one": "1 result for “{q}”.",
+    "many": "{n} results for “{q}”.",
+    "none": "No results for “{q}”. Try another word or browse the topic index.",
+    "noscript": "Search needs JavaScript. In the meantime, you can browse the topic index."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "heading": "The wind carried this feather away",
+    "description": "The page you are looking for does not exist or has moved. Head back to the homepage or search the boho chic fashion and home guides for something new.",
+    "body": "There is nothing at this address. The link may be misspelled, or the page may have moved.",
+    "home": "Back to the homepage",
+    "search": "Search the site"
+  },
+  "about": {
+    "title": "About Boho Chic: who we are and how we write",
+    "heading": "About Boho Chic",
+    "eyebrow": "The house behind the magazine",
+    "description": "Boho Chic is an independent magazine about bohemian style in fashion and home. We tell you what we publish, how we write and what you won't find here.",
+    "body": "**Boho Chic** (boho-chic.net) is a digital magazine devoted to bohemian style in two areas that constantly overlap: how we dress and how we make a home. We publish long guides, made to be consulted more than once, in six languages.\n\n## What we publish\n\n- **Fashion:** how to build a boho wardrobe you will actually wear, how to choose dresses, accessories and jewelry, and how to adapt the style to every season and occasion.\n- **Home:** room-by-room decor, color palettes, natural materials, lighting and handmade projects.\n- **Styles:** the boho variations, from minimalist to glam, with their key features and palettes.\n- **Tools:** a quiz to find your style and a palette generator.\n\n## How we write\n\nArticles are signed by the **Boho Chic Editorial Team** and are adapted to each language, not translated word for word. We follow a few simple rules:\n\n1. **No invented data.** We do not publish statistics, surveys or figures we cannot back up.\n2. **No paid reviews or fictional testimonials.** If content is ever sponsored, we will say so visibly.\n3. **Advice you can apply.** We prefer explaining why something works to listing products.\n4. **Respect for origins.** When a piece or technique comes from a specific culture, we say so.\n\n## Why the illustrations\n\nEvery image on the site is an original vector illustration: feathers, dreamcatchers, macramé, pampas grass, rattan armchairs. They weigh very little, look sharp on any screen and keep an identity consistent with the sunset palette that guides the design."
+  },
+  "quiz": {
+    "title": "What boho style are you? Bohemian style quiz",
+    "heading": "What boho style are you?",
+    "eyebrow": "Style quiz",
+    "description": "Answer five quick questions and find your boho style: minimalist, Scandi, glam, tropical, 70s vintage or Mediterranean, with its complete guide.",
+    "intro": "Five questions, no right or wrong answers. Go with whatever comes to mind first.",
+    "start": "Start the quiz",
+    "back": "Back",
+    "restart": "Retake the quiz",
+    "progress": "Question {i} of {n}",
+    "resultEyebrow": "Your boho style is",
+    "readGuide": "Read the full guide",
+    "alsoLike": "You might also like",
+    "noscript": "The quiz needs JavaScript. You can see all the styles in the styles section.",
+    "questions": [
+      {
+        "q": "It's Sunday morning. Where do you want to be?",
+        "a": [
+          "In a bright living room with almost nothing in it",
+          "Under a wool blanket by the window",
+          "In a café full of velvet and golden lamps",
+          "In a courtyard full of huge plants",
+          "Rummaging through a second-hand flea market",
+          "On a whitewashed terrace overlooking the sea"
+        ]
+      },
+      {
+        "q": "Pick a fabric.",
+        "a": [
+          "Washed linen",
+          "Chunky wool",
+          "Velvet",
+          "Cotton with a leaf print",
+          "Corduroy",
+          "White gauze"
+        ]
+      },
+      {
+        "q": "Which color is a must?",
+        "a": [
+          "Off-white",
+          "Misty gray and light wood",
+          "Burgundy and antique gold",
+          "Jungle green",
+          "Mustard and burnt orange",
+          "Indigo blue"
+        ]
+      },
+      {
+        "q": "Your favorite accessory is…",
+        "a": [
+          "A single delicate necklace",
+          "A knit beanie",
+          "Long, sparkling earrings",
+          "A wide-brimmed straw hat",
+          "Round sunglasses",
+          "Espadrille sandals"
+        ]
+      },
+      {
+        "q": "Which object would you put in your home?",
+        "a": [
+          "An unglazed ceramic vase",
+          "A light wood stool",
+          "A gold-framed mirror",
+          "A giant monstera",
+          "A record player",
+          "A clay water jug"
+        ]
+      }
+    ]
+  },
+  "palette": {
+    "title": "Boho palette generator: create your bohemian colors",
+    "heading": "Boho palette generator",
+    "eyebrow": "Colors of earth and sky",
+    "description": "Create your boho color palette: pick a mood, mix shades, lock the ones you love and copy the codes to decorate your home or dress in bohemian style.",
+    "intro": "Pick a mood and press “Shuffle” to change the order. Use the padlock to lock the shades you want to keep. The preview shows how a room would look.",
+    "moodLabel": "Pick a mood",
+    "shuffle": "Shuffle",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyAll": "Copy the palette",
+    "lock": "Lock this color",
+    "previewLabel": "Preview of a room with this palette",
+    "roles": [
+      "Wall",
+      "Textile",
+      "Wood",
+      "Accent",
+      "Plant"
+    ],
+    "tip": "Tip: use the first color on large surfaces, the second and third on textiles and furniture, and the accent only for details.",
+    "noscript": "The generator needs JavaScript. Below you will find the complete palettes.",
+    "moods": [
+      {
+        "id": "desierto",
+        "name": "Desert at sunset",
+        "colors": [
+          "Sand",
+          "Terracotta",
+          "Ochre",
+          "Plum",
+          "Sage"
+        ]
+      },
+      {
+        "id": "bosque",
+        "name": "Forest and jungle",
+        "colors": [
+          "Linen",
+          "Moss",
+          "Bark",
+          "Mustard",
+          "Fern"
+        ]
+      },
+      {
+        "id": "mediterraneo",
+        "name": "Mediterranean",
+        "colors": [
+          "Limewash",
+          "Indigo",
+          "Esparto",
+          "Aegean",
+          "Olive"
+        ]
+      },
+      {
+        "id": "setentas",
+        "name": "The seventies",
+        "colors": [
+          "Cream",
+          "Burnt orange",
+          "Chocolate",
+          "Mustard",
+          "Avocado"
+        ]
+      },
+      {
+        "id": "noche",
+        "name": "Moonlit night",
+        "colors": [
+          "Silver",
+          "Indigo",
+          "Plum",
+          "Antique gold",
+          "Lavender"
+        ]
+      },
+      {
+        "id": "glam",
+        "name": "Pink and gold",
+        "colors": [
+          "Ivory",
+          "Dusty pink",
+          "Wine",
+          "Gold",
+          "Emerald"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "small": "Text by the {editorial}. No invented data or paid reviews:",
+    "howLink": "how we work",
+    "explore": "Explore",
+    "allTopics": "All topics",
+    "rss": "Subscribe via RSS",
+    "tools": "Tools"
+  }
+}

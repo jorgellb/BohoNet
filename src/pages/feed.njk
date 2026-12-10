@@ -1,0 +1,28 @@
+---
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('feed') }}"
+eleventyExcludeFromCollections: true
+---
+{%- set t = i18n[lang] -%}
+{%- set items = collections.articles | inLang(lang) | limit(30) -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ hreflangCodes[lang] }}">
+  <title>{{ site.name }} — {{ t.siteTagline }}</title>
+  <subtitle>{{ t.siteDescription }}</subtitle>
+  <link href="{{ lang | route('feed') | abs }}" rel="self"/>
+  <link href="{{ lang | langHome | abs }}"/>
+  <updated>{{ (items[0].data.updated or items[0].date) | dateRfc3339 if items.length else "2026-01-01T00:00:00Z" }}</updated>
+  <id>{{ lang | langHome | abs }}</id>
+  <author><name>{{ t.editorial }}</name></author>
+  {%- for item in items %}
+  <entry>
+    <title>{{ item.data.title }}</title>
+    <link href="{{ item.url | abs }}"/>
+    <id>{{ item.url | abs }}</id>
+    <published>{{ item.date | dateRfc3339 }}</published>
+    <updated>{{ (item.data.updated or item.date) | dateRfc3339 }}</updated>
+    <category term="{{ t.categories[item.data.category].label }}"/>
+    <summary>{{ item.data.description }}</summary>
+  </entry>
+  {%- endfor %}
+</feed>

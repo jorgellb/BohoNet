@@ -1,12 +1,13 @@
 ---
 layout: base.njk
 ---
-<article class="page wrap">
+{%- set t = i18n[lang] -%}
+<article class="page wrap {{ pageClass or '' }}">
   {% include "partials/breadcrumbs.njk" %}
   <header class="page-head">
     {%- if eyebrow %}<p class="tag-hand">{{ eyebrow }}</p>{% endif %}
     <h1>{{ heading or title }}</h1>
-    <p class="lead">{{ description }}</p>
+    <p class="lead">{{ lead or description }}</p>
   </header>
-  <div class="prose prose-solo">{{ content | safe }}</div>
+  <div class="page-body">{{ content | safe }}</div>
 </article>

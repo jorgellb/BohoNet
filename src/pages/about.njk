@@ -1,0 +1,16 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('about') }}"
+pageId: about
+motif: pluma
+schemaType: AboutPage
+pageClass: prose-page
+eleventyComputed:
+  title: "{{ i18n[lang].about.title }}"
+  heading: "{{ i18n[lang].about.heading }}"
+  navLabel: "{{ i18n[lang].about.heading }}"
+  eyebrow: "{{ i18n[lang].about.eyebrow }}"
+  description: "{{ i18n[lang].about.description }}"
+---
+<div class="prose">{{ i18n[lang].about.body | mdBlock | safe }}</div>

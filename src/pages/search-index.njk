@@ -1,0 +1,8 @@
+---
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('searchIndex') }}"
+eleventyExcludeFromCollections: true
+---
+[{%- for item in collections.articles | inLang(lang) -%}
+{{ "," if not loop.first }}{"url":{{ item.url | json | safe }},"title":{{ item.data.title | json | safe }},"description":{{ item.data.description | json | safe }},"section":{{ i18n[lang].categories[item.data.category].label | json | safe }},"tags":{{ (item.data.tags or []) | join(" ") | json | safe }},"keyword":{{ (item.data.keyword or "") | json | safe }}}
+{%- endfor -%}]

@@ -1,0 +1,385 @@
+{
+  "langName": "Français",
+  "locale": "fr_FR",
+  "intl": "fr-FR",
+  "siteTagline": "Mode et maison à l'âme nomade",
+  "siteDescription": "Guides de style bohème chic pour vous habiller et décorer : vêtements, accessoires, styles, couleurs, matières naturelles, macramé et plantes, expliqués avec calme et précision.",
+  "editorial": "Rédaction Boho Chic",
+  "nav": {
+    "fashion": "Mode",
+    "home": "Maison",
+    "styles": "Styles",
+    "glossary": "Glossaire",
+    "about": "Qui sommes-nous",
+    "search": "Rechercher sur le site",
+    "quiz": "Test de style",
+    "palette": "Palettes",
+    "menu": "Menu",
+    "language": "Langue",
+    "themeToggle": "Basculer entre coucher de soleil et nuit étoilée"
+  },
+  "a11y": {
+    "skip": "Aller au contenu",
+    "goHome": "aller à l'accueil",
+    "breadcrumb": "Fil d'Ariane",
+    "topics": "Thèmes",
+    "table": "Tableau",
+    "mainNav": "Principale",
+    "progress": "Progression de lecture"
+  },
+  "categories": {
+    "fashion": {
+      "label": "Mode",
+      "eyebrow": "S'habiller avec une âme bohème",
+      "heading": "Mode bohème chic",
+      "title": "Mode bohème chic : guides pour vous habiller style bohème",
+      "description": "Vêtements essentiels, robes, kimonos, accessoires et bijoux bohème chic. Apprenez à porter le style bohème en toute saison, du quotidien à un mariage.",
+      "intro": [
+        "Le bohème chic préfère le tombé à la coupe rigide, les matières naturelles aux synthétiques et les pièces qui ont une histoire à celles de la saison. Vous trouverez ici des guides pratiques pour composer une garde-robe bohème que vous porterez vraiment.",
+        "Quelles pièces forment la base, comment choisir une robe selon votre silhouette, quels accessoires font la différence, comment porter le style au bureau ou en festival et comment le garder quand le froid arrive."
+      ]
+    },
+    "home": {
+      "label": "Maison",
+      "eyebrow": "Des intérieurs en couches, tout en douceur",
+      "heading": "Maison bohème chic",
+      "title": "Déco bohème chic : idées pour votre maison bohème",
+      "description": "Idées de déco bohème chic pour salon, chambre, cuisine, salle de bains et terrasse : couleurs, matières naturelles, plantes, lumière et projets faits main.",
+      "intro": [
+        "Décorer dans l'esprit bohème chic, c'est superposer : des tapis sur des tapis, des coussins de tissus variés, des plantes à plusieurs hauteurs et des objets faits main qui racontent d'où ils viennent.",
+        "Ces guides vous aident à le faire sans que la maison ressemble à un entrepôt : comment choisir une palette, quelles matières résistent à l'usage quotidien, comment éclairer et comment réaliser vos propres pièces en macramé."
+      ]
+    },
+    "styles": {
+      "label": "Styles",
+      "eyebrow": "Trouvez votre version",
+      "heading": "Styles bohèmes",
+      "title": "Styles bohèmes : minimaliste, scandi, glam et plus",
+      "description": "Découvrez les variantes du style bohème : minimaliste, scandinave, glam, tropical, vintage seventies et méditerranéen. Clés, palettes et façons de les adopter.",
+      "intro": [
+        "Le style bohème n'est pas un style unique, mais une famille. Il existe des maisons bohèmes presque nues et d'autres pleines de velours ; des garde-robes de lin blanc et d'autres de velours côtelé moutarde.",
+        "Chaque guide explique les clés d'une variante, sa palette, comment l'adopter chez vous et dans votre garde-robe, et en quoi elle se distingue de ses voisines. Si vous ne savez pas par où commencer, faites le test."
+      ]
+    }
+  },
+  "home": {
+    "title": "Bohème chic : mode et maison à l'âme nomade",
+    "seoTitle": "Bohème chic : guides de mode et de déco bohème | Boho Chic",
+    "description": "Tout sur le style bohème chic : comment s'habiller et décorer avec une âme bohème. Vêtements, styles, couleurs, matières naturelles, plantes et macramé.",
+    "ogTitle": "Mode et maison à l'âme nomade",
+    "eyebrow": "Magazine de style bohème",
+    "h1a": "Bohème chic : mode et maison",
+    "h1b": "à l'âme nomade",
+    "lead": "Des guides sereins et détaillés pour vous habiller et décorer avec un esprit bohème : quelles pièces choisir, comment mêler les textures, quelles matières naturelles durent et comment créer vos pièces à la main.",
+    "ctaFashion": "Guides mode",
+    "ctaHome": "Idées pour la maison",
+    "sceneHint": "Touchez le soleil pour faire tomber la nuit",
+    "startEyebrow": "Si c'est votre première visite",
+    "startTitle": "Commencez ici",
+    "fashionEyebrow": "S'habiller",
+    "fashionTitle": "Mode bohème chic",
+    "homeEyebrow": "Habiter",
+    "homeTitle": "Déco bohème chic",
+    "stylesEyebrow": "Trouvez votre version",
+    "stylesTitle": "Styles bohèmes",
+    "toolsEyebrow": "Un peu de magie",
+    "toolsTitle": "Des outils pour rêver",
+    "quizCard": "Répondez à cinq questions et découvrez quelle variante du style bohème vous correspond.",
+    "paletteCard": "Choisissez une ambiance, mélangez les couleurs et emportez la palette chez vous.",
+    "paletteEyebrow": "Couleurs de terre et de ciel",
+    "paletteTitle": "La palette du crépuscule",
+    "paletteLead": "Le style bohème puise ses couleurs dans ce que l'on teint avec des plantes et des minéraux, et dans le ciel quand le soir tombe. Six teintes qui s'accordent presque sans effort, et que nous utilisons sur ce site.",
+    "paletteLink": "Créez votre propre palette",
+    "glossaryEyebrow": "Les mots du métier",
+    "glossaryTitle": "Petit glossaire bohème",
+    "glossaryMore": "Les {n} définitions",
+    "seeAll": "Tout voir",
+    "swatches": [
+      {
+        "name": "Indigo de nuit",
+        "use": "Une base profonde pour les murs, les velours et le denim."
+      },
+      {
+        "name": "Prune",
+        "use": "Coussins, kimonos et tapis de caractère."
+      },
+      {
+        "name": "Garance",
+        "use": "Le rouge des kilims, teint à la racine de garance."
+      },
+      {
+        "name": "Safran",
+        "use": "Moutarde et ocre : l'accent qui apporte de la lumière."
+      },
+      {
+        "name": "Sauge",
+        "use": "Un vert atténué qui rappelle les plantes."
+      },
+      {
+        "name": "Rose des sables",
+        "use": "Lin, gaze et murs à la chaux teintée."
+      }
+    ],
+    "sceneTitle": "Coucher de soleil sur le désert vu à travers une arche, avec des dunes, de l’herbe de la pampa et un soleil rayé style années 70",
+    "sceneHintNight": "Touchez la lune pour faire revenir l’aube"
+  },
+  "article": {
+    "by": "Par",
+    "updated": "mis à jour",
+    "minRead": "min de lecture",
+    "min": "min",
+    "inThis": "Dans cet article",
+    "faq": "Questions fréquentes",
+    "related": "Pour continuer la lecture",
+    "otherLangs": "Également disponible en",
+    "illustration": "Illustration"
+  },
+  "glossary": {
+    "title": "Glossaire bohème chic : termes de mode et de déco",
+    "heading": "Glossaire bohème chic",
+    "eyebrow": "Les mots du métier",
+    "description": "Que signifient macramé, kilim, rotin, ikat, suzani ou blouse paysanne ? Des définitions claires des termes bohème chic en mode et en déco, de A à Z.",
+    "filter": "Filtrer les termes",
+    "filterPlaceholder": "macramé, kilim, rotin…",
+    "more": "En savoir plus sur",
+    "noResults": "Aucun terme ne correspond à votre recherche.",
+    "letters": "Lettres du glossaire"
+  },
+  "topics": {
+    "title": "Thèmes bohème chic : index mode, maison et styles",
+    "heading": "Tous les thèmes",
+    "eyebrow": "Index",
+    "description": "Index des thèmes de Boho Chic : vêtements, accessoires, mariages, salon, cuisine, macramé, plantes, couleur, matières et styles, avec tous leurs articles.",
+    "topicTitle": "{label} : articles de style bohème chic",
+    "topicDescription": "Articles Boho Chic sur le thème {label} : {n} guides de mode, de maison et de styles bohèmes avec idées pratiques, matières et associations à tester.",
+    "topicEyebrow": "Thème",
+    "topicIntro": "Tous les articles sur {label}, du plus récent au plus ancien.",
+    "indexLink": "Voir l'index complet des thèmes",
+    "labels": {
+      "ropa": "Vêtements",
+      "accesorios": "Accessoires",
+      "vestidos": "Robes",
+      "joyas": "Bijoux",
+      "festivales": "Festivals",
+      "bodas": "Mariages",
+      "invierno": "Hiver",
+      "historia": "Histoire",
+      "guia-basica": "Guides de base",
+      "textiles": "Textiles",
+      "color": "Couleur",
+      "salon": "Salon",
+      "dormitorio": "Chambre",
+      "exterior": "Terrasse et extérieur",
+      "diy": "Fait maison",
+      "macrame": "Macramé",
+      "plantas": "Plantes",
+      "materiales": "Matières",
+      "cocina": "Cuisine",
+      "bano": "Salle de bains",
+      "iluminacion": "Éclairage",
+      "pequenos-espacios": "Petits espaces",
+      "hombre": "Homme",
+      "crochet": "Crochet",
+      "inspiracion": "Inspiration"
+    }
+  },
+  "search": {
+    "title": "Rechercher sur Boho Chic",
+    "heading": "Rechercher",
+    "description": "Cherchez dans les guides de mode, de maison et de styles bohème chic par mot-clé : vêtements, matières, couleurs, pièces de la maison ou techniques.",
+    "label": "Que souhaitez-vous trouver ?",
+    "placeholder": "macramé, kimono, rotin…",
+    "button": "Rechercher",
+    "tooShort": "Saisissez au moins un mot de deux lettres.",
+    "one": "1 résultat pour « {q} ».",
+    "many": "{n} résultats pour « {q} ».",
+    "none": "Aucun résultat pour « {q} ». Essayez un autre mot ou consultez l'index des thèmes.",
+    "noscript": "La recherche nécessite JavaScript. En attendant, vous pouvez parcourir l'index des thèmes."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "heading": "Le vent a emporté cette plume",
+    "description": "La page que vous cherchez n'existe pas ou a changé d'adresse. Retournez à l'accueil ou parcourez nos guides de mode et de déco bohème chic pour vous inspirer.",
+    "body": "Il n'y a rien à cette adresse. Le lien est peut-être mal saisi ou la page a peut-être été déplacée.",
+    "home": "Retour à l'accueil",
+    "search": "Rechercher sur le site"
+  },
+  "about": {
+    "title": "À propos de Boho Chic : qui sommes-nous ?",
+    "heading": "À propos de Boho Chic",
+    "eyebrow": "La maison derrière le magazine",
+    "description": "Boho Chic est un magazine indépendant sur le style bohème en mode et en maison. Ce que nous publions, comment nous écrivons et ce que vous n'y trouverez pas.",
+    "body": "**Boho Chic** (boho-chic.net) est un magazine numérique consacré au style bohème dans deux domaines qui se croisent sans cesse : la façon de s'habiller et la façon d'habiter une maison. Nous publions de longs guides, pensés pour être consultés plus d'une fois, en six langues.\n\n## Ce que nous publions\n\n- **Mode :** comment composer une garde-robe bohème que vous porterez vraiment, comment choisir robes, accessoires et bijoux, et comment adapter le style à chaque saison et à chaque occasion.\n- **Maison :** la déco pièce par pièce, les palettes de couleurs, les matières naturelles, l'éclairage et les créations faites main.\n- **Styles :** les variantes du style bohème, du minimaliste au glam, avec leurs clés et leurs palettes.\n- **Outils :** un test pour découvrir votre style et un générateur de palettes.\n\n## Comment nous écrivons\n\nLes articles sont signés par la **Rédaction Boho Chic** et sont adaptés à chaque langue, et non traduits mot à mot. Nous suivons quelques règles simples :\n\n1. **Aucune donnée inventée.** Nous ne publions ni statistiques, ni sondages, ni chiffres que nous ne pouvons pas justifier.\n2. **Pas d'avis payés ni de témoignages fictifs.** Si un contenu est un jour sponsorisé, nous l'indiquerons de façon visible.\n3. **Des conseils applicables.** Nous préférons expliquer pourquoi quelque chose fonctionne plutôt que d'énumérer des produits.\n4. **Le respect des origines.** Lorsqu'une pièce ou une technique vient d'une culture précise, nous le précisons.\n\n## Pourquoi des illustrations\n\nToutes les images du site sont des illustrations vectorielles originales : plumes, attrape-rêves, macramé, herbe de la pampa, fauteuils en rotin. Elles sont très légères, restent nettes sur n'importe quel écran et gardent une identité cohérente avec la palette du crépuscule qui guide le design."
+  },
+  "quiz": {
+    "title": "Quel style bohème êtes-vous ? Test de style bohème",
+    "heading": "Quel style bohème êtes-vous ?",
+    "eyebrow": "Test de style",
+    "description": "Répondez à cinq questions rapides et découvrez votre style bohème : minimaliste, scandi, glam, tropical, vintage seventies ou méditerranéen, avec son guide.",
+    "intro": "Cinq questions, sans bonne ni mauvaise réponse. Choisissez ce qui vous vient en premier.",
+    "start": "Commencer le test",
+    "back": "Retour",
+    "restart": "Refaire le test",
+    "progress": "Question {i} sur {n}",
+    "resultEyebrow": "Votre style bohème est",
+    "readGuide": "Lire le guide complet",
+    "alsoLike": "Vous pourriez aussi aimer",
+    "noscript": "Le test nécessite JavaScript. Vous pouvez voir tous les styles dans la rubrique des styles.",
+    "questions": [
+      {
+        "q": "C'est dimanche matin. Où avez-vous envie d'être ?",
+        "a": [
+          "Dans un salon lumineux presque vide",
+          "Sous un plaid en laine près de la fenêtre",
+          "Dans un café tout en velours et lampes dorées",
+          "Dans un patio rempli de grandes plantes",
+          "À fouiller dans un marché aux puces",
+          "Sur une terrasse chaulée face à la mer"
+        ]
+      },
+      {
+        "q": "Choisissez un tissu.",
+        "a": [
+          "Lin lavé",
+          "Grosse laine",
+          "Velours",
+          "Coton imprimé feuilles",
+          "Velours côtelé",
+          "Gaze blanche"
+        ]
+      },
+      {
+        "q": "Quelle couleur ne peut pas manquer ?",
+        "a": [
+          "Blanc cassé",
+          "Gris brume et bois clair",
+          "Bordeaux et or vieilli",
+          "Vert jungle",
+          "Moutarde et orange brûlé",
+          "Bleu indigo"
+        ]
+      },
+      {
+        "q": "Votre accessoire préféré est…",
+        "a": [
+          "Un seul collier fin",
+          "Un bonnet en maille",
+          "De longues boucles d'oreilles scintillantes",
+          "Un chapeau de paille à larges bords",
+          "Des lunettes de soleil rondes",
+          "Des sandales en espadrille"
+        ]
+      },
+      {
+        "q": "Quel objet mettriez-vous chez vous ?",
+        "a": [
+          "Un vase en céramique non émaillée",
+          "Un tabouret en bois clair",
+          "Un miroir au cadre doré",
+          "Un monstera géant",
+          "Une platine vinyle",
+          "Une cruche en terre cuite"
+        ]
+      }
+    ]
+  },
+  "palette": {
+    "title": "Générateur de palettes bohème : créez vos couleurs",
+    "heading": "Générateur de palettes bohème",
+    "eyebrow": "Couleurs de terre et de ciel",
+    "description": "Créez votre palette bohème : choisissez une ambiance, mélangez les teintes, verrouillez celles que vous aimez et copiez les codes pour décorer ou vous habiller.",
+    "intro": "Choisissez une ambiance et cliquez sur « Mélanger » pour changer l'ordre. Verrouillez avec le cadenas les teintes que vous voulez garder. L'aperçu montre le rendu dans une pièce.",
+    "moodLabel": "Choisissez une ambiance",
+    "shuffle": "Mélanger",
+    "copy": "Copier",
+    "copied": "Copié",
+    "copyAll": "Copier la palette",
+    "lock": "Verrouiller cette couleur",
+    "previewLabel": "Aperçu d'une pièce avec cette palette",
+    "roles": [
+      "Mur",
+      "Textile",
+      "Bois",
+      "Accent",
+      "Plante"
+    ],
+    "tip": "Astuce : utilisez la première couleur sur les grandes surfaces, la deuxième et la troisième sur les textiles et les meubles, et l'accent seulement pour les détails.",
+    "noscript": "Le générateur nécessite JavaScript. Vous trouverez les palettes complètes ci-dessous.",
+    "moods": [
+      {
+        "id": "desierto",
+        "name": "Désert au crépuscule",
+        "colors": [
+          "Sable",
+          "Terre cuite",
+          "Ocre",
+          "Prune",
+          "Sauge"
+        ]
+      },
+      {
+        "id": "bosque",
+        "name": "Forêt et jungle",
+        "colors": [
+          "Lin",
+          "Mousse",
+          "Écorce",
+          "Moutarde",
+          "Fougère"
+        ]
+      },
+      {
+        "id": "mediterraneo",
+        "name": "Méditerranée",
+        "colors": [
+          "Chaux",
+          "Indigo",
+          "Alfa",
+          "Égée",
+          "Olivier"
+        ]
+      },
+      {
+        "id": "setentas",
+        "name": "Années soixante-dix",
+        "colors": [
+          "Crème",
+          "Orange brûlé",
+          "Chocolat",
+          "Moutarde",
+          "Avocat"
+        ]
+      },
+      {
+        "id": "noche",
+        "name": "Nuit de lune",
+        "colors": [
+          "Argent",
+          "Indigo",
+          "Prune",
+          "Or vieilli",
+          "Lavande"
+        ]
+      },
+      {
+        "id": "glam",
+        "name": "Rose et or",
+        "colors": [
+          "Ivoire",
+          "Rose poudré",
+          "Bordeaux",
+          "Or",
+          "Émeraude"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "small": "Textes de la {editorial}. Sans données inventées ni avis payés :",
+    "howLink": "comment nous travaillons",
+    "explore": "Explorer",
+    "allTopics": "Tous les thèmes",
+    "rss": "S'abonner par RSS",
+    "tools": "Outils"
+  }
+}

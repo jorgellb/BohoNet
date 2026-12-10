@@ -1,0 +1,385 @@
+{
+  "langName": "Deutsch",
+  "locale": "de_DE",
+  "intl": "de-DE",
+  "siteTagline": "Mode und Wohnen mit Nomadenseele",
+  "siteDescription": "Boho-Chic-Ratgeber zum Anziehen und Einrichten: Kleidung, Accessoires, Stile, Farben, Naturmaterialien, Makramee und Pflanzen, ruhig und ausführlich erklärt.",
+  "editorial": "Boho-Chic-Redaktion",
+  "nav": {
+    "fashion": "Mode",
+    "home": "Wohnen",
+    "styles": "Stile",
+    "glossary": "Glossar",
+    "about": "Über uns",
+    "search": "Website durchsuchen",
+    "quiz": "Stil-Quiz",
+    "palette": "Paletten",
+    "menu": "Menü",
+    "language": "Sprache",
+    "themeToggle": "Zwischen Sonnenuntergang und Sternennacht wechseln"
+  },
+  "a11y": {
+    "skip": "Zum Inhalt springen",
+    "goHome": "zur Startseite",
+    "breadcrumb": "Brotkrumennavigation",
+    "topics": "Themen",
+    "table": "Tabelle",
+    "mainNav": "Hauptnavigation",
+    "progress": "Lesefortschritt"
+  },
+  "categories": {
+    "fashion": {
+      "label": "Mode",
+      "eyebrow": "Sich mit Boho-Seele kleiden",
+      "heading": "Boho-Chic-Mode",
+      "title": "Boho-Chic-Mode: Ratgeber für deinen Boho-Stil",
+      "description": "Basics, Kleider, Kimonos, Accessoires und Schmuck im Boho Chic. So trägst du den Boho-Stil zu jeder Jahreszeit und jedem Anlass, vom Alltag bis zur Hochzeit.",
+      "intro": [
+        "Boho Chic in der Mode bevorzugt fließende Schnitte statt steifer Passformen, Naturstoffe statt Synthetik und Stücke mit Geschichte statt Saisonware. Hier findest du praktische Ratgeber für eine Boho-Garderobe, die du wirklich trägst.",
+        "Welche Teile die Basis bilden, wie du ein Kleid passend zu deiner Silhouette wählst, welche Accessoires den Unterschied machen, wie du den Stil im Büro oder auf dem Festival trägst und wie er auch in der kalten Jahreszeit funktioniert."
+      ]
+    },
+    "home": {
+      "label": "Wohnen",
+      "eyebrow": "Geschichtet und gelassen",
+      "heading": "Boho-Chic-Wohnen",
+      "title": "Boho-Deko: Ideen für dein Zuhause im Boho-Stil",
+      "description": "Ideen für Boho-Deko in Wohnzimmer, Schlafzimmer, Küche, Bad und auf der Terrasse: Farben, Naturmaterialien, Pflanzen, warmes Licht und handgemachte Projekte.",
+      "intro": [
+        "Im Boho Chic einzurichten heißt schichten: Teppiche auf Teppichen, Kissen aus verschiedenen Stoffen, Pflanzen in unterschiedlichen Höhen und handgemachte Dinge, die erzählen, woher sie kommen.",
+        "Diese Ratgeber helfen dir dabei, ohne dass dein Zuhause wie ein Lagerraum wirkt: wie du eine Palette wählst, welche Materialien den Alltag aushalten, wie du richtig beleuchtest und wie du eigene Makramee-Stücke knüpfst."
+      ]
+    },
+    "styles": {
+      "label": "Stile",
+      "eyebrow": "Finde deine Variante",
+      "heading": "Boho-Stile",
+      "title": "Boho-Stile: minimalistisch, Scandi, Glam und mehr",
+      "description": "Entdecke die Varianten des Boho-Stils: minimalistisch, skandinavisch, Glam, tropisch, Vintage der Siebziger und mediterran. Merkmale, Paletten und Umsetzung.",
+      "intro": [
+        "Boho ist kein einzelner Stil, sondern eine ganze Familie. Es gibt Boho-Wohnungen, die fast leer sind, und andere voller Samt; Kleiderschränke aus weißem Leinen und andere voller senfgelbem Cord.",
+        "Jeder Ratgeber erklärt die Merkmale einer Variante, ihre Palette, wie du sie in dein Zuhause und deinen Kleiderschrank holst und worin sie sich von den Nachbarn unterscheidet. Wenn du nicht weißt, wo du anfangen sollst, mach das Quiz."
+      ]
+    }
+  },
+  "home": {
+    "title": "Boho Chic: Mode und Wohnen mit Nomadenseele",
+    "seoTitle": "Boho Chic: Ratgeber für Boho-Mode und Boho-Deko | Boho Chic",
+    "description": "Alles über Boho Chic: so kleidest du dich und richtest dein Zuhause ein. Stile, Farben, Naturmaterialien, Pflanzen und Makramee Schritt für Schritt erklärt.",
+    "ogTitle": "Mode und Wohnen mit Nomadenseele",
+    "eyebrow": "Magazin für Boho-Stil",
+    "h1a": "Boho Chic: Mode und Wohnen",
+    "h1b": "mit Nomadenseele",
+    "lead": "Ruhige, ausführliche Ratgeber zum Kleiden und Einrichten mit Boho-Geist: welche Teile du wählst, wie du Texturen mischst, welche Naturmaterialien lange halten und wie du eigene Stücke von Hand machst.",
+    "ctaFashion": "Mode-Ratgeber",
+    "ctaHome": "Ideen für dein Zuhause",
+    "sceneHint": "Tippe auf die Sonne, damit die Nacht hereinbricht",
+    "startEyebrow": "Wenn du zum ersten Mal hier bist",
+    "startTitle": "Starte hier",
+    "fashionEyebrow": "Anziehen",
+    "fashionTitle": "Boho-Chic-Mode",
+    "homeEyebrow": "Wohnen",
+    "homeTitle": "Boho-Chic-Deko",
+    "stylesEyebrow": "Finde deine Variante",
+    "stylesTitle": "Boho-Stile",
+    "toolsEyebrow": "Ein bisschen Magie",
+    "toolsTitle": "Werkzeuge zum Träumen",
+    "quizCard": "Beantworte fünf Fragen und finde heraus, welche Boho-Variante zu dir passt.",
+    "paletteCard": "Wähle eine Stimmung, mische Farben und nimm die Palette mit nach Hause.",
+    "paletteEyebrow": "Farben von Erde und Himmel",
+    "paletteTitle": "Die Abendrot-Palette",
+    "paletteLead": "Boho holt sich seine Farben von dem, was mit Pflanzen und Mineralien gefärbt wird, und vom Himmel am Abend. Sechs Töne, die fast von selbst zusammenpassen und die wir auf dieser Website verwenden.",
+    "paletteLink": "Erstelle deine eigene Palette",
+    "glossaryEyebrow": "Fachbegriffe",
+    "glossaryTitle": "Kleines Boho-Glossar",
+    "glossaryMore": "Alle {n} Definitionen",
+    "seeAll": "Alle ansehen",
+    "swatches": [
+      {
+        "name": "Nachtindigo",
+        "use": "Tiefe Basis für Wände, Samt und Denim."
+      },
+      {
+        "name": "Pflaume",
+        "use": "Kissen, Kimonos und Teppiche mit Charakter."
+      },
+      {
+        "name": "Krapp",
+        "use": "Das Rot der Kelims, gefärbt mit Krappwurzel."
+      },
+      {
+        "name": "Safran",
+        "use": "Senf und Ocker: der Akzent, der Licht bringt."
+      },
+      {
+        "name": "Salbei",
+        "use": "Gedämpftes Grün, das zu Pflanzen passt."
+      },
+      {
+        "name": "Wüstenrose",
+        "use": "Leinen, Gaze und getönte Kalkwände."
+      }
+    ],
+    "sceneTitle": "Wüstensonnenuntergang durch einen Bogen gesehen, mit Dünen, Pampasgras und einer gestreiften Sonne im Stil der Siebziger",
+    "sceneHintNight": "Tippe auf den Mond, damit es wieder Tag wird"
+  },
+  "article": {
+    "by": "Von",
+    "updated": "aktualisiert",
+    "minRead": "Min. Lesezeit",
+    "min": "Min.",
+    "inThis": "In diesem Artikel",
+    "faq": "Häufige Fragen",
+    "related": "Weiterlesen",
+    "otherLangs": "Auch verfügbar auf",
+    "illustration": "Illustration"
+  },
+  "glossary": {
+    "title": "Boho-Chic-Glossar: Begriffe aus Mode und Deko",
+    "heading": "Boho-Chic-Glossar",
+    "eyebrow": "Fachbegriffe",
+    "description": "Was bedeuten Makramee, Kelim, Rattan, Ikat, Suzani oder Bauernbluse? Klare Definitionen der Boho-Chic-Begriffe aus Mode und Einrichtung, von A bis Z.",
+    "filter": "Begriffe filtern",
+    "filterPlaceholder": "Makramee, Kelim, Rattan…",
+    "more": "Mehr zu",
+    "noResults": "Kein Begriff passt zu deiner Suche.",
+    "letters": "Buchstaben des Glossars"
+  },
+  "topics": {
+    "title": "Boho-Chic-Themen: Index für Mode, Wohnen und Stile",
+    "heading": "Alle Themen",
+    "eyebrow": "Index",
+    "description": "Themenindex von Boho Chic: Kleidung, Accessoires, Hochzeiten, Wohnzimmer, Küche, Makramee, Pflanzen, Farbe, Materialien und Stile mit allen Artikeln.",
+    "topicTitle": "{label}: Artikel im Boho-Chic-Stil",
+    "topicDescription": "Boho-Chic-Artikel zu {label}: {n} Ratgeber zu Boho-Mode, Wohnen und Stilen mit praktischen Ideen, Materialien und Kombinationen zum Ausprobieren.",
+    "topicEyebrow": "Thema",
+    "topicIntro": "Alle Artikel zu {label}, vom neuesten zum ältesten.",
+    "indexLink": "Den vollständigen Themenindex ansehen",
+    "labels": {
+      "ropa": "Kleidung",
+      "accesorios": "Accessoires",
+      "vestidos": "Kleider",
+      "joyas": "Schmuck",
+      "festivales": "Festivals",
+      "bodas": "Hochzeiten",
+      "invierno": "Winter",
+      "historia": "Geschichte",
+      "guia-basica": "Basis-Ratgeber",
+      "textiles": "Textilien",
+      "color": "Farbe",
+      "salon": "Wohnzimmer",
+      "dormitorio": "Schlafzimmer",
+      "exterior": "Terrasse und Außenbereich",
+      "diy": "Selbermachen",
+      "macrame": "Makramee",
+      "plantas": "Pflanzen",
+      "materiales": "Materialien",
+      "cocina": "Küche",
+      "bano": "Bad",
+      "iluminacion": "Beleuchtung",
+      "pequenos-espacios": "Kleine Räume",
+      "hombre": "Herren",
+      "crochet": "Häkeln",
+      "inspiracion": "Inspiration"
+    }
+  },
+  "search": {
+    "title": "Auf Boho Chic suchen",
+    "heading": "Suchen",
+    "description": "Durchsuche die Ratgeber zu Boho-Chic-Mode, Wohnen und Stilen nach Stichwort: Kleidung, Materialien, Farben, Räume oder Techniken. Finde schnell Inspiration.",
+    "label": "Was möchtest du finden?",
+    "placeholder": "Makramee, Kimono, Rattan…",
+    "button": "Suchen",
+    "tooShort": "Gib mindestens ein Wort mit zwei Buchstaben ein.",
+    "one": "1 Ergebnis für „{q}“.",
+    "many": "{n} Ergebnisse für „{q}“.",
+    "none": "Keine Ergebnisse für „{q}“. Probiere ein anderes Wort oder schau in den Themenindex.",
+    "noscript": "Die Suche benötigt JavaScript. Bis dahin kannst du den Themenindex durchstöbern."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "heading": "Der Wind hat diese Feder fortgetragen",
+    "description": "Die gesuchte Seite existiert nicht oder hat eine neue Adresse. Geh zurück zur Startseite oder durchsuche die Ratgeber für Boho-Chic-Mode und -Wohnen.",
+    "body": "Unter dieser Adresse gibt es nichts. Vielleicht ist der Link falsch geschrieben oder die Seite wurde verschoben.",
+    "home": "Zurück zur Startseite",
+    "search": "Website durchsuchen"
+  },
+  "about": {
+    "title": "Über Boho Chic: wer wir sind und wie wir schreiben",
+    "heading": "Über Boho Chic",
+    "eyebrow": "Das Haus hinter dem Magazin",
+    "description": "Boho Chic ist ein unabhängiges Magazin über den Boho-Stil in Mode und Wohnen. Du erfährst, was wir veröffentlichen, wie wir schreiben und was du nicht findest.",
+    "body": "**Boho Chic** (boho-chic.net) ist ein digitales Magazin über den Boho-Stil in zwei Bereichen, die sich ständig berühren: wie wir uns kleiden und wie wir wohnen. Wir veröffentlichen lange Ratgeber, die man mehr als einmal zur Hand nimmt, in sechs Sprachen.\n\n## Was wir veröffentlichen\n\n- **Mode:** wie du eine Boho-Garderobe aufbaust, die du wirklich trägst, wie du Kleider, Accessoires und Schmuck auswählst und wie du den Stil an jede Jahreszeit und jeden Anlass anpasst.\n- **Wohnen:** Deko Raum für Raum, Farbpaletten, Naturmaterialien, Beleuchtung und handgemachte Projekte.\n- **Stile:** die Varianten des Boho-Stils, von minimalistisch bis Glam, mit ihren Merkmalen und Paletten.\n- **Werkzeuge:** ein Quiz, mit dem du deinen Stil entdeckst, und ein Paletten-Generator.\n\n## Wie wir schreiben\n\nDie Artikel werden von der **Boho-Chic-Redaktion** gezeichnet und für jede Sprache angepasst, nicht Wort für Wort übersetzt. Wir halten uns an ein paar einfache Regeln:\n\n1. **Keine erfundenen Daten.** Wir veröffentlichen keine Statistiken, Umfragen oder Zahlen, die wir nicht belegen können.\n2. **Keine bezahlten Bewertungen und keine erfundenen Erfahrungsberichte.** Falls ein Inhalt einmal gesponsert ist, sagen wir das deutlich sichtbar.\n3. **Tipps, die du umsetzen kannst.** Wir erklären lieber, warum etwas funktioniert, als Produkte aufzuzählen.\n4. **Respekt vor der Herkunft.** Wenn ein Stück oder eine Technik aus einer bestimmten Kultur stammt, nennen wir das.\n\n## Warum Illustrationen\n\nAlle Bilder der Website sind eigene Vektorillustrationen: Federn, Traumfänger, Makramee, Pampasgras, Rattansessel. Sie sind sehr klein, wirken auf jedem Bildschirm scharf und passen zur Abendrot-Palette, die das Design leitet."
+  },
+  "quiz": {
+    "title": "Welcher Boho-Stil bist du? Boho-Stil-Quiz",
+    "heading": "Welcher Boho-Stil bist du?",
+    "eyebrow": "Stil-Quiz",
+    "description": "Beantworte fünf kurze Fragen und finde deinen Boho-Stil: minimalistisch, Scandi, Glam, tropisch, Vintage der Siebziger oder mediterran, samt Ratgeber.",
+    "intro": "Fünf Fragen, keine richtigen oder falschen Antworten. Wähle, was dir zuerst einfällt.",
+    "start": "Quiz starten",
+    "back": "Zurück",
+    "restart": "Quiz wiederholen",
+    "progress": "Frage {i} von {n}",
+    "resultEyebrow": "Dein Boho-Stil ist",
+    "readGuide": "Den ganzen Ratgeber lesen",
+    "alsoLike": "Das könnte dir auch gefallen",
+    "noscript": "Das Quiz benötigt JavaScript. Alle Stile findest du im Bereich Stile.",
+    "questions": [
+      {
+        "q": "Es ist Sonntagmorgen. Wo möchtest du am liebsten sein?",
+        "a": [
+          "In einem hellen Wohnzimmer, fast ohne Möbel",
+          "Unter einer Wolldecke am Fenster",
+          "In einem Café mit Samt und goldenen Lampen",
+          "In einem Innenhof voller riesiger Pflanzen",
+          "Beim Stöbern auf einem Flohmarkt",
+          "Auf einer weiß gekalkten Terrasse mit Blick aufs Meer"
+        ]
+      },
+      {
+        "q": "Wähle einen Stoff.",
+        "a": [
+          "Gewaschenes Leinen",
+          "Grobe Wolle",
+          "Samt",
+          "Baumwolle mit Blättermuster",
+          "Cord",
+          "Weiße Gaze"
+        ]
+      },
+      {
+        "q": "Welche Farbe darf nicht fehlen?",
+        "a": [
+          "Gebrochenes Weiß",
+          "Nebelgrau und helles Holz",
+          "Weinrot und Altgold",
+          "Dschungelgrün",
+          "Senfgelb und gebranntes Orange",
+          "Indigoblau"
+        ]
+      },
+      {
+        "q": "Dein Lieblingsaccessoire ist …",
+        "a": [
+          "Eine einzelne feine Kette",
+          "Eine Strickmütze",
+          "Lange, funkelnde Ohrringe",
+          "Ein breitkrempiger Strohhut",
+          "Eine runde Sonnenbrille",
+          "Espadrilles"
+        ]
+      },
+      {
+        "q": "Welchen Gegenstand würdest du in dein Zuhause stellen?",
+        "a": [
+          "Eine unglasierte Keramikvase",
+          "Einen Hocker aus hellem Holz",
+          "Einen Spiegel mit Goldrahmen",
+          "Eine riesige Monstera",
+          "Einen Plattenspieler",
+          "Einen Tonkrug"
+        ]
+      }
+    ]
+  },
+  "palette": {
+    "title": "Boho-Paletten-Generator: erstelle deine Boho-Farben",
+    "heading": "Boho-Paletten-Generator",
+    "eyebrow": "Farben von Erde und Himmel",
+    "description": "Erstelle deine Boho-Farbpalette: Wähle eine Stimmung, mische Töne, fixiere deine Favoriten und kopiere die Codes zum Einrichten oder Kleiden im Boho-Stil.",
+    "intro": "Wähle eine Stimmung und klicke auf „Mischen“, um die Reihenfolge zu ändern. Fixiere mit dem Schloss die Töne, die du behalten willst. Die Vorschau zeigt, wie ein Raum aussehen würde.",
+    "moodLabel": "Wähle eine Stimmung",
+    "shuffle": "Mischen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "copyAll": "Palette kopieren",
+    "lock": "Diese Farbe fixieren",
+    "previewLabel": "Vorschau eines Raums mit dieser Palette",
+    "roles": [
+      "Wand",
+      "Textil",
+      "Holz",
+      "Akzent",
+      "Pflanze"
+    ],
+    "tip": "Tipp: Nimm die erste Farbe für große Flächen, die zweite und dritte für Textilien und Möbel und den Akzent nur für Details.",
+    "noscript": "Der Generator benötigt JavaScript. Unten findest du die vollständigen Paletten.",
+    "moods": [
+      {
+        "id": "desierto",
+        "name": "Wüste bei Sonnenuntergang",
+        "colors": [
+          "Sand",
+          "Terrakotta",
+          "Ocker",
+          "Pflaume",
+          "Salbei"
+        ]
+      },
+      {
+        "id": "bosque",
+        "name": "Wald und Dschungel",
+        "colors": [
+          "Leinen",
+          "Moos",
+          "Rinde",
+          "Senf",
+          "Farn"
+        ]
+      },
+      {
+        "id": "mediterraneo",
+        "name": "Mediterran",
+        "colors": [
+          "Kalk",
+          "Indigo",
+          "Espartogras",
+          "Ägäis",
+          "Olive"
+        ]
+      },
+      {
+        "id": "setentas",
+        "name": "Siebziger Jahre",
+        "colors": [
+          "Creme",
+          "Gebranntes Orange",
+          "Schokolade",
+          "Senf",
+          "Avocado"
+        ]
+      },
+      {
+        "id": "noche",
+        "name": "Mondnacht",
+        "colors": [
+          "Silber",
+          "Indigo",
+          "Pflaume",
+          "Altgold",
+          "Lavendel"
+        ]
+      },
+      {
+        "id": "glam",
+        "name": "Rosé und Gold",
+        "colors": [
+          "Elfenbein",
+          "Altrosa",
+          "Weinrot",
+          "Gold",
+          "Smaragd"
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "small": "Texte der {editorial}. Keine erfundenen Daten, keine bezahlten Bewertungen:",
+    "howLink": "so arbeiten wir",
+    "explore": "Entdecken",
+    "allTopics": "Alle Themen",
+    "rss": "Per RSS abonnieren",
+    "tools": "Werkzeuge"
+  }
+}

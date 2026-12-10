@@ -1,0 +1,23 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('topics') }}"
+pageId: topics
+motif: flor
+schemaType: CollectionPage
+eleventyComputed:
+  title: "{{ i18n[lang].topics.title }}"
+  heading: "{{ i18n[lang].topics.heading }}"
+  navLabel: "{{ i18n[lang].topics.heading }}"
+  eyebrow: "{{ i18n[lang].topics.eyebrow }}"
+  description: "{{ i18n[lang].topics.description }}"
+---
+{%- set t = i18n[lang] -%}
+<div class="topic-index">
+  {%- for tp in collections.topicPages %}{% if tp.lang == lang and tp.items.length > 1 %}
+  <section class="topic-block" aria-labelledby="tp-{{ tp.slug }}">
+    <h2 id="tp-{{ tp.slug }}"><a href="{{ lang | route('topic', tp.slug) }}">{{ tp.label }}</a> <span class="count">{{ tp.items.length }}</span></h2>
+    <ul>{% for item in tp.items | limit(5) %}<li><a href="{{ item.url }}">{{ item.data.title }}</a></li>{% endfor %}</ul>
+  </section>
+  {%- endif %}{% endfor %}
+</div>

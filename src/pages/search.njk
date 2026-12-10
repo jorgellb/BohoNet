@@ -1,0 +1,25 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('search') }}"
+pageId: search
+motif: luna
+noindex: true
+eleventyComputed:
+  title: "{{ i18n[lang].search.title }}"
+  heading: "{{ i18n[lang].search.heading }}"
+  navLabel: "{{ i18n[lang].search.heading }}"
+  description: "{{ i18n[lang].search.description }}"
+---
+{%- set t = i18n[lang] -%}
+<form class="search-form" role="search" action="{{ lang | route('search') }}" data-search data-index="{{ lang | route('searchIndex') }}"
+  data-msg-short="{{ t.search.tooShort }}" data-msg-one="{{ t.search.one }}" data-msg-many="{{ t.search.many }}" data-msg-none="{{ t.search["none"] }}">
+  <label for="q">{{ t.search.label }}</label>
+  <div class="search-row">
+    <input id="q" name="q" type="search" placeholder="{{ t.search.placeholder }}" autocomplete="off" required minlength="2">
+    <button class="btn btn-sun" type="submit">{{ t.search.button }}</button>
+  </div>
+</form>
+<p class="search-status" role="status" aria-live="polite"></p>
+<ol class="search-results"></ol>
+<noscript><p>{{ t.search.noscript }} <a href="{{ lang | route('topics') }}">{{ t.footer.allTopics }}</a>.</p></noscript>

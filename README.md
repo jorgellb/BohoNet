@@ -1,6 +1,6 @@
 # Boho Chic — boho-chic.net
 
-Portal de moda y hogar boho chic construido con [Eleventy 3](https://www.11ty.dev/) y desplegado en Cloudflare Pages.
+Portal multilingüe (es, en, fr, de, it, pt) de moda, hogar y estilos boho chic construido con [Eleventy 3](https://www.11ty.dev/) y desplegado en Cloudflare Pages.
 
 ## Comandos
 
@@ -9,23 +9,27 @@ Portal de moda y hogar boho chic construido con [Eleventy 3](https://www.11ty.de
 | `npm run dev` | Servidor local con recarga en `http://localhost:8080` |
 | `npm run build` | Build de producción en `_site/` (HTML minificado, imágenes OG, iconos) |
 | `npm test` | Build + comprobaciones SEO automáticas (`tests/seo.test.js`) |
-| `npm run deploy` | Build y subida a Cloudflare Pages con Wrangler |
+| `npm run deploy` | Buil## Estructura
 
-## Estructura
-
-- `src/moda/*.md`, `src/hogar/*.md` — artículos (front matter: `title`, `seoTitle`, `description`, `date`, `tags`, `motif`, `keyword`, `faq`).
-- `src/_data/` — configuración del sitio (`site.js`), etiquetas de temas (`topicLabels.js`) y glosario (`glosario.json`).
-- `src/_includes/` — layouts y parciales Nunjucks.
-- `lib/motifs.js` — ilustraciones SVG animadas (pluma, atrapasueños, macramé, pampa, sol, luna, sillón pavo real, planta, alfombra, arco, sombrero, joyas, vestido, flor).
-- `lib/og.js` — genera las imágenes Open Graph 1200×630 (texto convertido a trazados con opentype.js, sin depender de fuentes del sistema).
-- `lib/schema.js` — grafo JSON-LD (Organization, WebSite, WebPage, BreadcrumbList, BlogPosting, FAQPage, ItemList, DefinedTermSet).
-- `src/static/` — `_headers` (seguridad y caché), `_redirects`, favicon.
+- `src/content/<lang>/<fashion|home|styles>/*.md` — artículos. Cada traducción lleva `translationKey` (el slug español) y su propio slug localizado; el idioma, la sección y la URL salen de la ruta (`src/content/content.11tydata.js`).
+- `lib/i18n.js` — idiomas, segmentos de URL por idioma (`/moda/`, `/en/fashion/`, `/fr/mode/`…) y `route()`.
+- `src/_data/i18n/<lang>.json` — todos los textos de la interfaz, títulos y descripciones de las páginas de sistema, test y paletas.
+- `src/_data/glossary/<lang>.json` — glosario (37 términos) por idioma.
+- `src/pages/` — páginas paginadas por idioma: portada, secciones, temas, glosario, test de estilo, generador de paletas, búsqueda, 404, feeds e índices de búsqueda.
+- `lib/motifs.js` — ilustraciones SVG animadas (pluma, atrapasueños, macramé, pampa, sol, luna, sillón, planta, alfombra, arco, sombrero, joyas, vestido, farol, concha, flor).
+- `lib/palettes.js` — colores del generador de paletas y orden de estilos del test.
+- `lib/og.js` — imágenes Open Graph 1200×630 por página e idioma.
+- `lib/schema.js` — grafo JSON-LD con `inLanguage` y `workTranslation` entre versiones.
+- `src/assets/js/theme.js` (día/noche sin parpadeo) y `main.js` (paralaje, test, paletas, filtro del glosario, buscador, progreso de lectura, menú móvil).
 
 ## Añadir un artículo
 
-Crea `src/moda/mi-articulo.md` o `src/hogar/mi-articulo.md` con el mismo front matter que los existentes.
-`motif` debe ser una de: pluma, atrapasuenos, macrame, pampa, sol, luna, sillon, planta, alfombra, arco, sombrero, joyas, vestido, flor.
-`tags` deben existir en `src/_data/topicLabels.js`. Ejecuta `npm test` antes de publicar.
+1. Crea `src/content/es/<sección>/mi-articulo.md` con el front matter de los existentes (`title`, `seoTitle`, `description`, `date`, `tags`, `motif`, `keyword`, `faq`).
+2. Crea sus traducciones en `src/content/<lang>/<sección>/<slug-localizado>.md` con `translationKey: mi-articulo`.
+3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `glossary`, `quiz`, `palette`): la URL se resuelve en el idioma de cada página.
+4. `tags` deben existir en `topics.labels` de los diccionarios. Ejecuta `npm test`: comprueba hreflang recíproco, enlaces, longitudes, sitemap, feeds y redirecciones.
+
+s.js`. Ejecuta `npm test` antes de publicar.
 
 ## Cloudflare Pages
 

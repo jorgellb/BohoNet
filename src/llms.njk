@@ -1,0 +1,21 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Boho Chic
+
+> {{ i18n.en.siteDescription }} Published in six languages (es, en, fr, de, it, pt) by an independent editorial team: no invented data, no paid reviews.
+{% for lang in langs %}{% set t = i18n[lang] %}
+## {{ t.langName }}
+
+- [{{ t.home.title }}]({{ lang | langHome | abs }}): {{ t.home.description }}
+{%- for cat in categories %}
+- [{{ t.categories[cat].heading }}]({{ lang | route('hub', cat) | abs }}): {{ t.categories[cat].description }}
+{%- endfor %}
+- [{{ t.quiz.heading }}]({{ lang | route('quiz') | abs }}): {{ t.quiz.description }}
+- [{{ t.palette.heading }}]({{ lang | route('palette') | abs }}): {{ t.palette.description }}
+- [{{ t.glossary.heading }}]({{ lang | route('glossary') | abs }}): {{ t.glossary.description }}
+{%- for item in collections.articles | inLang(lang) %}
+- [{{ item.data.title }}]({{ item.url | abs }}): {{ item.data.description }}
+{%- endfor %}
+{% endfor %}
