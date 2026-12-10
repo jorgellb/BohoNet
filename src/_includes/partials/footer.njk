@@ -33,6 +33,7 @@
   </div>
   <div class="wrap footer-copy">
     <p>© {% year %} {{ site.name }} · boho-chic.net</p>
+    <p class="footer-legal"><a href="{{ lang | route('cookies') }}">{{ t.consent.page.heading }}</a> <button type="button" class="link-btn" data-consent-open hidden>{{ t.consent.footer }}</button></p>
     <ul class="footer-langs" aria-label="{{ t.nav.language }}">
       {%- for l in langs %}{% if i18n[l] %}<li><a href="{{ l | langHome }}" hreflang="{{ hreflangCodes[l] }}" lang="{{ hreflangCodes[l] }}">{{ i18n[l].langName }}</a></li>{% endif %}{% endfor %}
     </ul>

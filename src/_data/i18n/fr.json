@@ -1203,5 +1203,84 @@
       "Cheveux et maquillage"
     ],
     "extras": "Autres guides pour vous"
+  },
+  "consent": {
+    "eyebrow": "Cookies",
+    "title": "Vous décidez de ce que nous gardons",
+    "text": "Ici, pas de cookies publicitaires ni de suivi. Avec votre accord, nous gardons dans ce navigateur votre profil de style et les guides que vous avez lus, pour personnaliser le guide.",
+    "policy": "Politique de cookies",
+    "accept": "Accepter",
+    "reject": "Refuser",
+    "configure": "Personnaliser",
+    "dialogTitle": "Paramètres des cookies",
+    "dialogIntro": "Choisissez ce que nous pouvons garder dans ce navigateur. Vous pouvez changer d'avis à tout moment depuis le pied de page.",
+    "necessaryTitle": "Nécessaires",
+    "necessaryBadge": "Toujours actifs",
+    "necessaryText": "Ils retiennent votre choix ici et votre préférence pour le mode jour ou nuit.",
+    "personalTitle": "Personnalisation",
+    "personalText": "Ils gardent votre profil de style (saison de couleur, forme du visage, silhouette et contraste) et les guides que vous avez lus, pour signaler ce qui vous correspond dans les planches et votre progression dans le parcours. Ils ne quittent jamais ce navigateur.",
+    "statsTitle": "Statistiques sans cookies",
+    "statsBadge": "Rien n'est gardé",
+    "statsText": "Nous comptons les visites avec Cloudflare Web Analytics, qui n'utilise pas de cookies, ne garde rien sur votre appareil et ne vous identifie pas.",
+    "rejectAll": "Tout refuser",
+    "save": "Enregistrer mes choix",
+    "acceptAll": "Tout accepter",
+    "close": "Fermer",
+    "footer": "Paramètres des cookies",
+    "saveAsk": "Enregistrer ce résultat dans votre profil de style ? Il reste uniquement dans ce navigateur.",
+    "saveAskBtn": "Enregistrer dans mon profil",
+    "profileOff": "Votre profil de style est désactivé. Activez-le pour garder ici les résultats de vos tests ; ils restent uniquement dans ce navigateur.",
+    "profileOn": "Activer mon profil",
+    "page": {
+      "title": "Politique de cookies : ce que nous gardons et pourquoi",
+      "heading": "Politique de cookies",
+      "eyebrow": "Confidentialité",
+      "description": "Ce que boho-chic.net garde dans votre navigateur, pourquoi, pendant combien de temps et comment changer votre choix. Aucun cookie publicitaire.",
+      "intro": "Boho Chic n'utilise ni cookies publicitaires ni cookies de suivi. Voici ce que nous gardons dans votre navigateur, pourquoi, et comment changer d'avis.",
+      "whatTitle": "Cookies et stockage local",
+      "whatText": "Les cookies sont de petits fichiers qu'un site enregistre dans votre navigateur. Ce site n'en dépose aucun : il utilise le stockage local du navigateur (localStorage), qui fonctionne de façon semblable et que la réglementation traite de la même manière. Ce qui y est gardé reste sur votre appareil et n'est jamais envoyé à nos serveurs.",
+      "tableTitle": "Ce que nous gardons",
+      "cols": {
+        "name": "Nom",
+        "purpose": "Finalité",
+        "duration": "Durée",
+        "category": "Type"
+      },
+      "items": [
+        {
+          "name": "boho-consent",
+          "purpose": "Retenir vos choix concernant les cookies.",
+          "duration": "12 mois",
+          "category": "Nécessaire"
+        },
+        {
+          "name": "boho-theme",
+          "purpose": "Retenir votre préférence pour le mode jour ou nuit.",
+          "duration": "Jusqu'à ce que vous l'effaciez",
+          "category": "Nécessaire"
+        },
+        {
+          "name": "boho-profile",
+          "purpose": "Garder les résultats de vos tests de style.",
+          "duration": "Jusqu'à ce que vous l'effaciez ou retiriez votre accord",
+          "category": "Personnalisation"
+        },
+        {
+          "name": "boho-read",
+          "purpose": "Retenir les guides que vous avez lus.",
+          "duration": "Jusqu'à ce que vous l'effaciez ou retiriez votre accord",
+          "category": "Personnalisation"
+        }
+      ],
+      "statsTitle": "Statistiques de visite",
+      "statsText": "Nous utilisons Cloudflare Web Analytics pour savoir combien de personnes visitent chaque page. Il n'utilise pas de cookies, ne garde rien sur votre appareil et ne crée pas de profils : il compte seulement les visites de façon globale. C'est pourquoi il ne demande pas votre accord.",
+      "pinTitle": "Boutons Pinterest",
+      "pinText": "Les boutons « Enregistrer sur Pinterest » sont de simples liens : nous ne chargeons rien de Pinterest sur ce site. Si vous en touchez un, Pinterest s'ouvre et sa propre politique de confidentialité s'applique.",
+      "changeTitle": "Comment changer votre choix",
+      "changeText": "Vous pouvez accepter, refuser ou modifier votre choix à tout moment depuis « Paramètres des cookies », en bas de chaque page. Si vous retirez votre accord pour la personnalisation, nous effaçons aussitôt votre profil de style et les guides lus.",
+      "browserTitle": "L'effacer depuis votre navigateur",
+      "browserText": "Vous pouvez aussi tout effacer depuis les réglages de votre navigateur, dans la rubrique données des sites ou confidentialité.",
+      "updated": "Dernière mise à jour : 10 décembre 2026"
+    }
   }
 }

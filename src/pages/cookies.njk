@@ -1,0 +1,43 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('cookies') }}"
+pageId: cookies
+motif: luna
+pageClass: prose-page
+noindex: true
+eleventyComputed:
+  title: "{{ i18n[lang].consent.page.title }}"
+  heading: "{{ i18n[lang].consent.page.heading }}"
+  navLabel: "{{ i18n[lang].consent.page.heading }}"
+  eyebrow: "{{ i18n[lang].consent.page.eyebrow }}"
+  description: "{{ i18n[lang].consent.page.description }}"
+  lead: "{{ i18n[lang].consent.page.intro }}"
+---
+{%- set ck = i18n[lang].consent -%}
+{%- set c = ck.page -%}
+<div class="prose ck-policy">
+  <h2>{{ c.whatTitle }}</h2>
+  <p>{{ c.whatText }}</p>
+  <h2>{{ c.tableTitle }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th scope="col">{{ c.cols.name }}</th><th scope="col">{{ c.cols.purpose }}</th><th scope="col">{{ c.cols.duration }}</th><th scope="col">{{ c.cols.category }}</th></tr></thead>
+      <tbody>
+        {%- for it in c.items %}
+        <tr><th scope="row"><code>{{ it.name }}</code></th><td>{{ it.purpose }}</td><td>{{ it.duration }}</td><td>{{ it.category }}</td></tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <h2>{{ c.statsTitle }}</h2>
+  <p>{{ c.statsText }}</p>
+  <h2>{{ c.pinTitle }}</h2>
+  <p>{{ c.pinText }}</p>
+  <h2>{{ c.changeTitle }}</h2>
+  <p>{{ c.changeText }}</p>
+  <p><button type="button" class="btn btn-sun" data-consent-open hidden>{{ ck.footer }}</button></p>
+  <h2>{{ c.browserTitle }}</h2>
+  <p>{{ c.browserText }}</p>
+  <p class="ck-updated">{{ c.updated }}</p>
+</div>

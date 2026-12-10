@@ -76,6 +76,7 @@
 </head>
 <body class="{{ bodyClass or '' }}" data-mine-label="{{ i18n[lang].profile.mine if i18n[lang].profile else '' }}">
 <a class="skip" href="#contenido">{{ t.a11y.skip }}</a>
+{% include "partials/consent.njk" %}
 {% include "partials/header.njk" %}
 <main id="contenido" tabindex="-1">
 {{ content | safe }}

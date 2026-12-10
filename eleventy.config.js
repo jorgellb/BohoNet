@@ -58,7 +58,7 @@ const pinterestUrl = (pageUrl, media, text) =>
 
 function resolveKey(key, lang) {
   if (key.startsWith("hub:")) return route("hub", lang, key.slice(4));
-  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel", "bodyshape", "contrast", "profile"].includes(key)) return route(key, lang);
+  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel", "bodyshape", "contrast", "profile", "cookies"].includes(key)) return route(key, lang);
   const entry = TMAP[key];
   if (!entry) throw new Error(`[boho] {% link "${key}" %}: no existe ningún artículo con esa clave`);
   return (entry[lang] || entry[DEFAULT_LANG]).url;

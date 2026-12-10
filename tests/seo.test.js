@@ -339,3 +339,21 @@ test("recorrido de la guía: cada artículo lleva su barra de pasos y el mapa de
     }
   }
 });
+
+test("cookies: cada página lleva la cajita (Rechazar y Aceptar con el mismo peso) y enlaza la política de su idioma", () => {
+  const policy = Object.fromEntries(pages.filter((p) => p.html.includes('class="prose ck-policy"')).map((p) => [p.lang, p.rel]));
+  assert.deepEqual(Object.keys(policy).sort(), [...LANGS].sort(), "la política de cookies no está en todos los idiomas");
+  for (const rel of Object.values(policy)) assert.ok(!indexable.some((p) => p.rel === rel), `${rel}: la política debería ser noindex`);
+  for (const { rel, html, lang } of pages.filter((p) => p.html.includes("<body"))) {
+    const box = html.match(/<section class="cookie-box"[\s\S]*?<\/section>/)?.[0];
+    assert.ok(box, `${rel}: falta la cajita de cookies`);
+    assert.match(box, / hidden[ >]/, `${rel}: la cajita debe empezar oculta (sin JavaScript no se guarda nada)`);
+    const cls = (v) => box.match(new RegExp(`<button type="button" class="([^"]+)" data-consent-set="${v}"`))?.[1];
+    assert.ok(cls("reject") && cls("reject") === cls("accept"), `${rel}: Rechazar y Aceptar deben tener el mismo estilo`);
+    assert.match(box, /data-consent-open/, `${rel}: falta Configurar`);
+    assert.ok(box.includes(`href="${policy[lang]}"`), `${rel}: la cajita no enlaza la política de su idioma`);
+    assert.match(html, /<dialog class="cookie-dialog"[\s\S]*?data-consent-personal[\s\S]*?<\/dialog>/, `${rel}: falta la ventana de configuración`);
+    assert.ok(!/<input[^>]*data-consent-personal[^>]*checked/.test(html), `${rel}: Personalización no puede venir marcada`);
+    assert.ok(html.includes(`<p class="footer-legal"><a href="${policy[lang]}">`), `${rel}: el pie no enlaza la política`);
+  }
+});

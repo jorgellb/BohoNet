@@ -1203,5 +1203,84 @@
       "Capelli e trucco"
     ],
     "extras": "Altre guide per te"
+  },
+  "consent": {
+    "eyebrow": "Cookie",
+    "title": "Decidi tu cosa salviamo",
+    "text": "Qui niente cookie pubblicitari né di tracciamento. Con il tuo permesso, salviamo in questo browser il tuo profilo di stile e le guide che hai letto, per personalizzare la guida.",
+    "policy": "Informativa sui cookie",
+    "accept": "Accetta",
+    "reject": "Rifiuta",
+    "configure": "Personalizza",
+    "dialogTitle": "Impostazioni dei cookie",
+    "dialogIntro": "Scegli cosa possiamo salvare in questo browser. Puoi cambiare idea quando vuoi dal fondo della pagina.",
+    "necessaryTitle": "Necessari",
+    "necessaryBadge": "Sempre attivi",
+    "necessaryText": "Ricordano la scelta che fai qui e se preferisci la modalità giorno o notte.",
+    "personalTitle": "Personalizzazione",
+    "personalText": "Salvano il tuo profilo di stile (stagione armocromatica, forma del viso, silhouette e contrasto) e le guide che hai letto, per evidenziare ciò che è tuo nelle tavole e i tuoi progressi nel percorso. Non escono mai da questo browser.",
+    "statsTitle": "Statistiche senza cookie",
+    "statsBadge": "Non salvano nulla",
+    "statsText": "Contiamo le visite con Cloudflare Web Analytics, che non usa cookie, non salva nulla sul tuo dispositivo e non ti identifica.",
+    "rejectAll": "Rifiuta tutto",
+    "save": "Salva le mie scelte",
+    "acceptAll": "Accetta tutto",
+    "close": "Chiudi",
+    "footer": "Impostazioni dei cookie",
+    "saveAsk": "Vuoi salvare questo risultato nel tuo profilo di stile? Resta solo in questo browser.",
+    "saveAskBtn": "Salva nel mio profilo",
+    "profileOff": "Il tuo profilo di stile è disattivato. Attivalo per salvare qui i risultati dei test; restano solo in questo browser.",
+    "profileOn": "Attiva il mio profilo",
+    "page": {
+      "title": "Informativa sui cookie: cosa salviamo e perché",
+      "heading": "Informativa sui cookie",
+      "eyebrow": "Privacy",
+      "description": "Cosa salva boho-chic.net nel tuo browser, a che scopo, per quanto tempo e come cambiare la tua scelta. Nessun cookie pubblicitario o di tracciamento.",
+      "intro": "Boho Chic non usa cookie pubblicitari né di tracciamento. Qui ti spieghiamo cosa salviamo nel tuo browser, a che scopo e come cambiare idea.",
+      "whatTitle": "Cookie e archiviazione locale",
+      "whatText": "I cookie sono piccoli file che un sito salva nel tuo browser. Questo sito non ne installa: usa l'archiviazione locale del browser (localStorage), che funziona in modo simile e che la normativa tratta allo stesso modo. Ciò che vi è salvato resta sul tuo dispositivo e non viene mai inviato ai nostri server.",
+      "tableTitle": "Cosa salviamo",
+      "cols": {
+        "name": "Nome",
+        "purpose": "Scopo",
+        "duration": "Durata",
+        "category": "Tipo"
+      },
+      "items": [
+        {
+          "name": "boho-consent",
+          "purpose": "Ricordare le tue scelte sui cookie.",
+          "duration": "12 mesi",
+          "category": "Necessario"
+        },
+        {
+          "name": "boho-theme",
+          "purpose": "Ricordare se preferisci la modalità giorno o notte.",
+          "duration": "Finché non lo cancelli",
+          "category": "Necessario"
+        },
+        {
+          "name": "boho-profile",
+          "purpose": "Salvare i risultati dei tuoi test di stile.",
+          "duration": "Finché non lo cancelli o revochi il permesso",
+          "category": "Personalizzazione"
+        },
+        {
+          "name": "boho-read",
+          "purpose": "Ricordare quali guide hai letto.",
+          "duration": "Finché non lo cancelli o revochi il permesso",
+          "category": "Personalizzazione"
+        }
+      ],
+      "statsTitle": "Statistiche delle visite",
+      "statsText": "Usiamo Cloudflare Web Analytics per sapere quante persone visitano ogni pagina. Non usa cookie, non salva nulla sul tuo dispositivo e non crea profili: conta solo le visite in forma aggregata. Per questo non ha bisogno del tuo permesso.",
+      "pinTitle": "Pulsanti di Pinterest",
+      "pinText": "I pulsanti «Salva su Pinterest» sono semplici link: su questo sito non carichiamo nulla da Pinterest. Se ne tocchi uno, si apre Pinterest e da lì vale la sua informativa sulla privacy.",
+      "changeTitle": "Come cambiare la tua scelta",
+      "changeText": "Puoi accettare, rifiutare o cambiare la tua scelta in qualsiasi momento da «Impostazioni dei cookie», in fondo a ogni pagina. Se revochi il permesso di personalizzazione, cancelliamo subito il tuo profilo di stile e le guide lette.",
+      "browserTitle": "Cancellarlo dal browser",
+      "browserText": "Puoi anche cancellare tutto ciò che è salvato dalle impostazioni del browser, nella sezione dati dei siti o privacy.",
+      "updated": "Ultimo aggiornamento: 10 dicembre 2026"
+    }
   }
 }

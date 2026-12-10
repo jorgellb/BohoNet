@@ -1,0 +1,43 @@
+{#- Cajita de cookies (sin JavaScript no se muestra: entonces tampoco se guarda nada) y su ventana de configuración. -#}
+{%- set ck = i18n[lang].consent -%}
+<section class="cookie-box" data-consent-box hidden aria-labelledby="ck-title">
+  <svg class="ck-art" viewBox="0 0 56 66" aria-hidden="true"><path d="M3 64V29a25 25 0 0 1 50 0v35z" class="ck-arch"/><circle cx="25" cy="33" r="11" class="ck-moon"/><circle cx="30.5" cy="29.5" r="10" class="ck-arch"/><circle cx="38" cy="45" r="1.6" class="ck-star"/><circle cx="15" cy="50" r="1.2" class="ck-star"/><circle cx="40" cy="20" r="1.1" class="ck-star"/></svg>
+  <div class="ck-body">
+    <p class="ck-eyebrow">{{ ck.eyebrow }}</p>
+    <h2 class="ck-title" id="ck-title">{{ ck.title }}</h2>
+    <p class="ck-text">{{ ck.text }} <a href="{{ lang | route('cookies') }}">{{ ck.policy }}</a></p>
+  </div>
+  <div class="ck-actions">
+    <button type="button" class="btn ck-choice" data-consent-set="reject">{{ ck.reject }}</button>
+    <button type="button" class="btn ck-choice" data-consent-set="accept">{{ ck.accept }}</button>
+    <button type="button" class="ck-config" data-consent-open>{{ ck.configure }}</button>
+  </div>
+</section>
+<dialog class="cookie-dialog" data-consent-dialog aria-labelledby="ckd-title">
+  <div class="ckd-head">
+    <p class="ck-eyebrow">{{ ck.eyebrow }}</p>
+    <h2 id="ckd-title">{{ ck.dialogTitle }}</h2>
+    <button type="button" class="ckd-close" data-consent-close aria-label="{{ ck.close }}"><span aria-hidden="true">×</span></button>
+  </div>
+  <p class="ckd-intro">{{ ck.dialogIntro }}</p>
+  <ul class="ck-cats">
+    <li class="ck-cat">
+      <div class="ck-cat-head"><h3>{{ ck.necessaryTitle }}</h3><span class="ck-badge">{{ ck.necessaryBadge }}</span></div>
+      <p>{{ ck.necessaryText }}</p>
+    </li>
+    <li class="ck-cat">
+      <div class="ck-cat-head"><h3 id="ck-personal-h">{{ ck.personalTitle }}</h3><label class="ck-switch"><input type="checkbox" role="switch" data-consent-personal aria-labelledby="ck-personal-h" aria-describedby="ck-personal-d"><span class="ck-track" aria-hidden="true"></span></label></div>
+      <p id="ck-personal-d">{{ ck.personalText }}</p>
+    </li>
+    <li class="ck-cat">
+      <div class="ck-cat-head"><h3>{{ ck.statsTitle }}</h3><span class="ck-badge">{{ ck.statsBadge }}</span></div>
+      <p>{{ ck.statsText }}</p>
+    </li>
+  </ul>
+  <div class="ck-actions ckd-actions">
+    <button type="button" class="btn ck-choice" data-consent-set="reject">{{ ck.rejectAll }}</button>
+    <button type="button" class="btn btn-line ck-save" data-consent-set="save">{{ ck.save }}</button>
+    <button type="button" class="btn ck-choice" data-consent-set="accept">{{ ck.acceptAll }}</button>
+  </div>
+  <p class="ckd-policy"><a href="{{ lang | route('cookies') }}">{{ ck.policy }}</a></p>
+</dialog>

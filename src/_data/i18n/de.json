@@ -1204,5 +1204,84 @@
       "Haare und Make-up"
     ],
     "extras": "Weitere Ratgeber für dich"
+  },
+  "consent": {
+    "eyebrow": "Cookies",
+    "title": "Du entscheidest, was wir speichern",
+    "text": "Hier gibt es keine Werbe- oder Tracking-Cookies. Mit deiner Erlaubnis speichern wir dein Stilprofil und die gelesenen Ratgeber in diesem Browser, um den Stilratgeber für dich anzupassen.",
+    "policy": "Cookie-Richtlinie",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen",
+    "configure": "Einstellungen",
+    "dialogTitle": "Cookie-Einstellungen",
+    "dialogIntro": "Wähle, was wir in diesem Browser speichern dürfen. Du kannst es jederzeit unten auf der Seite ändern.",
+    "necessaryTitle": "Notwendig",
+    "necessaryBadge": "Immer aktiv",
+    "necessaryText": "Sie merken sich deine Auswahl hier und ob du den Tag- oder Nachtmodus magst.",
+    "personalTitle": "Personalisierung",
+    "personalText": "Sie speichern dein Stilprofil (Farbtyp, Gesichtsform, Figurtyp und Kontrast) und die gelesenen Ratgeber, damit wir in den Grafiken markieren, was zu dir gehört, und deinen Fortschritt auf dem Weg zeigen. Sie verlassen diesen Browser nie.",
+    "statsTitle": "Statistik ohne Cookies",
+    "statsBadge": "Speichert nichts",
+    "statsText": "Wir zählen Besuche mit Cloudflare Web Analytics. Es nutzt keine Cookies, speichert nichts auf deinem Gerät und erkennt dich nicht wieder.",
+    "rejectAll": "Alle ablehnen",
+    "save": "Auswahl speichern",
+    "acceptAll": "Alle akzeptieren",
+    "close": "Schließen",
+    "footer": "Cookie-Einstellungen",
+    "saveAsk": "Dieses Ergebnis in deinem Stilprofil speichern? Es bleibt nur in diesem Browser.",
+    "saveAskBtn": "In meinem Profil speichern",
+    "profileOff": "Dein Stilprofil ist ausgeschaltet. Schalte es ein, um hier deine Testergebnisse zu speichern; sie bleiben nur in diesem Browser.",
+    "profileOn": "Mein Profil einschalten",
+    "page": {
+      "title": "Cookie-Richtlinie: was wir speichern und warum",
+      "heading": "Cookie-Richtlinie",
+      "eyebrow": "Datenschutz",
+      "description": "Was boho-chic.net in deinem Browser speichert, wofür, wie lange und wie du deine Auswahl änderst. Keine Werbe- oder Tracking-Cookies.",
+      "intro": "Boho Chic nutzt keine Werbe- oder Tracking-Cookies. Hier erfährst du, was wir in deinem Browser speichern, wofür und wie du deine Meinung änderst.",
+      "whatTitle": "Cookies und lokaler Speicher",
+      "whatText": "Cookies sind kleine Dateien, die eine Website in deinem Browser ablegt. Diese Seite setzt keine: Sie nutzt den lokalen Speicher des Browsers (localStorage), der ähnlich funktioniert und rechtlich gleich behandelt wird. Was dort liegt, bleibt auf deinem Gerät und wird nie an unsere Server gesendet.",
+      "tableTitle": "Was wir speichern",
+      "cols": {
+        "name": "Name",
+        "purpose": "Zweck",
+        "duration": "Dauer",
+        "category": "Art"
+      },
+      "items": [
+        {
+          "name": "boho-consent",
+          "purpose": "Deine Cookie-Auswahl merken.",
+          "duration": "12 Monate",
+          "category": "Notwendig"
+        },
+        {
+          "name": "boho-theme",
+          "purpose": "Merken, ob du den Tag- oder Nachtmodus magst.",
+          "duration": "Bis du es löschst",
+          "category": "Notwendig"
+        },
+        {
+          "name": "boho-profile",
+          "purpose": "Die Ergebnisse deiner Stiltests speichern.",
+          "duration": "Bis du es löschst oder die Erlaubnis widerrufst",
+          "category": "Personalisierung"
+        },
+        {
+          "name": "boho-read",
+          "purpose": "Merken, welche Ratgeber du gelesen hast.",
+          "duration": "Bis du es löschst oder die Erlaubnis widerrufst",
+          "category": "Personalisierung"
+        }
+      ],
+      "statsTitle": "Besuchsstatistik",
+      "statsText": "Wir nutzen Cloudflare Web Analytics, um zu sehen, wie viele Menschen jede Seite besuchen. Es nutzt keine Cookies, speichert nichts auf deinem Gerät und erstellt keine Profile: Es zählt Besuche nur in Summe. Deshalb braucht es deine Erlaubnis nicht.",
+      "pinTitle": "Pinterest-Buttons",
+      "pinText": "Die Buttons „Auf Pinterest merken“ sind normale Links: Wir laden auf dieser Seite nichts von Pinterest. Wenn du einen antippst, öffnet sich Pinterest, und ab dort gilt dessen eigene Datenschutzerklärung.",
+      "changeTitle": "So änderst du deine Auswahl",
+      "changeText": "Du kannst jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite zustimmen, ablehnen oder deine Auswahl ändern. Widerrufst du die Erlaubnis für die Personalisierung, löschen wir sofort dein Stilprofil und die gelesenen Ratgeber.",
+      "browserTitle": "Im Browser löschen",
+      "browserText": "Du kannst auch alles Gespeicherte in den Einstellungen deines Browsers löschen, unter Website-Daten oder Datenschutz.",
+      "updated": "Zuletzt aktualisiert: 10. Dezember 2026"
+    }
   }
 }

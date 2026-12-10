@@ -27,15 +27,27 @@ Portal multilingüe (es, en, fr, de, it, pt) de moda, hogar y estilos boho chic 
 - `lib/schema.js` — grafo JSON-LD con `inLanguage` y `workTranslation` entre versiones.
 - `src/assets/js/theme.js` (día/noche sin parpadeo) y `main.js` (paralaje, test, paletas, filtro del glosario, buscador, progreso de lectura, menú móvil, test de colorimetría, calculadoras de forma de cara, silueta y contraste, combinador de colores, perfil de estilo y recorrido).
 
+## Cookies y consentimiento
+
+La web no instala cookies ni carga servicios de terceros. Todo lo que guarda va al `localStorage` del navegador, y la cajita de cookies (`src/_includes/partials/consent.njk`; lógica en `main.js`, apartados 0 y 0b) lo separa así:
+
+| Clave | Categoría | Permiso |
+|---|---|---|
+| `boho-consent` | Necesaria: la propia elección `{v, t, personal}`; caduca a los 12 meses | No |
+| `boho-theme` | Necesaria: modo día/noche elegido | No |
+| `boho-profile`, `boho-read` | Personalización | Sí: sin permiso no se leen ni se escriben, y al retirarlo se borran |
+
+Rechazar y Aceptar tienen el mismo estilo (lo comprueba `npm test`), y «Configurar» abre la ventana con el interruptor de Personalización, apagado por defecto. Se puede cambiar la elección desde «Configurar cookies» en el pie de página o desde la política de cookies (`src/pages/cookies.njk`, textos en `consent` de los diccionarios). Sin permiso, las calculadoras dan el resultado y ofrecen «Guardar en mi perfil»: pulsarlo cuenta como dar permiso. Si añades un servicio o una categoría, sube `CONSENT_V` en `main.js` para volver a preguntar, y actualiza la tabla de la política.
+
 ## Perfil de estilo
 
-Los resultados de las pruebas (estación de color, forma de cara, silueta y contraste) se guardan solo en el navegador, en `localStorage['boho-profile']`; las guías leídas, en `localStorage['boho-read']`. La página «Mi perfil de estilo» (`noindex`) los reúne, propone lecturas y genera un fondo de pantalla 1080×1920 con la paleta. En las láminas, los elementos con `data-mine="campo:valor"` se marcan con «Tú» cuando coinciden con el perfil.
+Los resultados de las pruebas (estación de color, forma de cara, silueta y contraste) se guardan solo en el navegador, y solo con permiso de Personalización, en `localStorage['boho-profile']`; las guías leídas, en `localStorage['boho-read']`. La página «Mi perfil de estilo» (`noindex`) los reúne, propone lecturas y genera un fondo de pantalla 1080×1920 con la paleta. En las láminas, los elementos con `data-mine="campo:valor"` se marcan con «Tú» cuando coinciden con el perfil.
 
 ## Añadir un artículo
 
 1. Crea `src/content/es/<sección>/mi-articulo.md` (sección: `fashion`, `home`, `styles` o `guide`) con el front matter de los existentes (`title`, `seoTitle`, `description`, `date`, `tags`, `motif`, `keyword`, `faq`).
 2. Crea sus traducciones en `src/content/<lang>/<sección>/<slug-localizado>.md` con `translationKey: mi-articulo`.
-3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `hub:guide`, `glossary`, `quiz`, `palette`, `colortest`, `faceshape`, `bodyshape`, `contrast`, `colorwheel`, `profile`): la URL se resuelve en el idioma de cada página.
+3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `hub:guide`, `glossary`, `quiz`, `palette`, `colortest`, `faceshape`, `bodyshape`, `contrast`, `colorwheel`, `profile`, `cookies`): la URL se resuelve en el idioma de cada página.
 4. `tags` deben existir en `topics.labels` de los diccionarios. Si es de la guía, añade su clave a un paso (o a `extras`) en `src/_data/guideRoute.js`.
 5. Ejecuta `npm test`: comprueba hreflang recíproco, enlaces, longitudes, sitemap, feeds, redirecciones, diccionarios, imágenes de Pinterest y recorrido de la guía.
 

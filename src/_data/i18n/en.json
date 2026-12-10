@@ -1203,5 +1203,84 @@
       "Hair and makeup"
     ],
     "extras": "More guides for you"
+  },
+  "consent": {
+    "eyebrow": "Cookies",
+    "title": "You decide what we save",
+    "text": "No advertising or tracking cookies here. With your permission, we save your style profile and the guides you've read in this browser to personalize the guide.",
+    "policy": "Cookie policy",
+    "accept": "Accept",
+    "reject": "Reject",
+    "configure": "Customize",
+    "dialogTitle": "Cookie settings",
+    "dialogIntro": "Choose what we can save in this browser. You can change it anytime from the footer.",
+    "necessaryTitle": "Necessary",
+    "necessaryBadge": "Always on",
+    "necessaryText": "They remember what you choose here and whether you prefer day or night mode.",
+    "personalTitle": "Personalization",
+    "personalText": "They save your style profile (color season, face shape, body shape and contrast) and the guides you've read, to highlight what's yours in the charts and your progress along the route. They never leave this browser.",
+    "statsTitle": "Cookie-free statistics",
+    "statsBadge": "Nothing saved",
+    "statsText": "We count visits with Cloudflare Web Analytics, which uses no cookies, saves nothing on your device and doesn't identify you.",
+    "rejectAll": "Reject all",
+    "save": "Save my choices",
+    "acceptAll": "Accept all",
+    "close": "Close",
+    "footer": "Cookie settings",
+    "saveAsk": "Save this result to your style profile? It stays in this browser only.",
+    "saveAskBtn": "Save to my profile",
+    "profileOff": "Your style profile is turned off. Turn it on to keep your quiz results here; they stay in this browser only.",
+    "profileOn": "Turn on my profile",
+    "page": {
+      "title": "Cookie Policy: What We Save and Why",
+      "heading": "Cookie policy",
+      "eyebrow": "Privacy",
+      "description": "What boho-chic.net saves in your browser, why, for how long and how to change your choice. No advertising or tracking cookies.",
+      "intro": "Boho Chic uses no advertising or tracking cookies. Here's what we save in your browser, why, and how to change your mind.",
+      "whatTitle": "Cookies and local storage",
+      "whatText": "Cookies are small files a website saves in your browser. This site sets none: it uses your browser's local storage (localStorage), which works in a similar way and is treated the same way by privacy law. What's saved there stays on your device and is never sent to our servers.",
+      "tableTitle": "What we save",
+      "cols": {
+        "name": "Name",
+        "purpose": "Purpose",
+        "duration": "Duration",
+        "category": "Type"
+      },
+      "items": [
+        {
+          "name": "boho-consent",
+          "purpose": "Remember your cookie choices.",
+          "duration": "12 months",
+          "category": "Necessary"
+        },
+        {
+          "name": "boho-theme",
+          "purpose": "Remember whether you prefer day or night mode.",
+          "duration": "Until you delete it",
+          "category": "Necessary"
+        },
+        {
+          "name": "boho-profile",
+          "purpose": "Save your style quiz results.",
+          "duration": "Until you delete it or withdraw permission",
+          "category": "Personalization"
+        },
+        {
+          "name": "boho-read",
+          "purpose": "Remember which guides you've read.",
+          "duration": "Until you delete it or withdraw permission",
+          "category": "Personalization"
+        }
+      ],
+      "statsTitle": "Visit statistics",
+      "statsText": "We use Cloudflare Web Analytics to see how many people visit each page. It uses no cookies, saves nothing on your device and builds no profiles: it only counts visits in aggregate. That's why it doesn't need your permission.",
+      "pinTitle": "Pinterest buttons",
+      "pinText": "The “Save to Pinterest” buttons are plain links: we don't load anything from Pinterest on this site. If you click one, Pinterest opens and its own privacy policy applies from there.",
+      "changeTitle": "How to change your choice",
+      "changeText": "You can accept, reject or change your choice at any time from “Cookie settings” in the footer of every page. If you withdraw permission for personalization, we immediately delete your style profile and the guides you've read.",
+      "browserTitle": "Delete it from your browser",
+      "browserText": "You can also delete everything saved from your browser settings, under site data or privacy.",
+      "updated": "Last updated: December 10, 2026"
+    }
   }
 }

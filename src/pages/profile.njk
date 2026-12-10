@@ -17,6 +17,7 @@ eleventyComputed:
 {%- set t = i18n[lang] -%}
 {%- set pf = t.profile -%}
 {%- set fields = [["season", "colortest", "abanico"], ["face", "faceshape", "rostro"], ["body", "bodyshape", "maniqui"], ["contrast", "contrast", "espejo"]] -%}
+<p class="saved-note pf-off" data-pf-off hidden>{{ i18n[lang].consent.profileOff }} <button type="button" class="btn btn-sun" data-save-consent>{{ i18n[lang].consent.profileOn }}</button></p>
 <div class="pf" data-profile hidden data-progress="{{ pf.progress }}" data-pending="{{ pf.pending }}" data-names="{{ lang | profileNames | json }}">
   <div class="pf-head">
     <p class="pf-progress" aria-live="polite"></p>

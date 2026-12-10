@@ -1203,5 +1203,84 @@
       "Pelo y maquillaje"
     ],
     "extras": "Más guías para ti"
+  },
+  "consent": {
+    "eyebrow": "Cookies",
+    "title": "Tú decides qué guardamos",
+    "text": "Aquí no hay cookies de publicidad ni de seguimiento. Con tu permiso, guardamos en este navegador tu perfil de estilo y las guías que has leído para personalizar la guía.",
+    "policy": "Política de cookies",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "configure": "Configurar",
+    "dialogTitle": "Configurar cookies",
+    "dialogIntro": "Elige qué podemos guardar en este navegador. Puedes cambiarlo cuando quieras desde el pie de página.",
+    "necessaryTitle": "Necesarias",
+    "necessaryBadge": "Siempre activas",
+    "necessaryText": "Recuerdan lo que eliges aquí y si prefieres el modo día o noche.",
+    "personalTitle": "Personalización",
+    "personalText": "Guardan tu perfil de estilo (estación de color, forma de cara, silueta y contraste) y las guías que has leído, para marcar lo tuyo en las láminas y tu progreso en el recorrido. No salen de este navegador.",
+    "statsTitle": "Estadísticas sin cookies",
+    "statsBadge": "No guardan nada",
+    "statsText": "Contamos las visitas con Cloudflare Web Analytics, que no usa cookies, no guarda nada en tu dispositivo y no te identifica.",
+    "rejectAll": "Rechazar todo",
+    "save": "Guardar selección",
+    "acceptAll": "Aceptar todo",
+    "close": "Cerrar",
+    "footer": "Configurar cookies",
+    "saveAsk": "¿Guardamos este resultado en tu perfil de estilo? Se queda solo en este navegador.",
+    "saveAskBtn": "Guardar en mi perfil",
+    "profileOff": "Tu perfil de estilo está desactivado. Actívalo para guardar aquí los resultados de las pruebas; se quedan solo en este navegador.",
+    "profileOn": "Activar mi perfil",
+    "page": {
+      "title": "Política de cookies: qué guardamos y por qué",
+      "heading": "Política de cookies",
+      "eyebrow": "Privacidad",
+      "description": "Qué guarda boho-chic.net en tu navegador, para qué, cuánto tiempo y cómo cambiar tu elección. Sin cookies de publicidad ni de seguimiento.",
+      "intro": "Boho Chic no usa cookies de publicidad ni de seguimiento. Aquí te contamos qué guardamos en tu navegador, para qué y cómo cambiar de opinión.",
+      "whatTitle": "Cookies y almacenamiento local",
+      "whatText": "Las cookies son pequeños archivos que una web guarda en tu navegador. Esta web no instala ninguna: usa el almacenamiento local del navegador (localStorage), que funciona de forma parecida y que la normativa trata igual. Lo que se guarda ahí se queda en tu dispositivo y no se envía a nuestros servidores.",
+      "tableTitle": "Qué guardamos",
+      "cols": {
+        "name": "Nombre",
+        "purpose": "Para qué",
+        "duration": "Duración",
+        "category": "Tipo"
+      },
+      "items": [
+        {
+          "name": "boho-consent",
+          "purpose": "Recordar lo que has elegido sobre cookies.",
+          "duration": "12 meses",
+          "category": "Necesaria"
+        },
+        {
+          "name": "boho-theme",
+          "purpose": "Recordar si prefieres el modo día o noche.",
+          "duration": "Hasta que lo borres",
+          "category": "Necesaria"
+        },
+        {
+          "name": "boho-profile",
+          "purpose": "Guardar los resultados de tus pruebas de estilo.",
+          "duration": "Hasta que lo borres o retires el permiso",
+          "category": "Personalización"
+        },
+        {
+          "name": "boho-read",
+          "purpose": "Recordar qué guías has leído.",
+          "duration": "Hasta que lo borres o retires el permiso",
+          "category": "Personalización"
+        }
+      ],
+      "statsTitle": "Estadísticas de visitas",
+      "statsText": "Usamos Cloudflare Web Analytics para saber cuántas personas visitan cada página. No usa cookies, no guarda nada en tu dispositivo y no crea perfiles: solo cuenta las visitas de forma agregada. Por eso no necesita tu permiso.",
+      "pinTitle": "Botones de Pinterest",
+      "pinText": "Los botones «Guardar en Pinterest» son enlaces normales: no cargamos nada de Pinterest en esta web. Si pulsas uno, se abre Pinterest y a partir de ahí se aplica su propia política de privacidad.",
+      "changeTitle": "Cómo cambiar tu elección",
+      "changeText": "Puedes aceptar, rechazar o cambiar tu elección en cualquier momento desde «Configurar cookies», en el pie de cada página. Si retiras el permiso de personalización, borramos al momento tu perfil de estilo y las guías leídas.",
+      "browserTitle": "Borrarlo desde tu navegador",
+      "browserText": "También puedes borrar todo lo guardado desde los ajustes de tu navegador, en el apartado de datos de sitios o de privacidad.",
+      "updated": "Última actualización: 10 de diciembre de 2026"
+    }
   }
 }

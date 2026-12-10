@@ -8,19 +8,80 @@
   const fmt = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : `{${k}}`));
   const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-  // 0. Perfil de estilo: los resultados de las herramientas se guardan solo en este navegador.
+  // 0. Consentimiento y perfil de estilo. Todo se guarda solo en este navegador.
+  //    «Necesarias» (la elección y el modo día/noche) no piden permiso; el perfil y las
+  //    guías leídas («Personalización») solo se leen o escriben con permiso.
   const store = (key) => ({
     get() { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
     set(v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} },
     clear() { try { localStorage.removeItem(key); } catch {} },
   });
+  const CONSENT_V = 1; // súbelo si cambian las categorías: se vuelve a preguntar
+  const CONSENT_TTL = 365 * 864e5; // la elección caduca a los 12 meses
+  const consentStore = store("boho-consent");
   const profileStore = store("boho-profile");
   const readStore = store("boho-read");
-  const getProfile = () => profileStore.get() || {};
+  let consent = (() => {
+    const c = consentStore.get();
+    return c && c.v === CONSENT_V && Date.now() - c.t < CONSENT_TTL ? c : null;
+  })();
+  const personalOK = () => consent?.personal === true;
+  const consentHooks = [];
+  const setConsent = (personal) => {
+    consent = { v: CONSENT_V, t: Date.now(), personal: !!personal };
+    consentStore.set(consent);
+    if (!consent.personal) { profileStore.clear(); readStore.clear(); }
+    consentHooks.forEach((fn) => fn(consent));
+  };
+  const getProfile = () => (personalOK() && profileStore.get()) || {};
+  // Sin permiso, el resultado se queda en espera y se ofrece guardarlo (pulsar es dar permiso).
+  let pending = null;
   const saveResult = (field, value) => {
+    if (!personalOK()) {
+      pending = { ...pending, [field]: value };
+      $$("[data-saved-ask]").forEach((n) => (n.hidden = false));
+      return;
+    }
     profileStore.set({ ...getProfile(), [field]: value });
+    $$("[data-saved-ask]").forEach((n) => (n.hidden = true));
     $$("[data-saved-note]").forEach((n) => (n.hidden = false));
   };
+  $$("[data-save-consent]").forEach((btn) => btn.addEventListener("click", () => {
+    setConsent(true);
+    const p = pending;
+    pending = null;
+    if (p) Object.entries(p).forEach(([k, v]) => saveResult(k, v));
+  }));
+
+  // 0b. Cajita de cookies: Rechazar y Aceptar con el mismo peso; Configurar abre el detalle.
+  const ckBox = $("[data-consent-box]");
+  const ckDialog = $("[data-consent-dialog]");
+  const ckPersonal = $("[data-consent-personal]");
+  const mainEl = $("#contenido");
+  if (ckBox && !consent) ckBox.hidden = false;
+  consentHooks.push(() => {
+    if (!ckBox || ckBox.hidden) return;
+    const hadFocus = ckBox.contains(document.activeElement);
+    ckBox.hidden = true;
+    if (hadFocus) mainEl?.focus({ preventScroll: true });
+  });
+  const openSettings = () => {
+    if (!ckDialog || typeof ckDialog.showModal !== "function") return;
+    ckPersonal.checked = personalOK();
+    ckDialog.showModal();
+  };
+  $$("[data-consent-open]").forEach((btn) => { btn.hidden = false; btn.addEventListener("click", openSettings); });
+  $$("[data-consent-set]").forEach((btn) => btn.addEventListener("click", () => {
+    const a = btn.dataset.consentSet;
+    const fromDialog = !!ckDialog?.open;
+    setConsent(a === "accept" ? true : a === "reject" ? false : !!ckPersonal?.checked);
+    if (!fromDialog) return;
+    ckDialog.close();
+    // El botón que abrió la ventana puede estar ya oculto (la cajita): el foco va al contenido.
+    if (!document.activeElement || document.activeElement === document.body || document.activeElement.closest("[hidden]")) mainEl?.focus({ preventScroll: true });
+  }));
+  $("[data-consent-close]")?.addEventListener("click", () => ckDialog.close());
+  ckDialog?.addEventListener("click", (e) => { if (e.target === ckDialog) ckDialog.close(); });
   // Muestra el resultado elegido de una lista de resultados y lo lleva a la vista.
   const revealResult = (results, match) => {
     results.forEach((r) => (r.hidden = !match(r)));
@@ -276,6 +337,12 @@
   }
   // Franja «Mi perfil de estilo» en los artículos de la guía.
   const strip = $("[data-profile-strip]");
+  consentHooks.push((c) => {
+    if (c.personal) return;
+    $$(".is-mine").forEach((el) => el.classList.remove("is-mine"));
+    $$(".dg-mine-badge").forEach((g) => g.remove());
+    if (strip) strip.hidden = true;
+  });
   if (strip) {
     try {
       const names = JSON.parse(strip.dataset.names);
@@ -288,7 +355,7 @@
   }
 
   // 5e. Recorrido por la guía: la guía cuenta como leída al llegar a su final.
-  const read = new Set(readStore.get() || []);
+  const read = new Set((personalOK() && readStore.get()) || []);
   const markRead = () => {
     $$("[data-read-key]").forEach((el) => el.classList.toggle("is-read", read.has(el.dataset.readKey)));
     $$("[data-step-keys]").forEach((el) => el.classList.toggle("is-done", el.dataset.stepKeys.split(" ").every((k) => read.has(k))));
@@ -304,7 +371,7 @@
   const routeEnd = $(".route-next") || $(".faq");
   if (routeBar && routeEnd && "IntersectionObserver" in window) {
     const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
+      if (!personalOK() || !entries.some((e) => e.isIntersecting)) return;
       read.add(routeBar.dataset.routeKey);
       readStore.set([...read]);
       markRead();
@@ -312,6 +379,7 @@
     });
     io.observe(routeEnd);
   }
+  consentHooks.push((c) => { if (!c.personal) { read.clear(); markRead(); } });
   markRead();
 
   // 6. Artículo: índice activo y pluma de progreso de lectura.
@@ -719,6 +787,10 @@
       render();
       e.currentTarget.textContent = e.currentTarget.dataset.done;
     });
+    const pfOff = $("[data-pf-off]");
+    const showOff = () => { if (pfOff) pfOff.hidden = personalOK(); };
+    consentHooks.push(() => { showOff(); render(); });
+    showOff();
     render();
   }
 
