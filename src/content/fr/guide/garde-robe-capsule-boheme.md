@@ -24,6 +24,8 @@ faq:
 
 Une garde-robe capsule bohème est un petit groupe d'environ 15 pièces de base, dans une palette de trois neutres et deux accents qui s'accordent entre eux, avec lesquelles on peut composer des dizaines de looks. Pour la construire, choisissez les couleurs qui vous vont selon votre colorimétrie, les silhouettes dans lesquelles vous êtes à l'aise et des tissus naturels qui durent, puis complétez l'ensemble avec des accessoires qui en changent l'allure.
 
+Envie d'essayer avec vos propres vêtements ? Dans la [garde-robe capsule interactive]({% link "capsule" %}), cochez ce que vous avez déjà : elle compte les tenues possibles et vous indique la pièce qui en ajouterait le plus.
+
 ## Ce qu'est (et ce que n'est pas) une garde-robe capsule
 
 L'idée est simple : moins de pièces, mieux choisies, qui s'accordent bien entre elles. Ce n'est ni un uniforme ni une liste de choses que vous « devez » avoir, et ce n'est pas non plus du minimalisme triste. Dans le style bohème, elle a du sens pour une raison très concrète : les tons terre, les tissus fluides et les superpositions se mélangent facilement, donc une petite base rend beaucoup.

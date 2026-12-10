@@ -515,7 +515,10 @@
           "metals": "Silver, platinum, white gold",
           "boho": "Velvet in jewel tones, pure white with black embroidery, silver and intense stones."
         }
-      }
+      },
+      "cardDownload": "Download my color card",
+      "cardTitle": "My color card",
+      "cardHint": "Keep it on your phone for shopping trips."
     },
     "faceshape": {
       "title": "Face shape calculator: find out what shape yours is",
@@ -835,6 +838,262 @@
           "makeup": "Intense lips or eyes"
         }
       }
+    },
+    "sizes": {
+      "title": "Size converter: clothing, shoes and rings",
+      "heading": "Size converter",
+      "eyebrow": "Clothes, shoes and rings",
+      "description": "Convert your clothing, shoe and ring size between the US, UK, France, Italy, Germany, Spain and Brazil, or find it from your own measurements.",
+      "intro": "Pick what you want to convert. Start from a size you already know or from your measurements, and we'll highlight your row in the chart.",
+      "tabsLabel": "What do you want to convert",
+      "haveLabel": "I know my size",
+      "systemLabel": "System",
+      "sizeLabel": "Size",
+      "measureLabel": "Or start from your measurements",
+      "findMine": "Find my size",
+      "equiv": "Equivalent to",
+      "marked": "Your row is highlighted in the chart.",
+      "invalid": "Enter at least one measurement, as a number and within a normal range.",
+      "outOfRange": "That measurement is outside this chart: check the brand's own size guide.",
+      "howTitle": "How to measure",
+      "disclaimer": "These conversions are approximate. Every brand has its own fit: if it publishes a size chart, go with that one.",
+      "noscript": "Without JavaScript your size isn't highlighted, but all the full charts are below.",
+      "sections": {
+        "women": {
+          "tab": "Women's clothing",
+          "title": "Women's clothing sizes",
+          "intro": "Common women's clothing sizes in Europe, the UK, the US and Brazil, with the body measurements they usually match.",
+          "cols": {
+            "letter": "Letter",
+            "ES": "ES",
+            "FR": "FR",
+            "IT": "IT",
+            "DE": "DE",
+            "UK": "UK",
+            "US": "US",
+            "BR": "BR",
+            "bust": "Bust (cm)",
+            "waist": "Waist (cm)",
+            "hips": "Hips (cm)"
+          },
+          "results": {
+            "top": "Blouses, tops and jackets: {size}",
+            "bottom": "Skirts and pants: {size}",
+            "dress": "Dresses and jumpsuits: {size}"
+          },
+          "how": [
+            "Bust: around the fullest part, keeping the tape level and not pulling it tight.",
+            "Waist: the narrowest part of your torso, usually a couple of fingers above the navel.",
+            "Hips: the widest part, with your feet together.",
+            "Measure in thin underwear in front of a mirror to check the tape stays straight."
+          ],
+          "note": "Spanish and French sizes match; Italian sizes are 4 higher and German ones 2 lower. Fast-fashion brands often run small. 1 inch = 2.54 cm."
+        },
+        "men": {
+          "tab": "Men's clothing",
+          "title": "Men's clothing sizes",
+          "intro": "Choose shirts, sweaters and jackets by chest size, and pants and jeans by waist (W, in inches).",
+          "cols": {
+            "letter": "Letter",
+            "EU": "EU · IT",
+            "UK": "UK · US (jacket)",
+            "W": "Jeans (W)",
+            "BR": "BR",
+            "chest": "Chest (cm)",
+            "waist": "Waist (cm)"
+          },
+          "results": {
+            "top": "Shirts, sweaters and jackets: {size}",
+            "bottom": "Pants and jeans: {size}"
+          },
+          "how": [
+            "Chest: under the armpits, around the fullest part, with your arms relaxed.",
+            "Waist: where you wear your pants, usually at navel height.",
+            "Jeans length (L): along the inside of the leg, from the crotch to the floor."
+          ],
+          "note": "Letter sizes vary a lot between brands: trust the chest or waist number more."
+        },
+        "shoes": {
+          "tab": "Shoes",
+          "title": "Shoe sizes",
+          "intro": "Measuring your foot is the most reliable way to get it right: sizes change between countries and between brands.",
+          "cols": {
+            "EU": "EU",
+            "UK": "UK",
+            "USW": "US women",
+            "USM": "US men",
+            "BR": "BR",
+            "foot": "Foot (cm)"
+          },
+          "results": {
+            "shoe": "Your size: {size}"
+          },
+          "tip": "If you're between two sizes, or for boots with thick socks, go up.",
+          "how": [
+            "Put a sheet of paper on the floor against a wall and rest your heel against the wall.",
+            "Mark the tip of your longest toe and measure from the wall in centimeters.",
+            "Measure in the evening, standing, wearing the socks you'll wear; if one foot is longer, use that one."
+          ],
+          "note": "Chart calculated with the Paris point (EU) and the English system (UK). Brazilian sizes are usually two below European ones."
+        },
+        "rings": {
+          "tab": "Rings",
+          "title": "Ring sizes",
+          "intro": "Measure around your finger, or the inside diameter of a ring that fits you well.",
+          "cols": {
+            "US": "US",
+            "UK": "UK",
+            "FR": "FR · DE",
+            "ES": "ES · IT · BR",
+            "diameter": "Diameter (mm)",
+            "circumference": "Circumference (mm)"
+          },
+          "results": {
+            "ring": "Your size: {size}"
+          },
+          "tip": "For wide bands (over 6 mm), go up half a size.",
+          "how": [
+            "With a ring: measure its inside diameter, edge to edge, in millimeters.",
+            "Without a ring: wrap a strip of paper around your finger, mark where it overlaps and measure the strip in millimeters.",
+            "Measure at the end of the day with warm hands: fingers shrink in the cold and swell in the heat."
+          ],
+          "note": "In France and Germany the size is the circumference in millimeters; in Spain, Italy and Brazil, the circumference minus 40."
+        }
+      }
+    },
+    "capsule": {
+      "title": "Interactive boho capsule wardrobe: count your looks",
+      "heading": "Capsule wardrobe planner",
+      "eyebrow": "Fewer pieces, more looks",
+      "description": "Tick the boho pieces you own and see how many outfits they make, outfit ideas, and which piece would add the most combinations if you bought it.",
+      "intro": "Tick what you already own. We count the outfits you can make (a top and a bottom, or a dress, with shoes and an optional layer) and tell you which piece would add the most.",
+      "seasonLabel": "Season",
+      "seasons": {
+        "all": "All year",
+        "w": "Spring and summer",
+        "c": "Fall and winter"
+      },
+      "starter": "Start with a basic wardrobe",
+      "clear": "Clear",
+      "groups": {
+        "tops": "Tops",
+        "bottoms": "Bottoms",
+        "dresses": "Dresses and jumpsuits",
+        "layers": "Layers",
+        "shoes": "Shoes"
+      },
+      "items": {
+        "blusa": "Peasant blouse",
+        "crochet": "Crochet top",
+        "camiseta": "Plain T-shirt",
+        "camisa": "Linen shirt",
+        "jersey": "Knit sweater",
+        "faldamaxi": "Maxi skirt",
+        "faldamidi": "Flowy midi skirt",
+        "vaqueros": "Flared jeans",
+        "palazzo": "Palazzo pants",
+        "shorts": "Denim shorts",
+        "vestidomaxi": "Maxi dress",
+        "vestidomidi": "Printed midi dress",
+        "mono": "Jumpsuit",
+        "kimono": "Kimono",
+        "chaleco": "Fringe vest",
+        "chaqueta": "Denim jacket",
+        "cardigan": "Long cardigan",
+        "sandalias": "Flat sandals",
+        "alpargatas": "Espadrilles",
+        "botines": "Ankle boots",
+        "botas": "Cowboy boots"
+      },
+      "outfitOne": "outfit",
+      "outfitMany": "outfits",
+      "pieces": "from {n} pieces",
+      "ratio": "On average, each piece appears in {avg} outfits.",
+      "needBase": "You need a top and a bottom, or a dress.",
+      "needShoes": "You need shoes for this season.",
+      "empty": "Tick your pieces to start.",
+      "nextTitle": "The piece that would add the most",
+      "nextItem": "+{n} outfits",
+      "looksTitle": "Outfit ideas from your wardrobe",
+      "more": "Show other combinations",
+      "note": "We count every different combination of pieces. Add accessories (belts, jewelry, hats) and you get many more.",
+      "staticTitle": "How we count outfits",
+      "staticText": [
+        "An outfit is a top with a bottom, or a dress or jumpsuit, always with shoes. Each one can take a layer or be worn without it.",
+        "We only combine pieces from the same season: cowboy boots don't count with denim shorts in summer, but a maxi dress works all year with the right layer."
+      ],
+      "tableTitle": "The pieces and their season",
+      "colPiece": "Piece",
+      "colSeason": "Season",
+      "readGuide": "Read the boho capsule wardrobe guide",
+      "noscript": "The interactive wardrobe needs JavaScript. Below you'll find the pieces and the capsule wardrobe guide."
+    },
+    "moodboard": {
+      "title": "Boho moodboard maker: design your space",
+      "heading": "Moodboard maker",
+      "eyebrow": "Your inspiration board",
+      "description": "Make a boho decor moodboard: choose a room, a palette, materials and pieces, give it a title and download it ready for Pinterest or to share.",
+      "intro": "Choose a room, a palette, up to four materials and up to four pieces. The board draws itself as you go: when you like it, download it or share the link.",
+      "roomLabel": "Room",
+      "rooms": {
+        "salon": "Living room",
+        "dormitorio": "Bedroom",
+        "terraza": "Patio",
+        "bano": "Bathroom",
+        "boda": "Wedding",
+        "look": "Outfit"
+      },
+      "paletteLabel": "Palette",
+      "materialsLabel": "Materials",
+      "elementsLabel": "Pieces",
+      "max": "up to 4",
+      "materials": {
+        "ratan": "Rattan",
+        "lino": "Linen",
+        "yute": "Jute",
+        "terracota": "Terracotta",
+        "maderaclara": "Light wood",
+        "maderaoscura": "Dark wood",
+        "macrame": "Macrame",
+        "ceramica": "Ceramics",
+        "lana": "Wool",
+        "laton": "Brass"
+      },
+      "elements": {
+        "planta": "Plants",
+        "alfombra": "Rug",
+        "atrapasuenos": "Dreamcatcher",
+        "farol": "Lantern",
+        "espejo": "Mirror",
+        "sombrero": "Hat",
+        "joyas": "Jewelry",
+        "abanico": "Fan",
+        "pampa": "Pampas grass",
+        "macrame": "Macrame hanger",
+        "concha": "Shells",
+        "flor": "Flowers",
+        "sol": "Sun",
+        "pluma": "Feathers"
+      },
+      "titleLabel": "Board title",
+      "defaultTitle": "My boho corner",
+      "download": "Download image",
+      "share": "Share",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "surprise": "Surprise me",
+      "boardLabel": "Moodboard: {room}, {palette} palette",
+      "tip": "The image is 1000 × 1500 pixels, the vertical format that looks best on Pinterest. The link saves your choices so you can pick up where you left off.",
+      "guideTitle": "How to make a decor moodboard",
+      "guideSteps": [
+        "Start with the room and how you want to feel in it: calm, bright, cozy.",
+        "Pick a five-color palette and spread it out: the light one on walls, two on textiles and furniture, the accent only in details.",
+        "Choose a few materials and repeat them: with three or four, the space looks cohesive rather than cluttered.",
+        "Add the pieces that give it character (a rug, a lamp, plants) and leave room between them.",
+        "Save the board and take it shopping: it helps you say no to things that don't fit."
+      ],
+      "readDecor": "Read the boho decor guide",
+      "noscript": "The moodboard maker needs JavaScript. Below are the steps to make yours by hand."
     }
   },
   "diagrams": {
@@ -1181,7 +1440,9 @@
     "readFor": "Reading picked for you",
     "redo": "Retake",
     "privacy": "Your data is saved only in this browser. You can delete it whenever you like.",
-    "noscript": "Your style profile needs JavaScript. In the meantime, you can use the guide's tools."
+    "noscript": "Your style profile needs JavaScript. In the meantime, you can use the guide's tools.",
+    "wardrobe": "Your capsule wardrobe has {n} saved pieces.",
+    "wardrobeOpen": "Open the capsule wardrobe"
   },
   "route": {
     "title": "Your path through the guide",
@@ -1218,7 +1479,7 @@
     "necessaryBadge": "Always on",
     "necessaryText": "They remember what you choose here and whether you prefer day or night mode.",
     "personalTitle": "Personalization",
-    "personalText": "They save your style profile (color season, face shape, body shape and contrast) and the guides you've read, to highlight what's yours in the charts and your progress along the route. They never leave this browser.",
+    "personalText": "They save your style profile (color season, face shape, body shape and contrast), the pieces in your capsule wardrobe and the guides you've read, to highlight what's yours in the charts and your progress along the route. They never leave this browser.",
     "statsTitle": "Cookie-free statistics",
     "statsBadge": "Nothing saved",
     "statsText": "We count visits with Cloudflare Web Analytics, which uses no cookies, saves nothing on your device and doesn't identify you.",
@@ -1261,7 +1522,7 @@
         },
         {
           "name": "boho-profile",
-          "purpose": "Save your style quiz results.",
+          "purpose": "Save your style quiz results and your capsule wardrobe.",
           "duration": "Until you delete it or withdraw permission",
           "category": "Personalization"
         },

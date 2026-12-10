@@ -14,7 +14,7 @@ eleventyExcludeFromCollections: true
 {%- endfor %}
 - [{{ t.quiz.heading }}]({{ lang | route('quiz') | abs }}): {{ t.quiz.description }}
 - [{{ t.palette.heading }}]({{ lang | route('palette') | abs }}): {{ t.palette.description }}
-{%- for tool in ["colortest", "contrast", "faceshape", "bodyshape", "colorwheel"] %}
+{%- for tool in ["colortest", "contrast", "faceshape", "bodyshape", "colorwheel", "capsule", "sizes", "moodboard"] %}
 - [{{ t.tools[tool].heading }}]({{ lang | route(tool) | abs }}): {{ t.tools[tool].description }}
 {%- endfor %}
 - [{{ t.glossary.heading }}]({{ lang | route('glossary') | abs }}): {{ t.glossary.description }}

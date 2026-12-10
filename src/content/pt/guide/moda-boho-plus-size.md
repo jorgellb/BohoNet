@@ -22,6 +22,8 @@ faq:
 
 A moda boho plus size se constrói como em qualquer outro tamanho: tecidos com bom caimento (chiffon, viscose, linho lavado, malha), peças que vistam bem nos ombros e na cava, e um cinto só onde você achar confortável. Vestidos longos, quimonos, pantalonas e joias na sua escala formam a base. Não buscamos que você pareça vestir outro tamanho, e sim que a roupa vista bem, deixe você se mover e diga o que você quiser dizer.
 
+Se você compra em lojas de outros países, o [conversor de tamanhos]({% link "sizes" %}) mostra a equivalência entre tamanhos brasileiros, europeus, britânicos e americanos e sugere o seu a partir das suas medidas.
+
 ## Ponto de partida: caimento, conforto e o seu estilo
 
 Curvy, plus size ou tamanho grande: o rótulo importa pouco; o que muda o resultado é o caimento. Uma peça boho que veste bem nos ombros, se move com você e não repuxa em nenhum ponto fica bem em qualquer corpo.

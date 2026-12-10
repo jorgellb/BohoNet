@@ -22,6 +22,8 @@ faq:
 
 La mode bohème grande taille se construit comme dans n'importe quelle autre taille : des tissus qui tombent bien (mousseline, viscose, lin lavé, maille), des pièces bien ajustées aux épaules et aux emmanchures, et une ceinture seulement là où vous la trouvez confortable. Robes longues, kimonos, palazzos et bijoux à votre échelle forment la base. Le but n'est pas de paraître une autre taille, mais que les vêtements vous aillent bien, vous laissent bouger et disent ce que vous avez envie de dire.
 
+Si vous achetez dans des boutiques étrangères, le [convertisseur de tailles]({% link "sizes" %}) donne les équivalences entre tailles européennes, britanniques, américaines et brésiliennes, et vous propose la vôtre à partir de vos mesures.
+
 ## Point de départ : ajustement, confort et votre style
 
 Curvy, plus size ou grande taille : l'étiquette importe peu ; ce qui change le résultat, c'est l'ajustement. Une pièce bohème qui tombe juste aux épaules, bouge avec vous et ne tire nulle part est belle sur tous les corps.

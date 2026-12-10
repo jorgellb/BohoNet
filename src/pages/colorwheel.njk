@@ -7,12 +7,12 @@ motif: flor
 pageClass: page-tool page-colorwheel
 webApp: true
 eleventyComputed:
-  title: "{{ i18n[lang].tools.colorwheel.title }}"
-  heading: "{{ i18n[lang].tools.colorwheel.heading }}"
-  navLabel: "{{ i18n[lang].tools.colorwheel.heading }}"
-  eyebrow: "{{ i18n[lang].tools.colorwheel.eyebrow }}"
-  description: "{{ i18n[lang].tools.colorwheel.description }}"
-  lead: "{{ i18n[lang].tools.colorwheel.intro }}"
+  title: "{{ i18n[lang].tools.colorwheel.title | safe }}"
+  heading: "{{ i18n[lang].tools.colorwheel.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.colorwheel.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.colorwheel.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.colorwheel.description | safe }}"
+  lead: "{{ i18n[lang].tools.colorwheel.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set cw = t.tools.colorwheel -%}

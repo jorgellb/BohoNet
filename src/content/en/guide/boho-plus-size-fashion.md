@@ -22,6 +22,8 @@ faq:
 
 Boho plus size fashion is built the same way as in any other size: fabrics with good drape (chiffon, viscose, washed linen, knits), garments that fit well at the shoulders and armholes, and a belt only where it feels comfortable to you. Maxi dresses, kimonos, palazzo pants and jewelry at your scale form the base. The goal is not to make you look like a different size, but for your clothes to fit well, let you move and say what you want them to say.
 
+If you shop from other countries, the [size converter]({% link "sizes" %}) gives you the equivalents between European, UK, US and Brazilian sizes and suggests yours from your measurements.
+
 ## Starting Point: Fit, Comfort and Your Style
 
 Curvy, plus size or extended sizes: the label matters little; what changes the result is fit. A boho garment that fits at the shoulders, moves with you and doesn't pull anywhere looks good on any body.

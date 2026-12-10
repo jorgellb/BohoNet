@@ -7,12 +7,12 @@ motif: abanico
 pageClass: page-tool page-colortest
 webApp: true
 eleventyComputed:
-  title: "{{ i18n[lang].tools.colortest.title }}"
-  heading: "{{ i18n[lang].tools.colortest.heading }}"
-  navLabel: "{{ i18n[lang].tools.colortest.heading }}"
-  eyebrow: "{{ i18n[lang].tools.colortest.eyebrow }}"
-  description: "{{ i18n[lang].tools.colortest.description }}"
-  lead: "{{ i18n[lang].tools.colortest.intro }}"
+  title: "{{ i18n[lang].tools.colortest.title | safe }}"
+  heading: "{{ i18n[lang].tools.colortest.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.colortest.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.colortest.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.colortest.description | safe }}"
+  lead: "{{ i18n[lang].tools.colortest.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set ct = t.tools.colortest -%}
@@ -44,6 +44,7 @@ eleventyComputed:
         <div><dt>Boho</dt><dd>{{ se.boho }}</dd></div>
       </dl>
       <p class="ctas"><a class="btn btn-sun" href="{{ 'colores-boho-colorimetria' | linkTo(lang) }}">{{ ct.readColors }}</a> <a class="btn btn-ghost" href="{{ 'colorimetria-estaciones' | linkTo(lang) }}">{{ ct.readGuide }}</a> <button type="button" class="btn btn-ghost" data-ct-restart>↺ {{ ct.restart }}</button></p>
+      <p class="ct-card"><button type="button" class="btn btn-sun" data-ct-card>{{ ct.cardDownload }}</button> <span>{{ ct.cardHint }}</span></p>
     </section>
     {%- endfor %}
   </div>
@@ -51,6 +52,7 @@ eleventyComputed:
   {% include "partials/saved-note.njk" %}
   <p class="pg-tip">{{ ct.note }}</p>
 </div>
+<script type="application/json" data-ct-data>{{ { seasons: styleData.seasons, title: ct.cardTitle, wear: t.diagrams.seasonPalette.wear, avoid: t.diagrams.seasonPalette.avoid, site: site.url | replace("https://", "") } | dump | safe }}</script>
 <noscript><p>{{ ct.noscript }} <a href="{{ 'colorimetria-estaciones' | linkTo(lang) }}">{{ ct.readGuide }}</a></p></noscript>
 <div class="tool-static">
   {{ "seasons-wheel" | diagram(undefined, lang) | safe }}

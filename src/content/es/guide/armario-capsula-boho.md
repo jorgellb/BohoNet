@@ -23,6 +23,8 @@ faq:
 
 Un armario cápsula boho es un grupo pequeño de unas 15 prendas base, en una paleta de tres neutros y dos acentos que combinan entre sí, con las que se pueden formar decenas de looks. Para construirlo, elige los colores que te sientan bien según tu colorimetría, las siluetas que te resulten cómodas y tejidos naturales que duren, y completa el conjunto con accesorios que lo cambien de aire.
 
+¿Quieres probarlo con tu ropa? En el [armario cápsula interactivo]({% link "capsule" %}) marcas lo que ya tienes, cuenta los conjuntos que salen y te dice qué prenda sumaría más.
+
 ## Qué es (y qué no es) un armario cápsula
 
 La idea es sencilla: menos prendas, mejor elegidas, que se llevan bien entre sí. No es un uniforme ni una lista de cosas que «debes» tener, y tampoco es minimalismo triste. En el estilo boho tiene sentido por una razón muy concreta: los tonos tierra, los tejidos fluidos y las capas se mezclan con facilidad, así que una base pequeña rinde mucho.

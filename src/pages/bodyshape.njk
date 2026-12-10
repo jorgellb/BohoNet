@@ -7,12 +7,12 @@ motif: maniqui
 pageClass: page-tool page-bodyshape
 webApp: true
 eleventyComputed:
-  title: "{{ i18n[lang].tools.bodyshape.title }}"
-  heading: "{{ i18n[lang].tools.bodyshape.heading }}"
-  navLabel: "{{ i18n[lang].tools.bodyshape.heading }}"
-  eyebrow: "{{ i18n[lang].tools.bodyshape.eyebrow }}"
-  description: "{{ i18n[lang].tools.bodyshape.description }}"
-  lead: "{{ i18n[lang].tools.bodyshape.intro }}"
+  title: "{{ i18n[lang].tools.bodyshape.title | safe }}"
+  heading: "{{ i18n[lang].tools.bodyshape.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.bodyshape.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.bodyshape.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.bodyshape.description | safe }}"
+  lead: "{{ i18n[lang].tools.bodyshape.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set bs = t.tools.bodyshape -%}

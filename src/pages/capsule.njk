@@ -1,0 +1,75 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('capsule') }}"
+pageId: capsule
+motif: vestido
+pageClass: page-tool page-capsule
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.capsule.title | safe }}"
+  heading: "{{ i18n[lang].tools.capsule.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.capsule.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.capsule.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.capsule.description | safe }}"
+  lead: "{{ i18n[lang].tools.capsule.intro | safe }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set cp = t.tools.capsule -%}
+<div class="cap" data-capsule hidden data-one="{{ cp.outfitOne }}" data-many="{{ cp.outfitMany }}" data-pieces="{{ cp.pieces }}" data-ratio="{{ cp.ratio }}" data-need-base="{{ cp.needBase }}" data-need-shoes="{{ cp.needShoes }}" data-empty="{{ cp.empty }}" data-next="{{ cp.nextItem }}" data-starter="{{ wardrobe.starter | join(' ') }}">
+  <div class="cap-head">
+    <div class="pg-moods cap-seasons" role="radiogroup" aria-label="{{ cp.seasonLabel }}">
+      {%- for s in ["all", "w", "c"] %}
+      <button type="button" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-season="{{ s }}" class="cap-s-{{ s }}">{{ cp.seasons[s] }}</button>
+      {%- endfor %}
+    </div>
+    <p class="cap-actions"><button type="button" class="btn btn-line" data-cap-starter>{{ cp.starter }}</button> <button type="button" class="btn btn-line" data-cap-clear>{{ cp.clear }}</button></p>
+  </div>
+  <div class="cap-main">
+    <form class="cap-items" data-cap-form>
+      {%- for g in wardrobe.groups %}
+      <fieldset class="cap-group cap-{{ g }}">
+        <legend>{{ cp.groups[g] }}</legend>
+        <div class="cap-list">
+          {%- for it in wardrobe.items %}{% if it.group == g %}
+          <label class="cap-item"><input type="checkbox" value="{{ it.id }}" data-group="{{ g }}" data-seasons="{{ it.seasons | join(' ') }}"><span class="cap-card" data-ico="{{ it.id }}">{{ it | wardrobeSvg | safe }}<span class="cap-name">{{ cp.items[it.id] }}</span></span></label>
+          {%- endif %}{% endfor %}
+        </div>
+      </fieldset>
+      {%- endfor %}
+    </form>
+    <aside class="cap-side">
+      <div class="cap-score" aria-live="polite">
+        <p class="cap-count"><strong data-cap-n>0</strong> <span data-cap-unit>{{ cp.outfitMany }}</span></p>
+        <p class="cap-pieces" data-cap-pieces></p>
+        <p class="cap-hint" data-cap-hint></p>
+      </div>
+      <div class="cap-next" data-cap-next hidden>
+        <h2 class="cap-next-h">{{ cp.nextTitle }}</h2>
+        <ul></ul>
+      </div>
+    </aside>
+  </div>
+  <section class="cap-looks" data-cap-looks hidden aria-labelledby="cap-looks-h">
+    <h2 id="cap-looks-h">{{ cp.looksTitle }}</h2>
+    <ul class="cap-grid"></ul>
+    <p><button type="button" class="btn btn-sun" data-cap-more>{{ cp.more }}</button></p>
+  </section>
+  {% include "partials/saved-note.njk" %}
+  <p class="pg-tip">{{ cp.note }}</p>
+</div>
+<noscript><p>{{ cp.noscript }}</p></noscript>
+<div class="tool-static">
+  <h2>{{ cp.staticTitle }}</h2>
+  {%- for p in cp.staticText %}<p>{{ p }}</p>{% endfor %}
+  <h3>{{ cp.tableTitle }}</h3>
+  <div class="table-wrap"><table class="fs-table">
+    <thead><tr><th scope="col">{{ cp.colPiece }}</th><th scope="col">{{ cp.colSeason }}</th></tr></thead>
+    <tbody>
+      {%- for g in wardrobe.groups %}{% for it in wardrobe.items %}{% if it.group == g %}
+      <tr><th scope="row">{{ cp.items[it.id] }}</th><td>{% if it.seasons.length == 2 %}{{ cp.seasons.all }}{% else %}{{ cp.seasons[it.seasons[0]] }}{% endif %}</td></tr>
+      {%- endif %}{% endfor %}{% endfor %}
+    </tbody>
+  </table></div>
+  <p class="ctas"><a class="btn btn-sun" href="{{ 'armario-capsula-boho' | linkTo(lang) }}">{{ cp.readGuide }}</a></p>
+</div>

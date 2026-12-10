@@ -7,10 +7,10 @@ motif: atrapasuenos
 bodyClass: home
 schemaType: CollectionPage
 eleventyComputed:
-  title: "{{ i18n[lang].home.title }}"
-  seoTitle: "{{ i18n[lang].home.seoTitle }}"
-  description: "{{ i18n[lang].home.description }}"
-  ogTitle: "{{ i18n[lang].home.ogTitle }}"
+  title: "{{ i18n[lang].home.title | safe }}"
+  seoTitle: "{{ i18n[lang].home.seoTitle | safe }}"
+  description: "{{ i18n[lang].home.description | safe }}"
+  ogTitle: "{{ i18n[lang].home.ogTitle | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set mine = collections.articles | inLang(lang) -%}

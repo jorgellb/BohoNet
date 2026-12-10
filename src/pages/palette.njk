@@ -6,12 +6,12 @@ pageId: palette
 motif: sol
 pageClass: page-palette
 eleventyComputed:
-  title: "{{ i18n[lang].palette.title }}"
-  heading: "{{ i18n[lang].palette.heading }}"
-  navLabel: "{{ i18n[lang].palette.heading }}"
-  eyebrow: "{{ i18n[lang].palette.eyebrow }}"
-  description: "{{ i18n[lang].palette.description }}"
-  lead: "{{ i18n[lang].palette.intro }}"
+  title: "{{ i18n[lang].palette.title | safe }}"
+  heading: "{{ i18n[lang].palette.heading | safe }}"
+  navLabel: "{{ i18n[lang].palette.heading | safe }}"
+  eyebrow: "{{ i18n[lang].palette.eyebrow | safe }}"
+  description: "{{ i18n[lang].palette.description | safe }}"
+  lead: "{{ i18n[lang].palette.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set moods = lang | paletteMoods -%}

@@ -24,6 +24,8 @@ faq:
 
 Um guarda-roupa cápsula boho é um grupo pequeno de cerca de 15 peças-base, em uma paleta de três neutros e dois destaques que combinam entre si, com as quais se formam dezenas de looks. Para montá-lo, escolha as cores que caem bem em você conforme a sua coloração pessoal, as silhuetas que são confortáveis para você e tecidos naturais que durem, e complete o conjunto com acessórios que mudem o ar do look.
 
+Quer testar com as suas roupas? No [guarda-roupa cápsula interativo]({% link "capsule" %}) você marca o que já tem: ele conta os looks possíveis e mostra qual peça somaria mais.
+
 ## O que é (e o que não é) um guarda-roupa cápsula
 
 A ideia é simples: menos peças, mais bem escolhidas, que combinam bem entre si. Não é um uniforme nem uma lista de coisas que você “deve” ter, e também não é um minimalismo triste. No estilo boho faz sentido por uma razão bem concreta: os tons terrosos, os tecidos fluidos e as camadas se misturam com facilidade, então uma base pequena rende muito.

@@ -515,7 +515,10 @@
           "metals": "Argento, platino, oro bianco",
           "boho": "Velluti in toni gioiello, bianco puro con ricami neri, argento e pietre intense."
         }
-      }
+      },
+      "cardDownload": "Scarica la mia carta colori",
+      "cardTitle": "La mia carta colori",
+      "cardHint": "Tienila sul telefono quando vai a fare shopping."
     },
     "faceshape": {
       "title": "Calcolatore della forma del viso: scopri la tua",
@@ -835,6 +838,262 @@
           "makeup": "Labbra o occhi intensi"
         }
       }
+    },
+    "sizes": {
+      "title": "Convertitore di taglie: abiti, scarpe e anelli",
+      "heading": "Convertitore di taglie",
+      "eyebrow": "Abiti, scarpe e anelli",
+      "description": "Converti la tua taglia di abiti, scarpe e anelli tra Italia, Francia, Germania, Spagna, Regno Unito, Stati Uniti e Brasile, o trovala a partire dalle tue misure.",
+      "intro": "Scegli cosa vuoi convertire. Parti da una taglia che conosci già o dalle tue misure: ti evidenziamo nella tabella la riga che fa per te.",
+      "tabsLabel": "Cosa vuoi convertire",
+      "haveLabel": "Conosco già la mia taglia",
+      "systemLabel": "Sistema",
+      "sizeLabel": "Taglia",
+      "measureLabel": "Oppure parti dalle tue misure",
+      "findMine": "Trova la mia taglia",
+      "equiv": "Equivale a",
+      "marked": "La tua riga è evidenziata nella tabella.",
+      "invalid": "Scrivi almeno una misura, in numeri e in un intervallo normale.",
+      "outOfRange": "Questa misura è fuori tabella: consulta la guida alle taglie del marchio.",
+      "howTitle": "Come misurarti",
+      "disclaimer": "Le equivalenze sono indicative. Ogni marchio ha la sua vestibilità: se pubblica una tabella propria, vale la sua.",
+      "noscript": "Senza JavaScript la tua taglia non viene evidenziata, ma qui sotto trovi tutte le tabelle complete.",
+      "sections": {
+        "women": {
+          "tab": "Abbigliamento donna",
+          "title": "Taglie di abbigliamento donna",
+          "intro": "Le taglie donna più comuni in Europa, Regno Unito, Stati Uniti e Brasile, con le misure del corpo a cui di solito corrispondono.",
+          "cols": {
+            "letter": "Lettera",
+            "ES": "ES",
+            "FR": "FR",
+            "IT": "IT",
+            "DE": "DE",
+            "UK": "UK",
+            "US": "US",
+            "BR": "BR",
+            "bust": "Seno (cm)",
+            "waist": "Vita (cm)",
+            "hips": "Fianchi (cm)"
+          },
+          "results": {
+            "top": "Camicette, top e giacche: {size}",
+            "bottom": "Gonne e pantaloni: {size}",
+            "dress": "Vestiti e tute: {size}"
+          },
+          "how": [
+            "Seno: gira il metro intorno al punto più sporgente, ben orizzontale e senza stringere.",
+            "Vita: il punto più stretto del busto, di solito un paio di dita sopra l'ombelico.",
+            "Fianchi: il punto più largo, a piedi uniti.",
+            "Misurati con biancheria sottile davanti a uno specchio, per controllare che il metro resti dritto."
+          ],
+          "note": "La taglia italiana è quella spagnola e francese più 4; quella tedesca è meno 2. Il fast fashion tende a vestire piccolo."
+        },
+        "men": {
+          "tab": "Abbigliamento uomo",
+          "title": "Taglie di abbigliamento uomo",
+          "intro": "Camicie, maglioni e giacche si scelgono dalla circonferenza del torace; pantaloni e jeans, dalla vita (W, in pollici).",
+          "cols": {
+            "letter": "Lettera",
+            "EU": "IT · EU",
+            "UK": "UK · US (giacca)",
+            "W": "Jeans (W)",
+            "BR": "BR",
+            "chest": "Torace (cm)",
+            "waist": "Vita (cm)"
+          },
+          "results": {
+            "top": "Camicie, maglioni e giacche: {size}",
+            "bottom": "Pantaloni e jeans: {size}"
+          },
+          "how": [
+            "Torace: sotto le ascelle, nel punto più largo, con le braccia rilassate.",
+            "Vita: dove porti i pantaloni, di solito all'altezza dell'ombelico.",
+            "Lunghezza del jeans (L): lungo l'interno gamba, dal cavallo fino a terra."
+          ],
+          "note": "Le lettere cambiano molto da un marchio all'altro: fidati di più della misura di torace o di vita."
+        },
+        "shoes": {
+          "tab": "Scarpe",
+          "title": "Numeri di scarpe",
+          "intro": "Il modo più affidabile è misurare il piede: i numeri cambiano da un paese all'altro e anche tra marchi.",
+          "cols": {
+            "EU": "EU",
+            "UK": "UK",
+            "USW": "US donna",
+            "USM": "US uomo",
+            "BR": "BR",
+            "foot": "Piede (cm)"
+          },
+          "results": {
+            "shoe": "Il tuo numero: {size}"
+          },
+          "tip": "Se sei tra due numeri, o per stivali con calze spesse, scegli il più grande.",
+          "how": [
+            "Metti un foglio a terra contro una parete e appoggia il tallone al muro.",
+            "Segna la punta del dito più lungo e misura in centimetri dalla parete.",
+            "Misurati di sera, in piedi e con le calze che indosserai; se un piede è più lungo, usa quello."
+          ],
+          "note": "Tabella calcolata con il punto di Parigi (EU) e il sistema inglese (UK). In Brasile il numero è di solito due in meno rispetto all'Europa."
+        },
+        "rings": {
+          "tab": "Anelli",
+          "title": "Misure degli anelli",
+          "intro": "Misura la circonferenza del dito o il diametro interno di un anello che ti sta bene.",
+          "cols": {
+            "US": "US",
+            "UK": "UK",
+            "FR": "FR · DE",
+            "ES": "IT · ES · BR",
+            "diameter": "Diametro (mm)",
+            "circumference": "Circonferenza (mm)"
+          },
+          "results": {
+            "ring": "La tua misura: {size}"
+          },
+          "tip": "Per anelli larghi (oltre 6 mm), sali di mezza misura.",
+          "how": [
+            "Con un anello: misura il diametro interno, da bordo a bordo, in millimetri.",
+            "Senza anello: avvolgi il dito con una striscia di carta, segna dove si sovrappone e misura la striscia in millimetri.",
+            "Misura a fine giornata e con le mani tiepide: col freddo le dita si restringono, col caldo si gonfiano."
+          ],
+          "note": "In Italia, Spagna e Brasile la misura è la circonferenza in millimetri meno 40; in Francia e Germania, la circonferenza stessa."
+        }
+      }
+    },
+    "capsule": {
+      "title": "Armadio capsula boho interattivo: conta i tuoi look",
+      "heading": "Armadio capsula interattivo",
+      "eyebrow": "Pochi capi, tanti look",
+      "description": "Spunta i capi boho che hai e scopri quanti outfit ne escono, idee di look e quale capo ti darebbe più combinazioni se lo aggiungessi.",
+      "intro": "Spunta quello che hai già. Contiamo gli outfit possibili (sopra e sotto, oppure un vestito, con scarpe e, se vuoi, uno strato in più) e ti diciamo quale capo aggiungerebbe di più.",
+      "seasonLabel": "Stagione",
+      "seasons": {
+        "all": "Tutto l'anno",
+        "w": "Primavera ed estate",
+        "c": "Autunno e inverno"
+      },
+      "starter": "Parti da un armadio di base",
+      "clear": "Svuota",
+      "groups": {
+        "tops": "Parti sopra",
+        "bottoms": "Parti sotto",
+        "dresses": "Vestiti e tute",
+        "layers": "Strati",
+        "shoes": "Scarpe"
+      },
+      "items": {
+        "blusa": "Blusa contadina",
+        "crochet": "Top all'uncinetto",
+        "camiseta": "T-shirt tinta unita",
+        "camisa": "Camicia di lino",
+        "jersey": "Maglione in maglia",
+        "faldamaxi": "Gonna lunga",
+        "faldamidi": "Gonna midi svasata",
+        "vaqueros": "Jeans a zampa",
+        "palazzo": "Pantaloni palazzo",
+        "shorts": "Shorts di jeans",
+        "vestidomaxi": "Vestito lungo",
+        "vestidomidi": "Vestito midi stampato",
+        "mono": "Tuta",
+        "kimono": "Kimono",
+        "chaleco": "Gilet con frange",
+        "chaqueta": "Giacca di jeans",
+        "cardigan": "Cardigan lungo",
+        "sandalias": "Sandali bassi",
+        "alpargatas": "Espadrillas",
+        "botines": "Stivaletti",
+        "botas": "Stivali texani"
+      },
+      "outfitOne": "outfit",
+      "outfitMany": "outfit",
+      "pieces": "con {n} capi",
+      "ratio": "In media ogni capo compare in {avg} outfit.",
+      "needBase": "Ti manca una parte sopra e una sotto, oppure un vestito.",
+      "needShoes": "Ti mancano scarpe per questa stagione.",
+      "empty": "Spunta i tuoi capi per iniziare.",
+      "nextTitle": "Il capo che aggiungerebbe di più",
+      "nextItem": "+{n} outfit",
+      "looksTitle": "Idee di look con il tuo armadio",
+      "more": "Mostra altre combinazioni",
+      "note": "Contiamo ogni combinazione diversa di capi. Con gli accessori (cinture, gioielli, cappelli) ne escono molti di più.",
+      "staticTitle": "Come contiamo gli outfit",
+      "staticText": [
+        "Un outfit è una parte sopra con una sotto, oppure un vestito o una tuta, sempre con le scarpe. Ognuno si può portare con o senza uno strato in più.",
+        "Combiniamo solo capi della stessa stagione: gli stivali texani non contano con gli shorts di jeans d'estate, ma un vestito lungo va tutto l'anno con lo strato giusto."
+      ],
+      "tableTitle": "I capi e la loro stagione",
+      "colPiece": "Capo",
+      "colSeason": "Stagione",
+      "readGuide": "Leggi la guida all'armadio capsula boho",
+      "noscript": "L'armadio interattivo richiede JavaScript. Qui sotto trovi i capi e la guida all'armadio capsula."
+    },
+    "moodboard": {
+      "title": "Crea il tuo moodboard boho: progetta il tuo angolo",
+      "heading": "Crea moodboard",
+      "eyebrow": "La tua bacheca d'ispirazione",
+      "description": "Crea un moodboard d'arredo boho: scegli stanza, palette, materiali e oggetti, dagli un titolo e scaricalo pronto per Pinterest o da condividere.",
+      "intro": "Scegli una stanza, una palette, fino a quattro materiali e fino a quattro oggetti. La bacheca si disegna mentre scegli: quando ti piace, scaricala o condividi il link.",
+      "roomLabel": "Stanza",
+      "rooms": {
+        "salon": "Soggiorno",
+        "dormitorio": "Camera da letto",
+        "terraza": "Terrazzo",
+        "bano": "Bagno",
+        "boda": "Matrimonio",
+        "look": "Look"
+      },
+      "paletteLabel": "Palette",
+      "materialsLabel": "Materiali",
+      "elementsLabel": "Oggetti",
+      "max": "fino a 4",
+      "materials": {
+        "ratan": "Rattan",
+        "lino": "Lino",
+        "yute": "Iuta",
+        "terracota": "Terracotta",
+        "maderaclara": "Legno chiaro",
+        "maderaoscura": "Legno scuro",
+        "macrame": "Macramè",
+        "ceramica": "Ceramica",
+        "lana": "Lana",
+        "laton": "Ottone"
+      },
+      "elements": {
+        "planta": "Piante",
+        "alfombra": "Tappeto",
+        "atrapasuenos": "Acchiappasogni",
+        "farol": "Lanterna",
+        "espejo": "Specchio",
+        "sombrero": "Cappello",
+        "joyas": "Gioielli",
+        "abanico": "Ventaglio",
+        "pampa": "Erba della pampa",
+        "macrame": "Portavasi in macramè",
+        "concha": "Conchiglie",
+        "flor": "Fiori",
+        "sol": "Sole",
+        "pluma": "Piume"
+      },
+      "titleLabel": "Titolo della bacheca",
+      "defaultTitle": "Il mio angolo boho",
+      "download": "Scarica l'immagine",
+      "share": "Condividi",
+      "copyLink": "Copia il link",
+      "copied": "Link copiato",
+      "surprise": "Sorprendimi",
+      "boardLabel": "Moodboard: {room}, palette {palette}",
+      "tip": "L'immagine misura 1000 × 1500 pixel, il formato verticale che rende meglio su Pinterest. Il link conserva le tue scelte per riprenderle un altro giorno.",
+      "guideTitle": "Come fare un moodboard d'arredo",
+      "guideSteps": [
+        "Parti dalla stanza e da come vuoi sentirti lì dentro: tranquilla, luminosa, accogliente.",
+        "Scegli una palette di cinque colori e distribuiscila: il chiaro sulle pareti, due su tessuti e mobili, l'accento solo nei dettagli.",
+        "Prendi pochi materiali e ripetili: con tre o quattro lo spazio sembra coerente e non carico.",
+        "Aggiungi gli oggetti che danno carattere (un tappeto, una lampada, piante) e lascia aria tra loro.",
+        "Salva la bacheca e portala quando fai acquisti: ti aiuta a dire di no a ciò che non c'entra."
+      ],
+      "readDecor": "Leggi la guida all'arredamento boho",
+      "noscript": "Il creatore di moodboard richiede JavaScript. Qui sotto trovi i passaggi per fare il tuo a mano."
     }
   },
   "diagrams": {
@@ -1181,7 +1440,9 @@
     "readFor": "Letture per te",
     "redo": "Ripeti",
     "privacy": "I dati restano solo in questo browser. Puoi cancellarli quando vuoi.",
-    "noscript": "Il tuo profilo di stile ha bisogno di JavaScript. Nel frattempo puoi usare gli strumenti della guida."
+    "noscript": "Il tuo profilo di stile ha bisogno di JavaScript. Nel frattempo puoi usare gli strumenti della guida.",
+    "wardrobe": "Il tuo armadio capsula ha {n} capi salvati.",
+    "wardrobeOpen": "Apri l'armadio capsula"
   },
   "route": {
     "title": "Il tuo percorso nella guida",
@@ -1218,7 +1479,7 @@
     "necessaryBadge": "Sempre attivi",
     "necessaryText": "Ricordano la scelta che fai qui e se preferisci la modalità giorno o notte.",
     "personalTitle": "Personalizzazione",
-    "personalText": "Salvano il tuo profilo di stile (stagione armocromatica, forma del viso, silhouette e contrasto) e le guide che hai letto, per evidenziare ciò che è tuo nelle tavole e i tuoi progressi nel percorso. Non escono mai da questo browser.",
+    "personalText": "Salvano il tuo profilo di stile (stagione armocromatica, forma del viso, silhouette e contrasto), i capi del tuo armadio capsula e le guide che hai letto, per evidenziare ciò che ti riguarda nelle tavole e i tuoi progressi nel percorso. Non lasciano mai questo browser.",
     "statsTitle": "Statistiche senza cookie",
     "statsBadge": "Non salvano nulla",
     "statsText": "Contiamo le visite con Cloudflare Web Analytics, che non usa cookie, non salva nulla sul tuo dispositivo e non ti identifica.",
@@ -1261,7 +1522,7 @@
         },
         {
           "name": "boho-profile",
-          "purpose": "Salvare i risultati dei tuoi test di stile.",
+          "purpose": "Salvare i risultati dei tuoi test di stile e il tuo armadio capsula.",
           "duration": "Finché non lo cancelli o revochi il permesso",
           "category": "Personalizzazione"
         },

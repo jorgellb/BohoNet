@@ -6,13 +6,13 @@ pageId: topic
 motif: flor
 schemaType: CollectionPage
 eleventyComputed:
-  lang: "{{ tp.lang }}"
-  pageParam: "{{ tp.slug }}"
-  title: "{{ i18n[tp.lang].topics.topicTitle | fmt({ label: tp.label }) }}"
-  heading: "{{ tp.label }}"
-  navLabel: "{{ tp.label }}"
-  eyebrow: "{{ i18n[tp.lang].topics.topicEyebrow }}"
-  description: "{{ i18n[tp.lang].topics.topicDescription | fmt({ label: tp.label | lower, n: tp.items.length }) }}"
+  lang: "{{ tp.lang | safe }}"
+  pageParam: "{{ tp.slug | safe }}"
+  title: "{{ i18n[tp.lang].topics.topicTitle | fmt({ label: tp.label }) | safe }}"
+  heading: "{{ tp.label | safe }}"
+  navLabel: "{{ tp.label | safe }}"
+  eyebrow: "{{ i18n[tp.lang].topics.topicEyebrow | safe }}"
+  description: "{{ i18n[tp.lang].topics.topicDescription | fmt({ label: tp.label | lower, n: tp.items.length }) | safe }}"
   noindex: "{{ 'yes' if tp.items.length < 2 else '' }}"
 ---
 <p>{{ i18n[lang].topics.topicIntro | fmt({ label: tp.label | lower }) }} <a href="{{ lang | route('topics') }}">{{ i18n[lang].topics.indexLink }}</a>.</p>

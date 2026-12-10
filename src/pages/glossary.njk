@@ -6,11 +6,11 @@ pageId: glossary
 motif: macrame
 pageClass: page-glossary
 eleventyComputed:
-  title: "{{ i18n[lang].glossary.title }}"
-  heading: "{{ i18n[lang].glossary.heading }}"
-  navLabel: "{{ i18n[lang].glossary.heading }}"
-  eyebrow: "{{ i18n[lang].glossary.eyebrow }}"
-  description: "{{ i18n[lang].glossary.description }}"
+  title: "{{ i18n[lang].glossary.title | safe }}"
+  heading: "{{ i18n[lang].glossary.heading | safe }}"
+  navLabel: "{{ i18n[lang].glossary.heading | safe }}"
+  eyebrow: "{{ i18n[lang].glossary.eyebrow | safe }}"
+  description: "{{ i18n[lang].glossary.description | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set groups = (glossary[lang] or glossary.es) | groupByLetter(lang) -%}

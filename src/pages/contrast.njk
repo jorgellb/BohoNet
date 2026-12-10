@@ -7,12 +7,12 @@ motif: espejo
 pageClass: page-tool page-contrast
 webApp: true
 eleventyComputed:
-  title: "{{ i18n[lang].tools.contrast.title }}"
-  heading: "{{ i18n[lang].tools.contrast.heading }}"
-  navLabel: "{{ i18n[lang].tools.contrast.heading }}"
-  eyebrow: "{{ i18n[lang].tools.contrast.eyebrow }}"
-  description: "{{ i18n[lang].tools.contrast.description }}"
-  lead: "{{ i18n[lang].tools.contrast.intro }}"
+  title: "{{ i18n[lang].tools.contrast.title | safe }}"
+  heading: "{{ i18n[lang].tools.contrast.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.contrast.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.contrast.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.contrast.description | safe }}"
+  lead: "{{ i18n[lang].tools.contrast.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set cs = t.tools.contrast -%}

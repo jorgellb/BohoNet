@@ -1,0 +1,82 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('sizes') }}"
+pageId: sizes
+motif: maniqui
+pageClass: page-tool page-sizes
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.sizes.title | safe }}"
+  heading: "{{ i18n[lang].tools.sizes.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.sizes.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.sizes.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.sizes.description | safe }}"
+  lead: "{{ i18n[lang].tools.sizes.intro | safe }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set sz = t.tools.sizes -%}
+{#- Ilustraciones de «cómo medirte» (decorativas: el texto va en la lista de al lado). -#}
+{%- set arts = {
+  women: '<svg viewBox="0 0 120 170"><path class="sz-fill" d="M40 22Q60 14 80 22L86 36Q94 54 88 66Q80 78 82 88Q96 102 92 122H28Q24 102 38 88Q40 78 32 66Q26 54 34 36Z"/><path class="sz-line" d="M52 22V12H68V22M60 122V152M44 156H76"/><path class="sz-tape" d="M30 56Q60 64 90 56M34 80Q60 86 86 80M27 104Q60 112 93 104"/></svg>',
+  men: '<svg viewBox="0 0 120 170"><path class="sz-fill" d="M28 26Q60 16 92 26L100 44Q98 72 88 94L86 124H34L32 94Q22 72 20 44Z"/><path class="sz-line" d="M52 22V10H68V22M60 124V152M44 156H76"/><path class="sz-tape" d="M24 54Q60 62 96 54M33 98Q60 104 87 98"/></svg>',
+  shoes: '<svg viewBox="0 0 170 120"><path class="sz-line sz-wall" d="M10 6V114"/><rect class="sz-paper" x="13" y="18" width="146" height="84" rx="3"/><path class="sz-fill" d="M16 60Q16 42 38 40Q88 33 122 39Q144 43 144 56Q144 70 122 73Q88 80 38 79Q16 77 16 60Z"/><path class="sz-line" d="M132 44a5 5 0 1 0 .1 0M122 41a4 4 0 1 0 .1 0"/><path class="sz-tape" d="M145 26V106"/><path class="sz-arrow" d="M13 96H143M19 91L13 96L19 101M137 91L143 96L137 101"/></svg>',
+  rings: '<svg viewBox="0 0 170 120"><circle class="sz-ring" cx="52" cy="60" r="34"/><path class="sz-arrow" d="M24 60H80M30 55L24 60L30 65M74 55L80 60L74 65"/><rect class="sz-fill" x="118" y="8" width="28" height="104" rx="14"/><rect class="sz-paper" x="110" y="54" width="44" height="12" rx="2"/><path class="sz-tape" d="M138 50V70"/></svg>'
+} -%}
+<div class="sz" data-sizes data-invalid="{{ sz.invalid }}" data-out="{{ sz.outOfRange }}" data-equiv="{{ sz.equiv }}" data-marked="{{ sz.marked }}">
+  <div class="sz-tabs" role="tablist" aria-label="{{ sz.tabsLabel }}" hidden>
+    {%- for k in ["women", "men", "shoes", "rings"] %}
+    <button type="button" role="tab" id="sz-tab-{{ k }}" aria-controls="sz-{{ k }}" aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ sz.sections[k].tab }}</button>
+    {%- endfor %}
+  </div>
+  {%- for k in ["women", "men", "shoes", "rings"] %}
+  {%- set tb = sizeTables[k] -%}
+  {%- set sec = sz.sections[k] %}
+  <section class="sz-panel" id="sz-{{ k }}" data-sz="{{ k }}" aria-labelledby="sz-h-{{ k }}">
+    <h2 id="sz-h-{{ k }}">{{ sec.title }}</h2>
+    <p class="sz-intro">{{ sec.intro }}</p>
+    <div class="sz-tools" data-sz-tools hidden>
+      <form class="sz-find" data-sz-find>
+        <p class="sz-step">{{ sz.haveLabel }}</p>
+        <label>{{ sz.systemLabel }}
+          <select data-sz-system>{% for s in tb.systems %}<option value="{{ s }}">{{ sec.cols[s] }}</option>{% endfor %}</select>
+        </label>
+        <label>{{ sz.sizeLabel }}
+          <select data-sz-value></select>
+        </label>
+      </form>
+      <form class="sz-measure" data-sz-measure novalidate>
+        <p class="sz-step">{{ sz.measureLabel }}</p>
+        <div class="sz-inputs">
+          {%- for m in tb.measures %}
+          <label>{{ sec.cols[m] }} <input type="text" inputmode="decimal" autocomplete="off" name="{{ m }}" size="5"></label>
+          {%- endfor %}
+        </div>
+        <button class="btn btn-sun" type="submit">{{ sz.findMine }}</button>
+      </form>
+      <div class="sz-out" data-sz-out aria-live="polite"></div>
+    </div>
+    <div class="table-wrap"><table class="fs-table sz-table" data-sz-table>
+      <caption class="visually-hidden">{{ sec.title }}</caption>
+      <thead><tr>{% for s in tb.systems %}<th scope="col">{{ sec.cols[s] }}</th>{% endfor %}{% for m in tb.measures %}<th scope="col" class="sz-m">{{ sec.cols[m] }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {%- for row in tb.rows %}
+        <tr>{% for s in tb.systems %}{% if loop.first %}<th scope="row">{{ row[s] | sizeNum(lang) }}</th>{% else %}<td>{{ row[s] | sizeNum(lang) }}</td>{% endif %}{% endfor %}{% for m in tb.measures %}<td class="sz-m">{{ row[m] | sizeNum(lang) }}</td>{% endfor %}</tr>
+        {%- endfor %}
+      </tbody>
+    </table></div>
+    <div class="sz-how">
+      <div class="sz-art" aria-hidden="true">{{ arts[k] | safe }}</div>
+      <div>
+        <h3>{{ sz.howTitle }}</h3>
+        <ul>{% for li in sec.how %}<li>{{ li }}</li>{% endfor %}</ul>
+        <p class="pg-tip">{{ sec.note }}</p>
+      </div>
+    </div>
+  </section>
+  {%- endfor %}
+  <p class="pg-tip sz-disclaimer">{{ sz.disclaimer }}</p>
+</div>
+<script type="application/json" data-sz-data>{{ { tables: sizeTables, cols: { women: sz.sections.women.cols, men: sz.sections.men.cols, shoes: sz.sections.shoes.cols, rings: sz.sections.rings.cols }, results: { women: sz.sections.women.results, men: sz.sections.men.results, shoes: sz.sections.shoes.results, rings: sz.sections.rings.results }, tips: { shoes: sz.sections.shoes.tip, rings: sz.sections.rings.tip }, intl: t.intl } | dump | safe }}</script>
+<noscript><p>{{ sz.noscript }}</p></noscript>
+<p class="tool-links"><a href="{{ 'boho-tallas-grandes' | linkTo(lang) }}">{{ 'boho-tallas-grandes' | keyTitle(lang) }}</a> · <a href="{{ 'siluetas-tipos-de-cuerpo' | linkTo(lang) }}">{{ 'siluetas-tipos-de-cuerpo' | keyTitle(lang) }}</a> · <a href="{{ lang | route('bodyshape') }}">{{ t.tools.bodyshape.heading }}</a></p>

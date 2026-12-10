@@ -6,11 +6,11 @@ pageId: topics
 motif: flor
 schemaType: CollectionPage
 eleventyComputed:
-  title: "{{ i18n[lang].topics.title }}"
-  heading: "{{ i18n[lang].topics.heading }}"
-  navLabel: "{{ i18n[lang].topics.heading }}"
-  eyebrow: "{{ i18n[lang].topics.eyebrow }}"
-  description: "{{ i18n[lang].topics.description }}"
+  title: "{{ i18n[lang].topics.title | safe }}"
+  heading: "{{ i18n[lang].topics.heading | safe }}"
+  navLabel: "{{ i18n[lang].topics.heading | safe }}"
+  eyebrow: "{{ i18n[lang].topics.eyebrow | safe }}"
+  description: "{{ i18n[lang].topics.description | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 <div class="topic-index">

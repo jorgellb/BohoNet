@@ -515,7 +515,10 @@
           "metals": "Argent, platine, or blanc",
           "boho": "Velours en tons bijou, blanc pur brodé de noir, argent et pierres intenses."
         }
-      }
+      },
+      "cardDownload": "Télécharger ma carte couleurs",
+      "cardTitle": "Ma carte couleurs",
+      "cardHint": "Gardez-la sur votre téléphone pour faire du shopping."
     },
     "faceshape": {
       "title": "Calculateur de morphologie du visage : trouvez la vôtre",
@@ -835,6 +838,262 @@
           "makeup": "Lèvres ou yeux intenses"
         }
       }
+    },
+    "sizes": {
+      "title": "Convertisseur de tailles : vêtements, chaussures, bagues",
+      "heading": "Convertisseur de tailles",
+      "eyebrow": "Vêtements, chaussures et bagues",
+      "description": "Convertissez votre taille de vêtement, de chaussure et de bague entre la France, l'Italie, l'Allemagne, l'Espagne, le Royaume-Uni, les États-Unis et le Brésil.",
+      "intro": "Choisissez ce que vous voulez convertir. Partez d'une taille que vous connaissez ou de vos mensurations : nous surlignons votre ligne dans le tableau.",
+      "tabsLabel": "Que voulez-vous convertir ?",
+      "haveLabel": "Je connais ma taille",
+      "systemLabel": "Système",
+      "sizeLabel": "Taille",
+      "measureLabel": "Ou partez de vos mensurations",
+      "findMine": "Trouver ma taille",
+      "equiv": "Équivaut à",
+      "marked": "Votre ligne est surlignée dans le tableau.",
+      "invalid": "Indiquez au moins une mesure, en chiffres et dans une plage normale.",
+      "outOfRange": "Cette mesure sort du tableau : consultez le guide des tailles de la marque.",
+      "howTitle": "Comment vous mesurer",
+      "disclaimer": "Ces équivalences sont indicatives. Chaque marque a sa coupe : si elle publie son propre tableau, fiez-vous au sien.",
+      "noscript": "Sans JavaScript, votre taille n'est pas surlignée, mais tous les tableaux complets sont ci-dessous.",
+      "sections": {
+        "women": {
+          "tab": "Vêtements femme",
+          "title": "Tailles de vêtements femme",
+          "intro": "Les tailles courantes de vêtements femme en Europe, au Royaume-Uni, aux États-Unis et au Brésil, avec les mensurations qui leur correspondent en général.",
+          "cols": {
+            "letter": "Lettre",
+            "ES": "ES",
+            "FR": "FR",
+            "IT": "IT",
+            "DE": "DE",
+            "UK": "UK",
+            "US": "US",
+            "BR": "BR",
+            "bust": "Poitrine (cm)",
+            "waist": "Taille (cm)",
+            "hips": "Hanches (cm)"
+          },
+          "results": {
+            "top": "Blouses, hauts et vestes : {size}",
+            "bottom": "Jupes et pantalons : {size}",
+            "dress": "Robes et combinaisons : {size}"
+          },
+          "how": [
+            "Poitrine : faites le tour de la partie la plus forte, mètre bien horizontal et sans serrer.",
+            "Taille : la partie la plus fine du buste, en général deux doigts au-dessus du nombril.",
+            "Hanches : la partie la plus large, pieds joints.",
+            "Mesurez-vous en sous-vêtements fins devant un miroir pour vérifier que le mètre reste droit."
+          ],
+          "note": "Les tailles françaises et espagnoles coïncident ; en Italie on ajoute 4 et en Allemagne on enlève 2. La fast fashion taille souvent petit."
+        },
+        "men": {
+          "tab": "Vêtements homme",
+          "title": "Tailles de vêtements homme",
+          "intro": "Chemises, pulls et vestes se choisissent au tour de poitrine ; pantalons et jeans, au tour de taille (W, en pouces).",
+          "cols": {
+            "letter": "Lettre",
+            "EU": "EU · IT",
+            "UK": "UK · US (veste)",
+            "W": "Jean (W)",
+            "BR": "BR",
+            "chest": "Poitrine (cm)",
+            "waist": "Taille (cm)"
+          },
+          "results": {
+            "top": "Chemises, pulls et vestes : {size}",
+            "bottom": "Pantalons et jeans : {size}"
+          },
+          "how": [
+            "Poitrine : sous les aisselles, à l'endroit le plus large, bras relâchés.",
+            "Taille : là où vous portez le pantalon, en général à hauteur du nombril.",
+            "Longueur du jean (L) : à l'intérieur de la jambe, de l'entrejambe jusqu'au sol."
+          ],
+          "note": "Les lettres varient beaucoup d'une marque à l'autre : fiez-vous plutôt au tour de poitrine ou de taille."
+        },
+        "shoes": {
+          "tab": "Chaussures",
+          "title": "Pointures de chaussures",
+          "intro": "Le plus fiable est de mesurer votre pied : les pointures changent d'un pays à l'autre et d'une marque à l'autre.",
+          "cols": {
+            "EU": "EU",
+            "UK": "UK",
+            "USW": "US femme",
+            "USM": "US homme",
+            "BR": "BR",
+            "foot": "Pied (cm)"
+          },
+          "results": {
+            "shoe": "Votre pointure : {size}"
+          },
+          "tip": "Si vous hésitez entre deux pointures, ou pour des bottes avec des chaussettes épaisses, prenez la plus grande.",
+          "how": [
+            "Posez une feuille au sol contre un mur et appuyez le talon contre le mur.",
+            "Marquez le bout de l'orteil le plus long et mesurez en centimètres depuis le mur.",
+            "Mesurez-vous le soir, debout, avec les chaussettes que vous porterez ; si un pied est plus long, prenez celui-là."
+          ],
+          "note": "Tableau calculé avec le point de Paris (EU) et le système anglais (UK). Au Brésil, la pointure est en général inférieure de deux à la pointure européenne."
+        },
+        "rings": {
+          "tab": "Bagues",
+          "title": "Tailles de bagues",
+          "intro": "Mesurez le tour de votre doigt ou le diamètre intérieur d'une bague qui vous va bien.",
+          "cols": {
+            "US": "US",
+            "UK": "UK",
+            "FR": "FR · DE",
+            "ES": "ES · IT · BR",
+            "diameter": "Diamètre (mm)",
+            "circumference": "Tour de doigt (mm)"
+          },
+          "results": {
+            "ring": "Votre taille : {size}"
+          },
+          "tip": "Pour les anneaux larges (plus de 6 mm), prenez une demi-taille au-dessus.",
+          "how": [
+            "Avec une bague : mesurez son diamètre intérieur, d'un bord à l'autre, en millimètres.",
+            "Sans bague : entourez le doigt d'une bande de papier, marquez le point de croisement et mesurez la bande en millimètres.",
+            "Mesurez en fin de journée, mains tempérées : les doigts rétrécissent au froid et gonflent à la chaleur."
+          ],
+          "note": "En France et en Allemagne, la taille correspond au tour de doigt en millimètres ; en Espagne, en Italie et au Brésil, au tour de doigt moins 40."
+        }
+      }
+    },
+    "capsule": {
+      "title": "Garde-robe capsule bohème interactive",
+      "heading": "Garde-robe capsule interactive",
+      "eyebrow": "Peu de pièces, beaucoup de looks",
+      "description": "Cochez les pièces bohèmes que vous avez et découvrez combien de tenues elles donnent, des idées de looks et quelle pièce en ajouterait le plus.",
+      "intro": "Cochez ce que vous avez déjà. Nous comptons les tenues possibles (haut et bas, ou robe, avec des chaussures et, si vous voulez, une pièce par-dessus) et la pièce qui en ajouterait le plus.",
+      "seasonLabel": "Saison",
+      "seasons": {
+        "all": "Toute l'année",
+        "w": "Printemps et été",
+        "c": "Automne et hiver"
+      },
+      "starter": "Partir d'une garde-robe de base",
+      "clear": "Tout décocher",
+      "groups": {
+        "tops": "Hauts",
+        "bottoms": "Bas",
+        "dresses": "Robes et combinaisons",
+        "layers": "Par-dessus",
+        "shoes": "Chaussures"
+      },
+      "items": {
+        "blusa": "Blouse paysanne",
+        "crochet": "Top en crochet",
+        "camiseta": "T-shirt uni",
+        "camisa": "Chemise en lin",
+        "jersey": "Pull en maille",
+        "faldamaxi": "Jupe longue",
+        "faldamidi": "Jupe midi fluide",
+        "vaqueros": "Jean évasé",
+        "palazzo": "Pantalon palazzo",
+        "shorts": "Short en jean",
+        "vestidomaxi": "Robe longue",
+        "vestidomidi": "Robe midi imprimée",
+        "mono": "Combinaison",
+        "kimono": "Kimono",
+        "chaleco": "Gilet à franges",
+        "chaqueta": "Veste en jean",
+        "cardigan": "Cardigan long",
+        "sandalias": "Sandales plates",
+        "alpargatas": "Espadrilles",
+        "botines": "Bottines",
+        "botas": "Santiags"
+      },
+      "outfitOne": "tenue",
+      "outfitMany": "tenues",
+      "pieces": "avec {n} pièces",
+      "ratio": "En moyenne, chaque pièce apparaît dans {avg} tenues.",
+      "needBase": "Il vous manque un haut et un bas, ou une robe.",
+      "needShoes": "Il vous manque des chaussures pour cette saison.",
+      "empty": "Cochez vos pièces pour commencer.",
+      "nextTitle": "La pièce qui en ajouterait le plus",
+      "nextItem": "+{n} tenues",
+      "looksTitle": "Idées de looks avec votre garde-robe",
+      "more": "Voir d'autres combinaisons",
+      "note": "Nous comptons chaque combinaison différente de pièces. Avec les accessoires (ceintures, bijoux, chapeaux), il y en a bien plus.",
+      "staticTitle": "Comment nous comptons les tenues",
+      "staticText": [
+        "Une tenue, c'est un haut avec un bas, ou une robe ou une combinaison, toujours avec des chaussures. Chacune peut se porter avec ou sans pièce par-dessus.",
+        "Nous ne combinons que des pièces de la même saison : des santiags ne comptent pas avec un short en jean l'été, mais une robe longue se porte toute l'année avec la bonne pièce par-dessus."
+      ],
+      "tableTitle": "Les pièces et leur saison",
+      "colPiece": "Pièce",
+      "colSeason": "Saison",
+      "readGuide": "Lire le guide de la garde-robe capsule bohème",
+      "noscript": "La garde-robe interactive nécessite JavaScript. Vous trouverez ci-dessous les pièces et le guide de la garde-robe capsule."
+    },
+    "moodboard": {
+      "title": "Créateur de moodboard bohème : imaginez votre coin",
+      "heading": "Créateur de moodboard",
+      "eyebrow": "Votre planche d'inspiration",
+      "description": "Créez un moodboard déco bohème : choisissez une pièce, une palette, des matières et des objets, donnez-lui un titre et téléchargez-le pour Pinterest.",
+      "intro": "Choisissez une pièce, une palette, jusqu'à quatre matières et jusqu'à quatre objets. La planche se dessine au fur et à mesure : quand elle vous plaît, téléchargez-la ou partagez le lien.",
+      "roomLabel": "Pièce",
+      "rooms": {
+        "salon": "Salon",
+        "dormitorio": "Chambre",
+        "terraza": "Terrasse",
+        "bano": "Salle de bain",
+        "boda": "Mariage",
+        "look": "Tenue"
+      },
+      "paletteLabel": "Palette",
+      "materialsLabel": "Matières",
+      "elementsLabel": "Objets",
+      "max": "jusqu'à 4",
+      "materials": {
+        "ratan": "Rotin",
+        "lino": "Lin",
+        "yute": "Jute",
+        "terracota": "Terre cuite",
+        "maderaclara": "Bois clair",
+        "maderaoscura": "Bois foncé",
+        "macrame": "Macramé",
+        "ceramica": "Céramique",
+        "lana": "Laine",
+        "laton": "Laiton"
+      },
+      "elements": {
+        "planta": "Plantes",
+        "alfombra": "Tapis",
+        "atrapasuenos": "Attrape-rêves",
+        "farol": "Lanterne",
+        "espejo": "Miroir",
+        "sombrero": "Chapeau",
+        "joyas": "Bijoux",
+        "abanico": "Éventail",
+        "pampa": "Herbe de la pampa",
+        "macrame": "Suspension en macramé",
+        "concha": "Coquillages",
+        "flor": "Fleurs",
+        "sol": "Soleil",
+        "pluma": "Plumes"
+      },
+      "titleLabel": "Titre de la planche",
+      "defaultTitle": "Mon coin bohème",
+      "download": "Télécharger l'image",
+      "share": "Partager",
+      "copyLink": "Copier le lien",
+      "copied": "Lien copié",
+      "surprise": "Surprenez-moi",
+      "boardLabel": "Moodboard : {room}, palette {palette}",
+      "tip": "L'image mesure 1000 × 1500 pixels, le format vertical qui rend le mieux sur Pinterest. Le lien garde vos choix pour y revenir plus tard.",
+      "guideTitle": "Comment faire un moodboard déco",
+      "guideSteps": [
+        "Commencez par la pièce et par ce que vous voulez y ressentir : calme, lumière, chaleur.",
+        "Choisissez une palette de cinq couleurs et répartissez-la : la claire sur les murs, deux sur les textiles et les meubles, l'accent seulement dans les détails.",
+        "Prenez peu de matières et répétez-les : avec trois ou quatre, l'espace paraît cohérent et non chargé.",
+        "Ajoutez les objets qui donnent du caractère (un tapis, une lampe, des plantes) et laissez de l'air entre eux.",
+        "Gardez la planche et emportez-la en faisant vos achats : elle aide à dire non à ce qui ne va pas."
+      ],
+      "readDecor": "Lire le guide de la déco bohème",
+      "noscript": "Le créateur de moodboard nécessite JavaScript. Vous trouverez ci-dessous les étapes pour faire le vôtre à la main."
     }
   },
   "diagrams": {
@@ -1181,7 +1440,9 @@
     "readFor": "Lectures pour vous",
     "redo": "Refaire",
     "privacy": "Les données sont enregistrées uniquement dans ce navigateur. Vous pouvez les effacer quand vous le souhaitez.",
-    "noscript": "Votre profil de style nécessite JavaScript. En attendant, vous pouvez utiliser les outils du guide."
+    "noscript": "Votre profil de style nécessite JavaScript. En attendant, vous pouvez utiliser les outils du guide.",
+    "wardrobe": "Votre garde-robe capsule compte {n} pièces enregistrées.",
+    "wardrobeOpen": "Ouvrir la garde-robe capsule"
   },
   "route": {
     "title": "Votre parcours dans le guide",
@@ -1218,7 +1479,7 @@
     "necessaryBadge": "Toujours actifs",
     "necessaryText": "Ils retiennent votre choix ici et votre préférence pour le mode jour ou nuit.",
     "personalTitle": "Personnalisation",
-    "personalText": "Ils gardent votre profil de style (saison de couleur, forme du visage, silhouette et contraste) et les guides que vous avez lus, pour signaler ce qui vous correspond dans les planches et votre progression dans le parcours. Ils ne quittent jamais ce navigateur.",
+    "personalText": "Ils enregistrent votre profil de style (saison de couleur, forme du visage, silhouette et contraste), les pièces de votre garde-robe capsule et les guides que vous avez lus, pour signaler ce qui vous correspond dans les planches et votre progression dans le parcours. Rien ne quitte ce navigateur.",
     "statsTitle": "Statistiques sans cookies",
     "statsBadge": "Rien n'est gardé",
     "statsText": "Nous comptons les visites avec Cloudflare Web Analytics, qui n'utilise pas de cookies, ne garde rien sur votre appareil et ne vous identifie pas.",
@@ -1261,7 +1522,7 @@
         },
         {
           "name": "boho-profile",
-          "purpose": "Garder les résultats de vos tests de style.",
+          "purpose": "Enregistrer les résultats de vos tests de style et votre garde-robe capsule.",
           "duration": "Jusqu'à ce que vous l'effaciez ou retiriez votre accord",
           "category": "Personnalisation"
         },

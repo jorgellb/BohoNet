@@ -269,7 +269,7 @@ test("guía de estilo: diagramas renderizados, accesibles y sin textos vacíos",
 });
 
 test("herramientas de la guía: existen en los 6 idiomas con su WebApplication", () => {
-  for (const marker of ["data-colortest", "data-faceshape", "data-colorwheel", "data-bodyshape", "data-contrast"]) {
+  for (const marker of ["data-colortest", "data-faceshape", "data-colorwheel", "data-bodyshape", "data-contrast", "data-sizes", "data-capsule", "data-moodboard"]) {
     const found = pages.filter((p) => p.html.includes(marker));
     assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort(), `${marker}: no está en todos los idiomas`);
     for (const { rel, html } of found) assert.ok(html.includes('"@type":"WebApplication"') || html.includes('"@type": "WebApplication"'), `${rel}: sin WebApplication`);
@@ -358,4 +358,62 @@ test("cookies: cada página lleva la cajita (Rechazar y Aceptar con el mismo pes
     // La política dice que se usa Cloudflare Web Analytics: el script debe estar, una sola vez.
     assert.equal((html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, 1, `${rel}: falta (o se repite) Cloudflare Web Analytics`);
   }
+});
+
+const jsonIn = (html, attr) => JSON.parse(decode((html.match(new RegExp(`<script type="application/json" ${attr}>([\\s\\S]*?)</script>`)) || [])[1] || "null"));
+
+test("conversor de tallas: las 4 tablas completas en los 6 idiomas, con decimales del idioma", () => {
+  const found = pages.filter((p) => p.html.includes("data-sizes"));
+  assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort());
+  for (const { rel, html, lang } of found) {
+    const tables = [...html.matchAll(/<table class="fs-table sz-table"[\s\S]*?<\/table>/g)].map((m) => m[0]);
+    assert.deepEqual(tables.map((t) => (t.match(/<tr>/g) || []).length), [11, 8, 13, 16], `${rel}: filas de las tablas`);
+    for (const t of tables) assert.ok(!/undefined|NaN|<td><\/td>/.test(t), `${rel}: celda vacía o rota`);
+    // El largo del pie de la talla 36 (22,7 cm) se escribe como en cada idioma.
+    assert.ok(tables[2].includes(lang === "en" ? "22.7" : "22,7"), `${rel}: separador decimal`);
+    const data = jsonIn(html, "data-sz-data");
+    assert.ok(data?.tables?.rings?.rows?.length === 15 && data.results.women.top.includes("{size}"), `${rel}: faltan los datos del conversor`);
+  }
+});
+
+test("armario cápsula: 21 prendas con icono y nombre, y la guía enlazada, en los 6 idiomas", () => {
+  const found = pages.filter((p) => p.html.includes("data-capsule"));
+  assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort());
+  for (const { rel, html } of found) {
+    const items = [...html.matchAll(/<label class="cap-item">([\s\S]*?)<\/label>/g)].map((m) => m[1]);
+    assert.equal(items.length, 21, `${rel}: prendas`);
+    for (const it of items) assert.match(it, /<svg class="w-ico"[\s\S]*<span class="cap-name">[^<]{3,}<\/span>/, `${rel}: prenda sin icono o sin nombre`);
+    assert.match(html, /data-starter="[a-z ]+"/, `${rel}: falta el armario de partida`);
+  }
+});
+
+test("creador de moodboards: estancias, paletas, materiales e ilustraciones completos", () => {
+  const found = pages.filter((p) => p.html.includes("data-moodboard"));
+  assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort());
+  for (const { rel, html } of found) {
+    const d = jsonIn(html, "data-mb-data");
+    assert.ok(d, `${rel}: faltan los datos`);
+    assert.equal(d.rooms.length, 6); assert.equal(d.palettes.length, 6); assert.equal(d.materials.length, 10); assert.equal(d.elements.length, 14);
+    for (const r of d.rooms) assert.ok(d.motifs[r.motif] && r.name, `${rel}: estancia ${r.id}`);
+    for (const e of d.elements) assert.ok(d.motifs[e.id] && e.name, `${rel}: pieza ${e.id}`);
+    for (const m of d.materials) assert.ok(m.name && m.pattern.includes(`id="mt-${m.id}"`), `${rel}: material ${m.id}`);
+    assert.ok(!/undefined|NaN/.test(JSON.stringify(d)), `${rel}: valores rotos`);
+    // Cada ilustración usa solo colores testigo que el navegador sabe sustituir.
+    const known = new Set(Object.values(d.sentinels));
+    for (const [n, svg] of Object.entries(d.motifs)) for (const hex of svg.match(/#00F0\d\d/g) || []) assert.ok(known.has(hex), `${rel}: ${n} usa ${hex}`);
+  }
+});
+
+test("test de colorimetría: cada resultado ofrece su carta de color descargable", () => {
+  const found = pages.filter((p) => p.html.includes("data-colortest"));
+  for (const { rel, html } of found) {
+    assert.equal((html.match(/data-ct-card/g) || []).length, 4, `${rel}: botones de la carta`);
+    const d = jsonIn(html, "data-ct-data");
+    assert.ok(d && ["spring", "summer", "autumn", "winter"].every((k) => d.seasons[k]?.wear.length === 10) && d.title && d.wear && d.avoid, `${rel}: datos de la carta`);
+  }
+});
+
+test("ningún texto sale escapado dos veces (apóstrofos y comillas legibles en títulos y descripciones)", () => {
+  const bad = pages.filter((p) => /&amp;(#39|#x27|quot|amp|lt|gt);/.test(p.html)).map((p) => p.rel);
+  assert.deepEqual(bad, []);
 });

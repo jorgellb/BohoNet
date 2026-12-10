@@ -7,10 +7,10 @@ noindex: true
 motif: pluma
 pageClass: page-404
 eleventyComputed:
-  title: "{{ i18n[lang].notFound.title }}"
-  heading: "{{ i18n[lang].notFound.heading }}"
-  description: "{{ i18n[lang].notFound.description }}"
-  lead: "{{ i18n[lang].notFound.body }}"
+  title: "{{ i18n[lang].notFound.title | safe }}"
+  heading: "{{ i18n[lang].notFound.heading | safe }}"
+  description: "{{ i18n[lang].notFound.description | safe }}"
+  lead: "{{ i18n[lang].notFound.body | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 <div class="lost">

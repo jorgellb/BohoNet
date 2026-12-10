@@ -21,6 +21,8 @@ faq:
 
 La moda boho en tallas grandes se construye igual que en cualquier otra talla: tejidos con buena caída (gasa, viscosa, lino lavado, punto), prendas que encajen bien de hombros y sisa, y un cinturón solo donde a ti te resulte cómodo. Maxivestidos, kimonos, palazzos y joyería a tu escala forman la base. No buscamos que parezcas otra talla, sino que la ropa te quede bien, te deje moverte y diga lo que tú quieras decir.
 
+Si compras en tiendas de otros países, el [conversor de tallas]({% link "sizes" %}) te da la equivalencia entre tallas europeas, británicas, estadounidenses y brasileñas, y te propone la tuya a partir de tus medidas.
+
 ## Punto de partida: ajuste, comodidad y tu estilo
 
 Curvy, plus size o talla grande: la etiqueta importa poco; lo que cambia el resultado es el ajuste. Una prenda boho que encaja en los hombros, se mueve contigo y no tira en ningún punto se ve bien en cualquier cuerpo.

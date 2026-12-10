@@ -22,6 +22,8 @@ faq:
 
 La moda boho taglie forti si costruisce come in qualsiasi altra taglia: tessuti che cadono bene (chiffon, viscosa, lino lavato, maglia), capi che vestono bene su spalle e giromanica, e una cintura solo dove la trovi comoda. Maxi dress, kimono, palazzo e gioielli nella tua scala formano la base. Non cerchiamo di farti sembrare un'altra taglia, ma che i vestiti ti stiano bene, ti lascino muovere e dicano ciò che vuoi dire tu.
 
+Se compri in negozi di altri paesi, il [convertitore di taglie]({% link "sizes" %}) ti dà l'equivalenza tra taglie europee, britanniche, statunitensi e brasiliane e ti propone la tua a partire dalle tue misure.
+
 ## Punto di partenza: vestibilità, comodità e il tuo stile
 
 Curvy, plus size o taglie forti: l'etichetta conta poco; ciò che cambia il risultato è la vestibilità. Un capo boho che veste bene sulle spalle, si muove con te e non tira in nessun punto sta bene su qualsiasi corpo.

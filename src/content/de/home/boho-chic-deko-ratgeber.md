@@ -22,6 +22,8 @@ faq:
 
 Boho-Chic-Deko entsteht aus Schichten von Textilien, Naturmaterialien, Pflanzen und handwerklichen Stücken auf einer warmen, neutralen Basis, ohne passende Sets und ohne starre Regeln. Um sie nach Hause zu holen, beginnst du mit einer Palette aus Erdtönen, fügst Fasern wie Rattan oder Jute hinzu, mischst Objekte unterschiedlicher Herkunft und lässt die Unvollkommenheit mitarbeiten. Dieser Ratgeber versammelt die Prinzipien hinter dem Stil, einen Rundgang Raum für Raum und die Fehler, die am häufigsten vorkommen.
 
+Bevor du etwas kaufst, sortiere deine Ideen mit [Moodboard erstellen]({% link "moodboard" %}): Du wählst Raum, Palette, Materialien und Deko-Stücke und nimmst das Board als Bild mit.
+
 ## Was Boho-Chic-Deko ist und was nicht
 
 Der Stil entspringt der Boheme-Idee, sich mit Objekten zu umgeben, hinter denen Geschichten, Reisen und Hände stehen, und fügt das „Chic“ hinzu: eine sorgfältigere Auswahl. Wenn du verstehen möchtest, woher der Begriff in der Mode kommt, kannst du das in unserem Glossar nachlesen, aber zu Hause übersetzt er sich ganz konkret: ein gemütliches, texturreiches Zuhause mit Persönlichkeit, in dem nichts frisch aus dem Katalog wirkt.

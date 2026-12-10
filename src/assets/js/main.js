@@ -91,6 +91,29 @@
     el.focus({ preventScroll: true });
     el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
   };
+  // Imágenes generadas en el navegador: descargar, compartir y fuentes listas para el canvas.
+  const downloadBlob = (blob, name) => {
+    if (!blob) return;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  };
+  const canShareFiles = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File([""], "x.png", { type: "image/png" })] })); } catch { return false; } };
+  const shareBlob = async (blob, name, title) => { if (!blob) return; try { await navigator.share({ files: [new File([blob], name, { type: "image/png" })], title }); } catch {} };
+  const loadFonts = async (fonts) => { try { await Promise.all(fonts.map((f) => document.fonts.load(f))); } catch {} };
+  // Aclara hacia crudo (t > 0) u oscurece hacia tinta (t < 0) un color #RRGGBB.
+  const mixHex = (hex, t) => {
+    const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
+    const to = t > 0 ? [246, 233, 225] : [43, 30, 63];
+    return "#" + c.map((v, k) => Math.round(v + (to[k] - v) * Math.abs(t)).toString(16).padStart(2, "0")).join("").toUpperCase();
+  };
+  // Parte un texto en líneas que caben en `maxW` con la fuente actual del canvas.
+  const wrapLines = (ctx, text, maxW) => String(text).split(/\s+/).reduce((lines, w) => {
+    const last = lines[lines.length - 1];
+    if (last && ctx.measureText(`${last} ${w}`).width <= maxW) lines[lines.length - 1] = `${last} ${w}`; else lines.push(w);
+    return lines;
+  }, []);
 
   // 1. Día / noche: "hora mágica". Botón de la cabecera y el sol del hero.
   const root = document.documentElement;
@@ -618,6 +641,48 @@
       $("[data-ct-back]", q)?.addEventListener("click", () => step(i - 1));
     });
     $$("[data-ct-restart]", ct).forEach((b) => b.addEventListener("click", () => { answers = []; step(0); }));
+    // 11b. Carta de color 1080×1620: los colores de la estación para llevar en el móvil.
+    const ctData = JSON.parse($("[data-ct-data]")?.textContent || "null");
+    const colorCard = async (res) => {
+      const pal = ctData?.seasons[res.dataset.season];
+      if (!pal) return null;
+      await loadFonts(["88px Caprasimo", "60px Caveat", "28px 'Source Serif'"]);
+      const W = 1080, H = 1620, cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      const x = cv.getContext("2d");
+      x.fillStyle = "#F6E9E1"; x.fillRect(0, 0, W, H);
+      x.setLineDash([3, 16]); x.lineCap = "round"; x.lineWidth = 5; x.strokeStyle = "#E3A23B";
+      x.beginPath(); x.roundRect(40, 40, W - 80, H - 80, 36); x.stroke(); x.setLineDash([]);
+      x.textAlign = "center";
+      x.fillStyle = "#6B2D52"; x.font = "600 60px Caveat, cursive"; x.fillText(ctData.title, W / 2, 150, 900);
+      x.fillStyle = "#2B1E3F"; x.font = "88px Caprasimo, serif"; x.fillText($("h2", res).textContent, W / 2, 252, 900);
+      x.fillStyle = "#6B2D52"; x.font = "600 44px Caveat, cursive"; x.fillText(ctData.wear, W / 2, 330);
+      pal.wear.forEach((h, i) => {
+        const px = 120 + (i % 5) * 176, py = 360 + Math.floor(i / 5) * 230;
+        x.fillStyle = h; x.beginPath(); x.roundRect(px, py, 136, 160, [68, 68, 18, 18]); x.fill();
+        x.strokeStyle = "rgba(43,30,63,.15)"; x.lineWidth = 2; x.stroke();
+        x.fillStyle = "#2B1E3F"; x.font = "24px 'Source Serif', Georgia, serif"; x.fillText(h, px + 68, py + 196);
+      });
+      x.fillStyle = "#6B2D52"; x.font = "600 44px Caveat, cursive"; x.fillText(ctData.avoid, W / 2, 880);
+      pal.avoid.forEach((h, i) => {
+        const cx = W / 2 + (i - 1) * 150, cy = 960;
+        x.fillStyle = h; x.beginPath(); x.arc(cx, cy, 50, 0, Math.PI * 2); x.fill();
+        x.strokeStyle = "#B5473A"; x.lineWidth = 6; x.beginPath(); x.moveTo(cx - 44, cy + 44); x.lineTo(cx + 44, cy - 44); x.stroke();
+      });
+      let y = 1090;
+      $$(".ct-facts > div", res).forEach((f) => {
+        x.fillStyle = "#6B2D52"; x.font = "600 42px Caveat, cursive"; x.fillText($("dt", f).textContent, W / 2, y);
+        x.fillStyle = "#2B1E3F"; x.font = "28px 'Source Serif', Georgia, serif";
+        wrapLines(x, $("dd", f).textContent, 900).slice(0, 3).forEach((l, i) => x.fillText(l, W / 2, y + 44 + i * 38));
+        y += 44 + Math.min(3, wrapLines(x, $("dd", f).textContent, 900).length) * 38 + 34;
+      });
+      x.fillStyle = "#E3A23B"; x.font = "40px Caprasimo, serif"; x.fillText(ctData.site, W / 2, H - 84);
+      return new Promise((ok) => cv.toBlob(ok, "image/png"));
+    };
+    $$("[data-ct-card]", ct).forEach((btn) => btn.addEventListener("click", async () => {
+      const res = btn.closest(".ct-result");
+      downloadBlob(await colorCard(res), `boho-color-${res.dataset.season}.png`);
+    }));
   }
 
   // 12. Calculadora de forma de cara: proporciones respecto a los pómulos.
@@ -733,13 +798,16 @@
       const reads = [...new Map(done.flatMap((k) => D.reads[k] || []).map((r) => [r.url, r])).values()];
       $(".pf-reads", pf).hidden = !reads.length;
       $(".pf-read-list", pf).innerHTML = reads.map((r) => `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("");
+      const wd = $("[data-pf-wardrobe]", pf), nW = (p.wardrobe || []).length;
+      wd.hidden = !nW;
+      $("span", wd).textContent = fmt(wd.dataset.tpl, { n: nW });
     };
     // Fondo de pantalla 1080×1920 con tu paleta (canvas → PNG).
     const wallpaper = async () => {
       const p = getProfile();
       const pal = D.palettes[p.season];
       if (!pal) return null;
-      try { await Promise.all(["84px Caprasimo", "96px Caveat", "30px 'Source Serif'"].map((f) => document.fonts.load(f))); } catch {}
+      await loadFonts(["84px Caprasimo", "96px Caveat", "30px 'Source Serif'"]);
       const W = 1080, H = 1920, c = document.createElement("canvas");
       c.width = W; c.height = H;
       const x = c.getContext("2d");
@@ -767,21 +835,10 @@
       return new Promise((res) => c.toBlob(res, "image/png"));
     };
     const fileName = () => `boho-${getProfile().season || "palette"}.png`;
-    $("[data-pf-download]", pf).addEventListener("click", async () => {
-      const blob = await wallpaper();
-      if (!blob) return;
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = fileName();
-      document.body.append(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    });
+    $("[data-pf-download]", pf).addEventListener("click", async () => downloadBlob(await wallpaper(), fileName()));
     const shareBtn = $("[data-pf-share]", pf);
-    try { shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: [new File([""], "x.png", { type: "image/png" })] })); } catch { shareBtn.hidden = true; }
-    shareBtn.addEventListener("click", async () => {
-      const blob = await wallpaper();
-      if (!blob) return;
-      try { await navigator.share({ files: [new File([blob], fileName(), { type: "image/png" })], title: D.wallTitle }); } catch {}
-    });
+    shareBtn.hidden = !canShareFiles();
+    shareBtn.addEventListener("click", async () => shareBlob(await wallpaper(), fileName(), D.wallTitle));
     $("[data-pf-clear]", pf).addEventListener("click", (e) => {
       profileStore.clear();
       render();
@@ -806,11 +863,7 @@
       p.setAttribute("d", `M${pt(r, a0)} L${pt(R, a0)} A${R} ${R} 0 0 1 ${pt(R, a1)} L${pt(r, a1)} A${r} ${r} 0 0 0 ${pt(r, a0)}Z`);
       p.addEventListener("click", () => { base = i; render(); });
     });
-    const mix = (hex, t) => { // t>0 aclara hacia crudo, t<0 oscurece
-      const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
-      const to = t > 0 ? [246, 233, 225] : [43, 30, 63];
-      return "#" + c.map((v, k) => Math.round(v + (to[k] - v) * Math.abs(t)).toString(16).padStart(2, "0")).join("").toUpperCase();
-    };
+    const mix = mixHex;
     let base = 0, harmony = "complementary";
     const colors = () => {
       if (harmony === "monochrome") { const h = data.wheel[base]; return [mix(h, 0.55), h, mix(h, -0.45)]; }
@@ -841,5 +894,342 @@
     hueBtns.forEach((b) => b.addEventListener("click", () => { base = Number(b.dataset.hue); render(); }));
     hBtns.forEach((b) => b.addEventListener("click", () => { harmony = b.dataset.harmony; render(); }));
     render();
+  }
+
+  // 14. Conversor de tallas: pestañas, equivalencias y talla a partir de las medidas.
+  //     Sin JS se ven las cuatro tablas seguidas.
+  const szEl = $("[data-sizes]");
+  if (szEl) {
+    const D = JSON.parse($("[data-sz-data]").textContent);
+    const lang = document.documentElement.lang.slice(0, 2);
+    const num = (v) => (typeof v === "number" && !Number.isInteger(v) ? v.toLocaleString(D.intl) : String(v));
+    // Sistema que se propone primero en cada idioma.
+    const PREF = {
+      women: { es: "ES", fr: "FR", it: "IT", de: "DE", en: "US", pt: "BR" },
+      men: { en: "UK", pt: "BR" },
+      shoes: { en: "USW", pt: "BR" },
+      rings: { es: "ES", it: "ES", pt: "ES", fr: "FR", de: "FR", en: "US" },
+    };
+    // Rango creíble de cada medida y margen por debajo de la talla más pequeña.
+    const RANGE = { bust: [50, 200, 8], waist: [40, 200, 8], hips: [50, 220, 8], chest: [60, 200, 8], foot: [15, 35, 1], diameter: [12, 25], circumference: [38, 80] };
+    const tabs = $$("[role=tab]", szEl), panels = $$(".sz-panel", szEl);
+    const select = (tab, focus) => {
+      tabs.forEach((t) => { const on = t === tab; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p) => (p.hidden = p.id !== tab.getAttribute("aria-controls")));
+      if (focus) { tab.focus(); history.replaceState(null, "", `#${tab.getAttribute("aria-controls")}`); }
+    };
+    $(".sz-tabs", szEl).hidden = false;
+    panels.forEach((p) => { p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", `sz-tab-${p.dataset.sz}`); });
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t, true));
+      t.addEventListener("keydown", (e) => {
+        const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        select(tabs[(to + tabs.length) % tabs.length], true);
+      });
+    });
+    select(tabs.find((t) => `#${t.getAttribute("aria-controls")}` === location.hash) || tabs[0], false);
+
+    panels.forEach((p) => {
+      const k = p.dataset.sz, tb = D.tables[k], cols = D.cols[k], R = D.results[k];
+      const def = PREF[k][lang] || tb.systems.find((s) => s !== "letter");
+      const sys = $("[data-sz-system]", p), val = $("[data-sz-value]", p), out = $("[data-sz-out]", p), measure = $("[data-sz-measure]", p);
+      const rows = $$("tbody tr", p);
+      $("[data-sz-tools]", p).hidden = false;
+      sys.value = def;
+      const fillValues = () => {
+        val.innerHTML = `<option value="">—</option>${tb.rows.map((r, i) => `<option value="${i}">${esc(num(r[sys.value]))}</option>`).join("")}`;
+      };
+      const clear = () => { out.innerHTML = ""; rows.forEach((r) => r.classList.remove("is-mine")); };
+      const label = (i) => {
+        const r = tb.rows[i];
+        return r.letter ? `${r.letter} · ${num(r[def])} (${cols[def]})` : `${num(r[def])} (${cols[def]})`;
+      };
+      const show = (i, lines = [], tip = "") => {
+        rows.forEach((r, j) => r.classList.toggle("is-mine", j === i));
+        const r = tb.rows[i];
+        const chips = [...tb.systems, ...tb.measures].map((s) => `<li><span>${esc(cols[s])}</span> <strong>${esc(num(r[s]))}</strong></li>`).join("");
+        out.innerHTML = `${lines.map((l) => `<p class="sz-res">${esc(l)}</p>`).join("")}${tip ? `<p class="sz-tip">${esc(tip)}</p>` : ""}
+          <p class="sz-eq">${esc(szEl.dataset.equiv)}</p><ul class="sz-chips">${chips}</ul><p class="sz-marked">${esc(szEl.dataset.marked)}</p>`;
+      };
+      const fail = (msg) => { clear(); out.innerHTML = `<p class="fs-error" role="alert">${esc(msg)}</p>`; };
+      fillValues();
+      sys.addEventListener("change", () => { fillValues(); clear(); });
+      val.addEventListener("change", () => (val.value === "" ? clear() : show(Number(val.value))));
+      $("[data-sz-find]", p).addEventListener("submit", (e) => e.preventDefault());
+      // Fila de cada medida: la primera talla que la cubre (anillos: la más cercana); -1 si se sale.
+      const rowFor = (m, v) => {
+        if (k === "rings") {
+          const best = tb.rows.reduce((b, r, i) => (Math.abs(r[m] - v) < Math.abs(tb.rows[b][m] - v) ? i : b), 0);
+          return Math.abs(tb.rows[best][m] - v) > (m === "diameter" ? 0.6 : 2) ? -1 : best;
+        }
+        if (v < tb.rows[0][m] - RANGE[m][2]) return -1;
+        return tb.rows.findIndex((r) => v <= r[m] + 0.05);
+      };
+      measure.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const got = {};
+        for (const m of tb.measures) {
+          const raw = String(measure.elements[m].value).trim();
+          if (!raw) continue;
+          const v = parseFloat(raw.replace(",", "."));
+          if (!(v >= RANGE[m][0] && v <= RANGE[m][1])) return fail(szEl.dataset.invalid);
+          got[m] = v;
+        }
+        if (!Object.keys(got).length) return fail(szEl.dataset.invalid);
+        const idx = Object.fromEntries(Object.entries(got).map(([m, v]) => [m, rowFor(m, v)]));
+        if (Object.values(idx).includes(-1)) return fail(szEl.dataset.out);
+        const max = (...ms) => Math.max(...ms.filter((m) => m in idx).map((m) => idx[m]));
+        const lines = [];
+        let mark;
+        if (k === "women") {
+          if ("bust" in idx) lines.push(fmt(R.top, { size: label(idx.bust) }));
+          if ("waist" in idx || "hips" in idx) lines.push(fmt(R.bottom, { size: label(max("waist", "hips")) }));
+          if ("bust" in idx && lines.length > 1) lines.push(fmt(R.dress, { size: label(max("bust", "waist", "hips")) }));
+          mark = max("bust", "waist", "hips");
+        } else if (k === "men") {
+          if ("chest" in idx) lines.push(fmt(R.top, { size: label(idx.chest) }));
+          if ("waist" in idx) lines.push(fmt(R.bottom, { size: label(idx.waist) }));
+          mark = "chest" in idx ? idx.chest : idx.waist;
+        } else if (k === "shoes") {
+          mark = idx.foot;
+          lines.push(fmt(R.shoe, { size: label(mark) }));
+        } else {
+          mark = "diameter" in idx ? idx.diameter : idx.circumference;
+          lines.push(fmt(R.ring, { size: label(mark) }));
+        }
+        show(mark, lines, D.tips[k]);
+      });
+    });
+  }
+
+  // 15. Armario cápsula: cuenta los conjuntos, propone looks y la pieza que más sumaría.
+  const cap = $("[data-capsule]");
+  if (cap) {
+    cap.hidden = false;
+    const boxes = $$("input[type=checkbox]", cap);
+    const byId = Object.fromEntries(boxes.map((b) => [b.value, {
+      id: b.value, group: b.dataset.group, seasons: b.dataset.seasons.split(" "),
+      name: $(".cap-name", b.parentNode).textContent, svg: $("svg", b.parentNode).outerHTML,
+    }]));
+    let season = "all";
+    const inSeason = (p) => season === "all" || p.seasons.includes(season);
+    // Un conjunto vale si todas sus piezas comparten al menos una temporada (de las elegidas).
+    const fits = (set) => (season === "all" ? ["w", "c"] : [season]).some((s) => set.every((p) => p.seasons.includes(s)));
+    const outfits = (ids) => {
+      const its = ids.map((id) => byId[id]);
+      const g = (name) => its.filter((p) => p.group === name);
+      const bases = [...g("tops").flatMap((t) => g("bottoms").map((b) => [t, b])), ...g("dresses").map((d) => [d])];
+      const res = [];
+      for (const base of bases) for (const shoe of g("shoes")) for (const layer of [null, ...g("layers")]) {
+        const set = layer ? [...base, layer, shoe] : [...base, shoe];
+        if (fits(set)) res.push(set);
+      }
+      return res;
+    };
+    const selected = () => boxes.filter((b) => b.checked).map((b) => b.value);
+    const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const looks = $("[data-cap-looks]", cap), next = $("[data-cap-next]", cap);
+    let all = [];
+    const drawLooks = () => {
+      looks.hidden = !all.length;
+      $(".cap-grid", looks).innerHTML = shuffle(all).slice(0, 6).map((set) => `<li class="cap-look">
+        <div class="cap-look-art">${set.map((p) => `<span class="cap-${p.group}">${p.svg}</span>`).join("")}</div>
+        <p>${set.map((p) => esc(p.name)).join(" · ")}</p></li>`).join("");
+      $("[data-cap-more]", looks).hidden = all.length <= 6;
+    };
+    const render = (save = true) => {
+      const ids = selected();
+      all = outfits(ids);
+      const n = all.length;
+      $("[data-cap-n]", cap).textContent = n;
+      $("[data-cap-unit]", cap).textContent = n === 1 ? cap.dataset.one : cap.dataset.many;
+      $("[data-cap-pieces]", cap).textContent = ids.length ? fmt(cap.dataset.pieces, { n: ids.length }) : "";
+      const its = ids.map((id) => byId[id]).filter(inSeason);
+      const has = (g) => its.some((p) => p.group === g);
+      let hint = cap.dataset.empty;
+      if (ids.length) {
+        if (!(has("tops") && has("bottoms")) && !has("dresses")) hint = cap.dataset.needBase;
+        else if (!has("shoes")) hint = cap.dataset.needShoes;
+        else if (n) hint = fmt(cap.dataset.ratio, { avg: (all.reduce((s, set) => s + set.length, 0) / ids.length).toLocaleString(document.documentElement.lang, { maximumFractionDigits: 1 }) });
+      }
+      $("[data-cap-hint]", cap).textContent = hint;
+      // La pieza que más conjuntos añadiría (las tres mejores).
+      const best = boxes.filter((b) => !b.checked)
+        .map((b) => ({ p: byId[b.value], gain: outfits([...ids, b.value]).length - n }))
+        .filter((c) => c.gain > 0).sort((a, b) => b.gain - a.gain).slice(0, 3);
+      next.hidden = !best.length || !ids.length;
+      $("ul", next).innerHTML = best.map(({ p, gain }) => `<li><button type="button" data-add="${p.id}"><span class="cap-${p.group}">${p.svg}</span><span>${esc(p.name)}</span><strong>${esc(fmt(cap.dataset.next, { n: gain }))}</strong></button></li>`).join("");
+      $$(".cap-item", cap).forEach((l) => l.classList.toggle("is-off", !inSeason(byId[$("input", l).value])));
+      drawLooks();
+      if (save) saveResult("wardrobe", ids);
+    };
+    $("[data-cap-form]", cap).addEventListener("change", () => render());
+    next.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-add]");
+      if (!b) return;
+      const box = boxes.find((x) => x.value === b.dataset.add);
+      box.checked = true;
+      render();
+      box.focus();
+    });
+    $$("[data-season]", cap).forEach((btn) => btn.addEventListener("click", () => {
+      season = btn.dataset.season;
+      $$("[data-season]", cap).forEach((b) => b.setAttribute("aria-checked", String(b === btn)));
+      render(false);
+    }));
+    $("[data-cap-starter]", cap).addEventListener("click", () => {
+      const starter = cap.dataset.starter.split(" ");
+      boxes.forEach((b) => (b.checked = starter.includes(b.value)));
+      render();
+    });
+    $("[data-cap-clear]", cap).addEventListener("click", () => { boxes.forEach((b) => (b.checked = false)); render(); });
+    $("[data-cap-more]", cap).addEventListener("click", drawLooks);
+    const saved = getProfile().wardrobe;
+    if (Array.isArray(saved)) boxes.forEach((b) => (b.checked = saved.includes(b.value)));
+    render(false);
+  }
+
+  // 16. Creador de moodboards: un tablero SVG de 1000×1500 que se descarga como PNG.
+  //     La elección vive en el enlace (#r=…&p=…), así se puede compartir o retomar.
+  const mbEl = $("[data-moodboard]");
+  if (mbEl) {
+    mbEl.hidden = false;
+    const D = JSON.parse($("[data-mb-data]").textContent);
+    const W = 1000, H = 1500, MAX = 4;
+    const ids = (list) => list.map((x) => x.id);
+    const st = { room: "salon", pal: D.palettes[0].id, mats: ["ratan", "lino", "terracota"], els: ["planta", "alfombra", "farol"], title: "" };
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (ids(D.rooms).includes(q.get("r"))) st.room = q.get("r");
+    if (ids(D.palettes).includes(q.get("p"))) st.pal = q.get("p");
+    if (q.has("m")) st.mats = q.get("m").split(",").filter((m) => ids(D.materials).includes(m)).slice(0, MAX);
+    if (q.has("e")) st.els = q.get("e").split(",").filter((m) => ids(D.elements).includes(m)).slice(0, MAX);
+    if (q.has("t")) st.title = q.get("t").slice(0, 36);
+    const titleIn = $("[data-mb-title]", mbEl);
+    titleIn.value = st.title;
+    const board = $("[data-mb-board]", mbEl);
+    const pal = () => D.palettes.find((p) => p.id === st.pal);
+    // Los 5 colores de la paleta se reparten entre los 8 tonos de las ilustraciones.
+    const motifColors = (c) => ({ linen: mixHex(c[0], 0.55), rose: mixHex(c[1], 0.45), saffron: c[2], plum: c[3], ink: mixHex(c[3], -0.45), sage: c[4], turq: mixHex(c[4], -0.3), madder: c[1] });
+    const motif = (name, id, mc) => Object.entries(D.sentinels).reduce((s, [k, hex]) => s.replaceAll(hex, mc[k]), D.motifs[name].replaceAll("__ID__", id));
+    const build = () => {
+      const p = pal(), c = p.colors.map((x) => x.hex), mc = motifColors(c);
+      const room = D.rooms.find((r) => r.id === st.room);
+      const ink = "#2B1E3F", deep = mixHex(c[3], -0.3);
+      const texts = [];
+      const T = (x, y, text, size, family, fill, opts = {}) => texts.push({ x, y, text, size, family, fill, weight: opts.weight || 400, anchor: opts.anchor || "middle", max: opts.max || 900 });
+      const arch = "M70 980V470A265 265 0 0 1 600 470V980Z";
+      let s = `<defs>${st.mats.map((m) => D.materials.find((x) => x.id === m).pattern).join("")}<clipPath id="mb-arch"><path d="${arch}"/></clipPath></defs>`;
+      s += `<rect width="${W}" height="${H}" fill="${mixHex(c[0], 0.6)}"/>`;
+      s += `<rect x="28" y="28" width="${W - 56}" height="${H - 56}" rx="26" fill="none" stroke="${c[3]}" stroke-opacity=".4" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round"/>`;
+      s += `<path d="${arch}" fill="${c[0]}"/><g clip-path="url(#mb-arch)"><circle cx="335" cy="430" r="150" fill="${mixHex(c[1], 0.5)}"/><rect x="70" y="880" width="530" height="100" fill="${mixHex(c[2], -0.1)}" opacity=".35"/></g>`;
+      s += `<path d="${arch}" fill="none" stroke="${c[3]}" stroke-width="4"/>`;
+      s += `<svg x="105" y="430" width="460" height="460" viewBox="0 0 200 200">${motif(room.motif, "mb-hero", mc)}</svg>`;
+      p.colors.forEach((col, i) => {
+        const y = 210 + i * 156;
+        s += `<rect x="640" y="${y}" width="118" height="138" rx="59" fill="${col.hex}" stroke="rgba(43,30,63,.18)" stroke-width="2"/>`;
+        T(782, y + 64, col.name, col.name.length > 12 ? 24 : 30, "Source Serif", ink, { weight: 600, anchor: "start", max: 176 });
+        T(782, y + 102, col.hex, 24, "Source Serif", "#4b3d57", { anchor: "start", max: 180 });
+      });
+      const row = (n, size, gap) => { const total = n * size + (n - 1) * gap; return (i) => (W - total) / 2 + i * (size + gap); };
+      const mx = row(st.mats.length, 190, 26);
+      st.mats.forEach((id, i) => {
+        const x = mx(i), y = 1020, rot = [-2, 1.5, -1, 2][i];
+        s += `<g transform="rotate(${rot} ${x + 95} ${y + 95})"><rect x="${x}" y="${y}" width="190" height="190" rx="22" fill="url(#mt-${id})" stroke="rgba(43,30,63,.2)" stroke-width="2"/>`;
+        s += `<rect x="${x + 55}" y="${y - 14}" width="80" height="28" fill="${c[2]}" opacity=".6" transform="rotate(-5 ${x + 95} ${y})"/></g>`;
+        T(x + 95, y + 236, D.materials.find((m) => m.id === id).name, 26, "Source Serif", ink, { max: 200 });
+      });
+      const ex = row(st.els.length, 150, 40);
+      st.els.forEach((id, i) => {
+        const x = ex(i), y = 1280;
+        s += `<circle cx="${x + 75}" cy="${y + 75}" r="75" fill="${mixHex(c[1 + (i % 4)], 0.55)}"/>`;
+        s += `<svg x="${x + 12}" y="${y + 12}" width="126" height="126" viewBox="0 0 200 200">${motif(id, `mb-e${i}`, mc)}</svg>`;
+      });
+      T(W / 2, 122, st.title || D.defaultTitle, 64, "Caprasimo", ink, { max: 880 });
+      T(W / 2, 176, `${room.name} · ${p.name}`, 42, "Caveat", deep, { weight: 600, max: 880 });
+      T(W / 2, 1470, D.site, 28, "Caprasimo", deep);
+      return { shapes: s, texts };
+    };
+    const svgText = (t) => `<text x="${t.x}" y="${t.y}" font-family="${t.family}" font-size="${t.size}" font-weight="${t.weight}" fill="${t.fill}" text-anchor="${t.anchor}"${t.text.length * t.size * 0.55 > t.max ? ` textLength="${t.max}" lengthAdjust="spacingAndGlyphs"` : ""}>${esc(t.text)}</text>`;
+    const draw = (remember = true) => {
+      const { shapes, texts } = build();
+      board.innerHTML = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${shapes}${texts.map(svgText).join("")}</svg>`;
+      const room = D.rooms.find((r) => r.id === st.room);
+      board.setAttribute("aria-label", fmt(mbEl.dataset.boardLabel, { room: room.name, palette: pal().name }));
+      // Mandos: estado, límite de 4 y miniaturas con los colores de la paleta.
+      $$("[data-room]", mbEl).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.room === st.room)));
+      $$("[data-pal]", mbEl).forEach((b) => b.setAttribute("aria-checked", String(b.dataset.pal === st.pal)));
+      for (const [attr, list] of [["mat", st.mats], ["el", st.els]]) {
+        $$(`[data-${attr}]`, mbEl).forEach((b) => {
+          const on = list.includes(b.dataset[attr]);
+          b.setAttribute("aria-pressed", String(on));
+          b.disabled = !on && list.length >= MAX;
+        });
+      }
+      const mc = motifColors(pal().colors.map((x) => x.hex));
+      $$("[data-ico]", mbEl).forEach((sp, i) => (sp.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">${motif(sp.dataset.ico, `mb-i${i}`, mc)}</svg>`));
+      if (remember) history.replaceState(null, "", `#${new URLSearchParams({ r: st.room, p: st.pal, m: st.mats.join(","), e: st.els.join(","), t: st.title })}`);
+    };
+    // Miniaturas de las texturas (una vez: no dependen de la paleta).
+    $$("[data-sw]", mbEl).forEach((sp) => {
+      const m = D.materials.find((x) => x.id === sp.dataset.sw);
+      sp.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><defs>${m.pattern.replaceAll(`mt-${m.id}`, `mt-${m.id}-ico`)}</defs><rect width="40" height="40" rx="20" fill="url(#mt-${m.id}-ico)"/></svg>`;
+    });
+    mbEl.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      if (b.dataset.room) st.room = b.dataset.room;
+      else if (b.dataset.pal) st.pal = b.dataset.pal;
+      else if (b.dataset.mat || b.dataset.el) {
+        const list = b.dataset.mat ? st.mats : st.els, id = b.dataset.mat || b.dataset.el;
+        const at = list.indexOf(id);
+        if (at >= 0) list.splice(at, 1); else if (list.length < MAX) list.push(id);
+      } else return;
+      draw();
+    });
+    titleIn.addEventListener("input", () => { st.title = titleIn.value.trim(); draw(); });
+    const pick = (list, n) => [...list].sort(() => Math.random() - 0.5).slice(0, n);
+    $("[data-mb-random]", mbEl).addEventListener("click", () => {
+      st.room = pick(ids(D.rooms), 1)[0];
+      st.pal = pick(ids(D.palettes), 1)[0];
+      st.mats = pick(ids(D.materials), 3 + Math.round(Math.random()));
+      st.els = pick(ids(D.elements), 3 + Math.round(Math.random()));
+      draw();
+    });
+    const toPng = async () => {
+      const { shapes, texts } = build();
+      await loadFonts(["64px Caprasimo", "600 42px Caveat", "600 30px 'Source Serif'"]);
+      const url = URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${shapes}</svg>`], { type: "image/svg+xml" }));
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const cv = document.createElement("canvas");
+        cv.width = W; cv.height = H;
+        const x = cv.getContext("2d");
+        x.drawImage(img, 0, 0);
+        for (const t of texts) {
+          x.font = `${t.weight} ${t.size}px "${t.family}", Georgia, serif`;
+          x.fillStyle = t.fill;
+          x.textAlign = t.anchor === "middle" ? "center" : "left";
+          x.fillText(t.text, t.x, t.y, t.max);
+        }
+        return await new Promise((ok) => cv.toBlob(ok, "image/png"));
+      } finally { URL.revokeObjectURL(url); }
+    };
+    const fileName = () => `moodboard-${norm(st.title || D.defaultTitle).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "boho"}.png`;
+    $("[data-mb-download]", mbEl).addEventListener("click", async () => downloadBlob(await toPng(), fileName()));
+    const shareBtn = $("[data-mb-share]", mbEl);
+    shareBtn.hidden = !canShareFiles();
+    shareBtn.addEventListener("click", async () => shareBlob(await toPng(), fileName(), st.title || D.defaultTitle));
+    $("[data-mb-link]", mbEl).addEventListener("click", async (e) => {
+      const btn = e.currentTarget, old = btn.textContent;
+      draw();
+      try { await navigator.clipboard.writeText(location.href); } catch { return; }
+      btn.textContent = mbEl.dataset.copied;
+      setTimeout(() => (btn.textContent = old), 1600);
+    });
+    draw(false);
   }
 })();

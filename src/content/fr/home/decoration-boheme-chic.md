@@ -22,6 +22,8 @@ faq:
 
 La déco bohème chic se construit avec des couches de textiles, des matières naturelles, des plantes et des pièces artisanales sur une base chaleureuse et neutre, sans ensembles assortis ni règles rigides. Pour l'adopter chez vous, commencez par une palette de tons terre, ajoutez des fibres comme le rotin ou le jute, mélangez des objets d'origines différentes et laissez l'imperfection faire une partie du travail. Ce guide réunit les principes sur lesquels repose le style, un tour d'horizon pièce par pièce et les erreurs les plus fréquentes.
 
+Avant d'acheter quoi que ce soit, mettez vos idées en ordre avec le [créateur de moodboard]({% link "moodboard" %}) : choisissez une pièce, une palette, des matières et des objets, et gardez la planche en image.
+
 ## Ce qu'est la déco bohème chic, et ce qu'elle n'est pas
 
 Le style naît de l'idée bohème de s'entourer d'objets qui ont une histoire, des voyages et des mains derrière eux, et il y ajoute le « chic » : une sélection plus soignée. Si vous voulez comprendre d'où vient le concept dans la mode, vous pouvez le retrouver dans notre glossaire, mais à la maison, il se traduit de façon très concrète : un intérieur accueillant, texturé et plein de personnalité, où rien ne semble tout droit sorti d'un catalogue.

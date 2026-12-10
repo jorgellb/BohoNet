@@ -22,6 +22,8 @@ faq:
 
 Boho-Mode in großen Größen funktioniert genauso wie in jeder anderen Größe: Stoffe mit gutem Fall (Chiffon, Viskose, gewaschenes Leinen, Strick), Teile, die an Schultern und Armausschnitt gut sitzen, und ein Gürtel nur dort, wo es für dich bequem ist. Maxikleider, Kimonos, Palazzo-Hosen und Schmuck in deinem Maßstab bilden die Basis. Es geht nicht darum, dass du nach einer anderen Größe aussiehst, sondern darum, dass die Kleidung gut sitzt, dich bewegen lässt und sagt, was du sagen möchtest.
 
+Wenn du in anderen Ländern bestellst, zeigt dir der [Größenrechner]({% link "sizes" %}) die Entsprechungen zwischen europäischen, britischen, US- und brasilianischen Größen und schlägt dir anhand deiner Maße deine Größe vor.
+
 ## Ausgangspunkt: Passform, Komfort und dein Stil
 
 Curvy, Plus Size oder große Größe: Das Etikett ist nebensächlich; was das Ergebnis verändert, ist die Passform. Ein Boho-Teil, das an den Schultern sitzt, sich mit dir bewegt und nirgends zieht, sieht an jedem Körper gut aus.

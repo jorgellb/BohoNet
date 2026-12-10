@@ -15,6 +15,9 @@ import { PALETTES, QUIZ_STYLES } from "./lib/palettes.js";
 import guideRoute from "./src/_data/guideRoute.js";
 import { diagram, DIAGRAM_NAMES, SEASON_COLORS, WHEEL, HARMONIES, FACE, facePath, BODY, bodyPath } from "./lib/diagrams.js";
 import site from "./src/_data/site.js";
+import { SIZE_TABLES } from "./lib/sizes.js";
+import { GROUPS, ITEMS, STARTER, itemSvg } from "./lib/wardrobe.js";
+import { ROOMS, ELEMENTS, MATERIALS, SENTINELS, moodboardMotifs } from "./lib/moodboard.js";
 
 const require = createRequire(import.meta.url);
 const isProd = process.env.ELEVENTY_ENV === "production";
@@ -58,7 +61,7 @@ const pinterestUrl = (pageUrl, media, text) =>
 
 function resolveKey(key, lang) {
   if (key.startsWith("hub:")) return route("hub", lang, key.slice(4));
-  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel", "bodyshape", "contrast", "profile", "cookies"].includes(key)) return route(key, lang);
+  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel", "bodyshape", "contrast", "profile", "cookies", "sizes", "moodboard", "capsule"].includes(key)) return route(key, lang);
   const entry = TMAP[key];
   if (!entry) throw new Error(`[boho] {% link "${key}" %}: no existe ningún artículo con esa clave`);
   return (entry[lang] || entry[DEFAULT_LANG]).url;
@@ -283,6 +286,27 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("paletteMoods", (lang) =>
     dict(lang).palette.moods.map((m) => ({ id: m.id, name: m.name, colors: m.colors.map((name, i) => ({ name, hex: PALETTES[m.id][i] })) })),
   );
+  // Conversor de tallas, armario cápsula y creador de moodboards.
+  eleventyConfig.addGlobalData("sizeTables", SIZE_TABLES);
+  eleventyConfig.addGlobalData("wardrobe", { groups: GROUPS, items: ITEMS, starter: STARTER });
+  eleventyConfig.addFilter("wardrobeSvg", (item) => itemSvg(item));
+  // Números con la coma o el punto decimal de cada idioma (las tallas con letra pasan tal cual).
+  eleventyConfig.addFilter("sizeNum", (v, lang) => (typeof v === "number" && !Number.isInteger(v) ? v.toLocaleString(dict(lang).intl) : v));
+  let mbMotifs;
+  eleventyConfig.addFilter("moodboardData", (lang) => {
+    const d = dict(lang).tools.moodboard;
+    mbMotifs ||= moodboardMotifs();
+    return {
+      rooms: Object.entries(ROOMS).map(([id, motif]) => ({ id, motif, name: d.rooms[id] })),
+      elements: ELEMENTS.map((id) => ({ id, name: d.elements[id] })),
+      materials: Object.entries(MATERIALS).map(([id, [swatch, pattern]]) => ({ id, name: d.materials[id], swatch, pattern })),
+      palettes: dict(lang).palette.moods.map((m) => ({ id: m.id, name: m.name, colors: m.colors.map((name, i) => ({ name, hex: PALETTES[m.id][i] })) })),
+      motifs: mbMotifs,
+      sentinels: SENTINELS,
+      defaultTitle: d.defaultTitle,
+      site: site.url.replace(/^https?:\/\//, ""),
+    };
+  });
 
   // ---------- Shortcodes ----------
   // Enlace interno por clave: resuelve la URL en el idioma de la página actual.

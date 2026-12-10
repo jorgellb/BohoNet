@@ -24,6 +24,8 @@ faq:
 
 Eine Boho Capsule Wardrobe ist eine kleine Gruppe von etwa 15 Basisteilen in einer Palette aus drei Neutrals und zwei Akzenten, die zueinander passen und aus denen sich Dutzende Looks bilden lassen. Um sie aufzubauen, wähle die Farben, die dir nach deinem Farbtyp gut stehen, die Silhouetten, in denen du dich wohlfühlst, und langlebige Naturstoffe, und ergänze alles mit Accessoires, die dem Look jeweils einen anderen Touch geben.
 
+Willst du es mit deinen eigenen Sachen ausprobieren? Im [Capsule-Wardrobe-Planer]({% link "capsule" %}) hakst du ab, was du schon hast: Er zählt die möglichen Outfits und zeigt dir, welches Teil am meisten dazubringen würde.
+
 ## Was eine Capsule Wardrobe ist (und was nicht)
 
 Die Idee ist einfach: weniger Teile, besser ausgewählt, die gut zusammenpassen. Es ist keine Uniform und keine Liste von Dingen, die du haben „musst", und auch kein trauriger Minimalismus. Im Boho-Stil ergibt sie aus einem ganz konkreten Grund Sinn: Erdtöne, fließende Stoffe und Lagen lassen sich leicht mischen, sodass eine kleine Basis viel leistet.

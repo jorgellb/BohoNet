@@ -7,12 +7,12 @@ motif: abanico
 pageClass: page-tool page-profile
 noindex: true
 eleventyComputed:
-  title: "{{ i18n[lang].profile.title }}"
-  heading: "{{ i18n[lang].profile.heading }}"
-  navLabel: "{{ i18n[lang].profile.heading }}"
-  eyebrow: "{{ i18n[lang].profile.eyebrow }}"
-  description: "{{ i18n[lang].profile.description }}"
-  lead: "{{ i18n[lang].profile.intro }}"
+  title: "{{ i18n[lang].profile.title | safe }}"
+  heading: "{{ i18n[lang].profile.heading | safe }}"
+  navLabel: "{{ i18n[lang].profile.heading | safe }}"
+  eyebrow: "{{ i18n[lang].profile.eyebrow | safe }}"
+  description: "{{ i18n[lang].profile.description | safe }}"
+  lead: "{{ i18n[lang].profile.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set pf = t.profile -%}
@@ -34,6 +34,7 @@ eleventyComputed:
     </li>
     {%- endfor %}
   </ul>
+  <p class="pf-wardrobe" data-pf-wardrobe data-tpl="{{ pf.wardrobe }}" hidden><span></span> <a href="{{ lang | route('capsule') }}">{{ pf.wardrobeOpen }} →</a></p>
   <section class="pf-palette" hidden aria-labelledby="pf-pal">
     <h2 id="pf-pal">{{ pf.paletteTitle }}</h2>
     <ul class="pf-swatches"></ul>
@@ -50,4 +51,5 @@ eleventyComputed:
 <noscript><p>{{ pf.noscript }}</p></noscript>
 <ul class="pf-tools tool-static">
   {%- for f in fields %}<li><a href="{{ lang | route(f[1]) }}">{{ t.tools[f[1]].heading }}</a></li>{% endfor %}
+  <li><a href="{{ lang | route('capsule') }}">{{ t.tools.capsule.heading }}</a></li>
 </ul>

@@ -24,6 +24,8 @@ faq:
 
 Un guardaroba capsula boho è un piccolo gruppo di circa 15 capi base, in una palette di tre neutri e due accenti che si abbinano tra loro, con cui si possono formare decine di look. Per costruirlo, scegli i colori che ti stanno bene in base alla tua armocromia, le silhouette che trovi comode e tessuti naturali che durano, e completa l'insieme con accessori che ne cambino l'aria.
 
+Vuoi provarlo con i tuoi vestiti? Nell'[armadio capsula interattivo]({% link "capsule" %}) segni quello che hai già: conta gli outfit possibili e ti dice quale capo ne aggiungerebbe di più.
+
 ## Che cos'è (e che cosa non è) un guardaroba capsula
 
 L'idea è semplice: meno capi, scelti meglio, che stanno bene insieme. Non è una divisa né un elenco di cose che “devi” avere, e nemmeno un minimalismo triste. Nello stile boho ha senso per una ragione molto concreta: i toni terra, i tessuti fluidi e gli strati si mescolano con facilità, quindi una piccola base rende molto.

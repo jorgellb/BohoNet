@@ -7,12 +7,12 @@ motif: rostro
 pageClass: page-tool page-faceshape
 webApp: true
 eleventyComputed:
-  title: "{{ i18n[lang].tools.faceshape.title }}"
-  heading: "{{ i18n[lang].tools.faceshape.heading }}"
-  navLabel: "{{ i18n[lang].tools.faceshape.heading }}"
-  eyebrow: "{{ i18n[lang].tools.faceshape.eyebrow }}"
-  description: "{{ i18n[lang].tools.faceshape.description }}"
-  lead: "{{ i18n[lang].tools.faceshape.intro }}"
+  title: "{{ i18n[lang].tools.faceshape.title | safe }}"
+  heading: "{{ i18n[lang].tools.faceshape.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.faceshape.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.faceshape.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.faceshape.description | safe }}"
+  lead: "{{ i18n[lang].tools.faceshape.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set fs = t.tools.faceshape -%}

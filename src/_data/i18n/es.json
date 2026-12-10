@@ -515,7 +515,10 @@
           "metals": "Plata, platino, oro blanco",
           "boho": "Terciopelos en tonos joya, blanco puro con bordado negro, plata y piedras intensas."
         }
-      }
+      },
+      "cardDownload": "Descargar mi carta de color",
+      "cardTitle": "Mi carta de color",
+      "cardHint": "Guárdala en el móvil para ir de compras."
     },
     "faceshape": {
       "title": "Calculadora de forma de cara: descubre la tuya",
@@ -835,6 +838,262 @@
           "makeup": "Labios u ojos intensos"
         }
       }
+    },
+    "sizes": {
+      "title": "Conversor de tallas: ropa, calzado y anillos",
+      "heading": "Conversor de tallas",
+      "eyebrow": "Ropa, zapatos y anillos",
+      "description": "Convierte tu talla de ropa, calzado y anillo entre España, Francia, Italia, Alemania, Reino Unido, EE. UU. y Brasil, o encuéntrala a partir de tus medidas.",
+      "intro": "Elige qué quieres convertir. Puedes partir de una talla que ya conoces o de tus medidas: te marcamos en la tabla la fila que te corresponde.",
+      "tabsLabel": "Qué quieres convertir",
+      "haveLabel": "Ya sé mi talla",
+      "systemLabel": "Sistema",
+      "sizeLabel": "Talla",
+      "measureLabel": "O parte de tus medidas",
+      "findMine": "Buscar mi talla",
+      "equiv": "Equivale a",
+      "marked": "Tu fila está marcada en la tabla.",
+      "invalid": "Escribe al menos una medida, en números y dentro de lo normal.",
+      "outOfRange": "Esa medida se sale de la tabla: consulta la guía de tallas de la marca.",
+      "howTitle": "Cómo medirte",
+      "disclaimer": "Las equivalencias son orientativas. Cada marca tiene su patrón: si publica su propia tabla, manda la suya.",
+      "noscript": "Sin JavaScript no se marca tu talla, pero debajo tienes todas las tablas completas.",
+      "sections": {
+        "women": {
+          "tab": "Ropa de mujer",
+          "title": "Tallas de ropa de mujer",
+          "intro": "Tallas habituales de ropa de mujer en Europa, Reino Unido, Estados Unidos y Brasil, con las medidas del cuerpo a las que suelen corresponder.",
+          "cols": {
+            "letter": "Letra",
+            "ES": "ES",
+            "FR": "FR",
+            "IT": "IT",
+            "DE": "DE",
+            "UK": "UK",
+            "US": "US",
+            "BR": "BR",
+            "bust": "Pecho (cm)",
+            "waist": "Cintura (cm)",
+            "hips": "Cadera (cm)"
+          },
+          "results": {
+            "top": "Blusas, tops y chaquetas: {size}",
+            "bottom": "Faldas y pantalones: {size}",
+            "dress": "Vestidos y monos: {size}"
+          },
+          "how": [
+            "Pecho: rodea la parte más saliente, con la cinta horizontal y sin apretar.",
+            "Cintura: la parte más estrecha del tronco, normalmente un par de dedos por encima del ombligo.",
+            "Cadera: la parte más ancha, con los pies juntos.",
+            "Mídete con ropa interior fina y delante de un espejo para comprobar que la cinta va recta."
+          ],
+          "note": "En España y Francia la numeración coincide; en Italia se suman 4 y en Alemania se restan 2. La moda rápida suele tallar algo más pequeño."
+        },
+        "men": {
+          "tab": "Ropa de hombre",
+          "title": "Tallas de ropa de hombre",
+          "intro": "Camisas, jerséis y chaquetas se eligen por el pecho; pantalones y vaqueros, por la cintura (W, en pulgadas).",
+          "cols": {
+            "letter": "Letra",
+            "EU": "EU · IT",
+            "UK": "UK · US (chaqueta)",
+            "W": "Vaquero (W)",
+            "BR": "BR",
+            "chest": "Pecho (cm)",
+            "waist": "Cintura (cm)"
+          },
+          "results": {
+            "top": "Camisas, jerséis y chaquetas: {size}",
+            "bottom": "Pantalones y vaqueros: {size}"
+          },
+          "how": [
+            "Pecho: por debajo de las axilas, por la parte más ancha y con los brazos relajados.",
+            "Cintura: donde llevas el pantalón, normalmente a la altura del ombligo.",
+            "Largo del vaquero (L): por la cara interna de la pierna, desde la entrepierna hasta el suelo."
+          ],
+          "note": "La letra cambia mucho entre marcas: fíate más del número de pecho o de cintura."
+        },
+        "shoes": {
+          "tab": "Calzado",
+          "title": "Tallas de calzado",
+          "intro": "Lo más fiable es medir el pie: los números cambian de un país a otro y también entre marcas.",
+          "cols": {
+            "EU": "EU",
+            "UK": "UK",
+            "USW": "US mujer",
+            "USM": "US hombre",
+            "BR": "BR",
+            "foot": "Pie (cm)"
+          },
+          "results": {
+            "shoe": "Tu número: {size}"
+          },
+          "tip": "Si estás entre dos números, o para botas con calcetín grueso, elige el mayor.",
+          "how": [
+            "Pon un folio en el suelo contra la pared y apoya el talón en ella.",
+            "Marca la punta del dedo más largo y mide en centímetros desde la pared.",
+            "Mídete por la tarde, de pie y con el calcetín que vayas a llevar; si un pie es más largo, usa ese."
+          ],
+          "note": "Tabla calculada con el punto de París (EU) y el sistema inglés (UK). En Brasil el número suele ser dos menos que en Europa."
+        },
+        "rings": {
+          "tab": "Anillos",
+          "title": "Tallas de anillos",
+          "intro": "Mide el contorno de tu dedo o el diámetro interior de un anillo que te quede bien.",
+          "cols": {
+            "US": "US",
+            "UK": "UK",
+            "FR": "FR · DE",
+            "ES": "ES · IT · BR",
+            "diameter": "Diámetro (mm)",
+            "circumference": "Contorno (mm)"
+          },
+          "results": {
+            "ring": "Tu talla: {size}"
+          },
+          "tip": "Para anillos anchos (más de 6 mm), sube media talla.",
+          "how": [
+            "Con un anillo: mide su diámetro interior, de borde a borde por dentro, en milímetros.",
+            "Sin anillo: rodea el dedo con una tira de papel, marca dónde se cruza y mide la tira en milímetros.",
+            "Mide al final del día y con las manos templadas: con frío los dedos encogen y con calor se hinchan."
+          ],
+          "note": "En Francia y Alemania la talla es el contorno en milímetros; en España, Italia y Brasil, el contorno menos 40."
+        }
+      }
+    },
+    "capsule": {
+      "title": "Armario cápsula boho interactivo: cuenta tus looks",
+      "heading": "Armario cápsula interactivo",
+      "eyebrow": "Pocas prendas, muchos looks",
+      "description": "Marca las prendas boho que tienes y descubre cuántos conjuntos salen, ideas de looks y qué pieza te daría más combinaciones si la añades.",
+      "intro": "Marca lo que ya tienes. Contamos los conjuntos que puedes formar (arriba y abajo, o un vestido, con calzado y, si quieres, una capa) y te decimos qué pieza sumaría más.",
+      "seasonLabel": "Temporada",
+      "seasons": {
+        "all": "Todo el año",
+        "w": "Primavera y verano",
+        "c": "Otoño e invierno"
+      },
+      "starter": "Empezar con un armario básico",
+      "clear": "Vaciar",
+      "groups": {
+        "tops": "Partes de arriba",
+        "bottoms": "Partes de abajo",
+        "dresses": "Vestidos y monos",
+        "layers": "Capas",
+        "shoes": "Calzado"
+      },
+      "items": {
+        "blusa": "Blusa campesina",
+        "crochet": "Top de crochet",
+        "camiseta": "Camiseta lisa",
+        "camisa": "Camisa de lino",
+        "jersey": "Jersey de punto",
+        "faldamaxi": "Falda maxi",
+        "faldamidi": "Falda midi de vuelo",
+        "vaqueros": "Vaqueros acampanados",
+        "palazzo": "Pantalón palazzo",
+        "shorts": "Shorts vaqueros",
+        "vestidomaxi": "Vestido maxi",
+        "vestidomidi": "Vestido midi estampado",
+        "mono": "Mono",
+        "kimono": "Kimono",
+        "chaleco": "Chaleco de flecos",
+        "chaqueta": "Chaqueta vaquera",
+        "cardigan": "Cárdigan largo",
+        "sandalias": "Sandalias planas",
+        "alpargatas": "Alpargatas",
+        "botines": "Botines",
+        "botas": "Botas camperas"
+      },
+      "outfitOne": "conjunto",
+      "outfitMany": "conjuntos",
+      "pieces": "con {n} prendas",
+      "ratio": "Cada prenda aparece de media en {avg} conjuntos.",
+      "needBase": "Te falta una parte de arriba y una de abajo, o un vestido.",
+      "needShoes": "Te falta calzado para esta temporada.",
+      "empty": "Marca tus prendas para empezar.",
+      "nextTitle": "La pieza que más sumaría",
+      "nextItem": "+{n} conjuntos",
+      "looksTitle": "Ideas de looks con tu armario",
+      "more": "Ver otras combinaciones",
+      "note": "Contamos cada combinación distinta de prendas. Con complementos (cinturones, joyas, sombreros) salen muchos más.",
+      "staticTitle": "Cómo contamos los conjuntos",
+      "staticText": [
+        "Un conjunto es una parte de arriba con una de abajo, o un vestido o un mono, siempre con calzado. A cada uno se le puede añadir una capa o llevarlo sin ella.",
+        "Solo combinamos prendas de la misma temporada: unas botas camperas no cuentan con unos shorts en verano, pero un vestido maxi sirve todo el año con la capa adecuada."
+      ],
+      "tableTitle": "Las prendas y su temporada",
+      "colPiece": "Prenda",
+      "colSeason": "Temporada",
+      "readGuide": "Leer la guía del armario cápsula boho",
+      "noscript": "El armario interactivo necesita JavaScript. Debajo tienes las prendas y la guía del armario cápsula."
+    },
+    "moodboard": {
+      "title": "Creador de moodboards boho: diseña tu rincón",
+      "heading": "Creador de moodboards",
+      "eyebrow": "Tu tablero de inspiración",
+      "description": "Crea un moodboard de decoración boho: elige estancia, paleta, materiales y piezas, ponle título y descárgalo listo para Pinterest o para compartirlo.",
+      "intro": "Elige una estancia, una paleta, hasta cuatro materiales y hasta cuatro piezas. El tablero se dibuja mientras eliges: cuando te guste, descárgalo o comparte el enlace.",
+      "roomLabel": "Estancia",
+      "rooms": {
+        "salon": "Salón",
+        "dormitorio": "Dormitorio",
+        "terraza": "Terraza",
+        "bano": "Baño",
+        "boda": "Boda",
+        "look": "Look de moda"
+      },
+      "paletteLabel": "Paleta",
+      "materialsLabel": "Materiales",
+      "elementsLabel": "Piezas",
+      "max": "hasta 4",
+      "materials": {
+        "ratan": "Ratán",
+        "lino": "Lino",
+        "yute": "Yute",
+        "terracota": "Terracota",
+        "maderaclara": "Madera clara",
+        "maderaoscura": "Madera oscura",
+        "macrame": "Macramé",
+        "ceramica": "Cerámica",
+        "lana": "Lana",
+        "laton": "Latón"
+      },
+      "elements": {
+        "planta": "Plantas",
+        "alfombra": "Alfombra",
+        "atrapasuenos": "Atrapasueños",
+        "farol": "Farol",
+        "espejo": "Espejo",
+        "sombrero": "Sombrero",
+        "joyas": "Joyas",
+        "abanico": "Abanico",
+        "pampa": "Pampas",
+        "macrame": "Macramé colgante",
+        "concha": "Conchas",
+        "flor": "Flores",
+        "sol": "Sol",
+        "pluma": "Plumas"
+      },
+      "titleLabel": "Título del tablero",
+      "defaultTitle": "Mi rincón boho",
+      "download": "Descargar imagen",
+      "share": "Compartir",
+      "copyLink": "Copiar enlace",
+      "copied": "Enlace copiado",
+      "surprise": "Sorpréndeme",
+      "boardLabel": "Moodboard: {room}, paleta {palette}",
+      "tip": "La imagen mide 1000 × 1500 píxeles, el formato vertical que mejor se ve en Pinterest. El enlace guarda tus elecciones para retomarlas otro día.",
+      "guideTitle": "Cómo hacer un moodboard de decoración",
+      "guideSteps": [
+        "Empieza por la estancia y por cómo quieres sentirte en ella: tranquila, luminosa, acogedora.",
+        "Elige una paleta de cinco colores y repártelos: el claro en paredes, dos en textiles y muebles, el acento solo en detalles.",
+        "Escoge pocos materiales y repítelos: con tres o cuatro el espacio se ve coherente y no recargado.",
+        "Añade las piezas que darán carácter (una alfombra, una lámpara, plantas) y deja aire entre ellas.",
+        "Guarda el tablero y llévalo cuando vayas de compras: te ayuda a decir que no a lo que no encaja."
+      ],
+      "readDecor": "Leer la guía de decoración boho",
+      "noscript": "El creador de moodboards necesita JavaScript. Debajo tienes los pasos para hacer el tuyo a mano."
     }
   },
   "diagrams": {
@@ -1181,7 +1440,9 @@
     "readFor": "Lecturas para ti",
     "redo": "Repetir",
     "privacy": "Los datos se guardan solo en este navegador. Puedes borrarlos cuando quieras.",
-    "noscript": "Tu perfil de estilo necesita JavaScript. Mientras tanto, puedes usar las herramientas de la guía."
+    "noscript": "Tu perfil de estilo necesita JavaScript. Mientras tanto, puedes usar las herramientas de la guía.",
+    "wardrobe": "Tu armario cápsula tiene {n} prendas guardadas.",
+    "wardrobeOpen": "Abrir el armario cápsula"
   },
   "route": {
     "title": "Tu recorrido por la guía",
@@ -1218,7 +1479,7 @@
     "necessaryBadge": "Siempre activas",
     "necessaryText": "Recuerdan lo que eliges aquí y si prefieres el modo día o noche.",
     "personalTitle": "Personalización",
-    "personalText": "Guardan tu perfil de estilo (estación de color, forma de cara, silueta y contraste) y las guías que has leído, para marcar lo tuyo en las láminas y tu progreso en el recorrido. No salen de este navegador.",
+    "personalText": "Guardan tu perfil de estilo (estación de color, forma de cara, silueta y contraste), las prendas de tu armario cápsula y las guías que has leído, para marcar lo tuyo en las láminas y tu progreso en el recorrido. No salen de este navegador.",
     "statsTitle": "Estadísticas sin cookies",
     "statsBadge": "No guardan nada",
     "statsText": "Contamos las visitas con Cloudflare Web Analytics, que no usa cookies, no guarda nada en tu dispositivo y no te identifica.",
@@ -1261,7 +1522,7 @@
         },
         {
           "name": "boho-profile",
-          "purpose": "Guardar los resultados de tus pruebas de estilo.",
+          "purpose": "Guardar los resultados de tus pruebas de estilo y tu armario cápsula.",
           "duration": "Hasta que lo borres o retires el permiso",
           "category": "Personalización"
         },

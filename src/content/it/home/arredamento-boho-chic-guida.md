@@ -22,6 +22,8 @@ faq:
 
 L'arredamento boho chic si costruisce con strati di tessili, materiali naturali, piante e pezzi artigianali su una base calda e neutra, senza abbinamenti perfetti né regole rigide. Per portarlo in casa, parti da una palette di toni terra, aggiungi fibre come rattan o juta, mescola oggetti di origini diverse e lascia che l'imperfezione faccia la sua parte. Questa guida riunisce i principi che sorreggono lo stile, una panoramica stanza per stanza e gli errori più frequenti.
 
+Prima di comprare qualsiasi cosa, metti in ordine le idee con [Crea moodboard]({% link "moodboard" %}): scegli stanza, palette, materiali e oggetti e porti con te la tavola come immagine.
+
 ## Che cos'è l'arredamento boho chic e che cosa non è
 
 Lo stile nasce dall'idea bohémien di circondarsi di oggetti con una storia, con viaggi e mani alle spalle, e aggiunge il "chic": una selezione più curata. Se vuoi capire da dove arriva il concetto nella moda, puoi ripassarlo nel nostro glossario, ma in casa si traduce in modo molto concreto: un'abitazione accogliente, ricca di texture e con personalità, dove nulla sembra appena uscito da un catalogo.

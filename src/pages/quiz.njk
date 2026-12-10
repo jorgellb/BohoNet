@@ -6,12 +6,12 @@ pageId: quiz
 motif: luna
 pageClass: page-quiz
 eleventyComputed:
-  title: "{{ i18n[lang].quiz.title }}"
-  heading: "{{ i18n[lang].quiz.heading }}"
-  navLabel: "{{ i18n[lang].quiz.heading }}"
-  eyebrow: "{{ i18n[lang].quiz.eyebrow }}"
-  description: "{{ i18n[lang].quiz.description }}"
-  lead: "{{ i18n[lang].quiz.intro }}"
+  title: "{{ i18n[lang].quiz.title | safe }}"
+  heading: "{{ i18n[lang].quiz.heading | safe }}"
+  navLabel: "{{ i18n[lang].quiz.heading | safe }}"
+  eyebrow: "{{ i18n[lang].quiz.eyebrow | safe }}"
+  description: "{{ i18n[lang].quiz.description | safe }}"
+  lead: "{{ i18n[lang].quiz.intro | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 {%- set results = collections.articles | quizResults(lang) -%}

@@ -1,0 +1,75 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('moodboard') }}"
+pageId: moodboard
+motif: arco
+pageClass: page-tool page-moodboard
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.moodboard.title | safe }}"
+  heading: "{{ i18n[lang].tools.moodboard.heading | safe }}"
+  navLabel: "{{ i18n[lang].tools.moodboard.heading | safe }}"
+  eyebrow: "{{ i18n[lang].tools.moodboard.eyebrow | safe }}"
+  description: "{{ i18n[lang].tools.moodboard.description | safe }}"
+  lead: "{{ i18n[lang].tools.moodboard.intro | safe }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set mb = t.tools.moodboard -%}
+{%- set data = lang | moodboardData -%}
+<div class="mb" data-moodboard hidden data-board-label="{{ mb.boardLabel }}" data-copied="{{ mb.copied }}">
+  <div class="mb-main">
+    <div class="mb-controls">
+      <fieldset class="mb-set">
+        <legend>{{ mb.roomLabel }}</legend>
+        <div class="mb-opts" role="radiogroup" aria-label="{{ mb.roomLabel }}">
+          {%- for r in data.rooms %}
+          <button type="button" role="radio" aria-checked="false" data-room="{{ r.id }}"><span class="mb-ico" data-ico="{{ r.motif }}"></span>{{ r.name }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="mb-set">
+        <legend>{{ mb.paletteLabel }}</legend>
+        <div class="pg-moods mb-pals" role="radiogroup" aria-label="{{ mb.paletteLabel }}">
+          {%- for p in data.palettes %}
+          <button type="button" role="radio" aria-checked="false" data-pal="{{ p.id }}" style="--a:{{ p.colors[1].hex }};--b:{{ p.colors[3].hex }}">{{ p.name }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="mb-set">
+        <legend>{{ mb.materialsLabel }} <span class="mb-max">({{ mb.max }})</span></legend>
+        <div class="mb-opts mb-mats">
+          {%- for m in data.materials %}
+          <button type="button" aria-pressed="false" data-mat="{{ m.id }}"><span class="mb-sw" style="--sw:{{ m.swatch }}" data-sw="{{ m.id }}"></span>{{ m.name }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset class="mb-set">
+        <legend>{{ mb.elementsLabel }} <span class="mb-max">({{ mb.max }})</span></legend>
+        <div class="mb-opts mb-els">
+          {%- for e in data.elements %}
+          <button type="button" aria-pressed="false" data-el="{{ e.id }}"><span class="mb-ico" data-ico="{{ e.id }}"></span>{{ e.name }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <label class="mb-title">{{ mb.titleLabel }} <input type="text" maxlength="36" data-mb-title placeholder="{{ mb.defaultTitle }}"></label>
+    </div>
+    <figure class="mb-board">
+      <div class="mb-svg" data-mb-board role="img"></div>
+    </figure>
+  </div>
+  <p class="ctas mb-actions">
+    <button type="button" class="btn btn-sun" data-mb-download>{{ mb.download }}</button>
+    <button type="button" class="btn btn-line" data-mb-share hidden>{{ mb.share }}</button>
+    <button type="button" class="btn btn-line" data-mb-link>{{ mb.copyLink }}</button>
+    <button type="button" class="btn btn-line" data-mb-random>{{ mb.surprise }}</button>
+  </p>
+  <p class="pg-tip">{{ mb.tip }}</p>
+</div>
+<script type="application/json" data-mb-data>{{ data | dump | safe }}</script>
+<noscript><p>{{ mb.noscript }}</p></noscript>
+<div class="tool-static">
+  <h2>{{ mb.guideTitle }}</h2>
+  <ol class="mb-steps">{% for s in mb.guideSteps %}<li>{{ s }}</li>{% endfor %}</ol>
+  <p class="ctas"><a class="btn btn-sun" href="{{ 'decoracion-boho-chic-guia' | linkTo(lang) }}">{{ mb.readDecor }}</a> <a class="btn btn-line" href="{{ lang | route('palette') }}">{{ t.palette.heading }}</a></p>
+</div>

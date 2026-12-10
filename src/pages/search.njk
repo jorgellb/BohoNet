@@ -6,10 +6,10 @@ pageId: search
 motif: luna
 noindex: true
 eleventyComputed:
-  title: "{{ i18n[lang].search.title }}"
-  heading: "{{ i18n[lang].search.heading }}"
-  navLabel: "{{ i18n[lang].search.heading }}"
-  description: "{{ i18n[lang].search.description }}"
+  title: "{{ i18n[lang].search.title | safe }}"
+  heading: "{{ i18n[lang].search.heading | safe }}"
+  navLabel: "{{ i18n[lang].search.heading | safe }}"
+  description: "{{ i18n[lang].search.description | safe }}"
 ---
 {%- set t = i18n[lang] -%}
 <form class="search-form" role="search" action="{{ lang | route('search') }}" data-search data-index="{{ lang | route('searchIndex') }}"

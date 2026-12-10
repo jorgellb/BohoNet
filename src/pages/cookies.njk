@@ -7,12 +7,12 @@ motif: luna
 pageClass: prose-page
 noindex: true
 eleventyComputed:
-  title: "{{ i18n[lang].consent.page.title }}"
-  heading: "{{ i18n[lang].consent.page.heading }}"
-  navLabel: "{{ i18n[lang].consent.page.heading }}"
-  eyebrow: "{{ i18n[lang].consent.page.eyebrow }}"
-  description: "{{ i18n[lang].consent.page.description }}"
-  lead: "{{ i18n[lang].consent.page.intro }}"
+  title: "{{ i18n[lang].consent.page.title | safe }}"
+  heading: "{{ i18n[lang].consent.page.heading | safe }}"
+  navLabel: "{{ i18n[lang].consent.page.heading | safe }}"
+  eyebrow: "{{ i18n[lang].consent.page.eyebrow | safe }}"
+  description: "{{ i18n[lang].consent.page.description | safe }}"
+  lead: "{{ i18n[lang].consent.page.intro | safe }}"
 ---
 {%- set ck = i18n[lang].consent -%}
 {%- set c = ck.page -%}

@@ -22,6 +22,8 @@ faq:
 
 Boho chic decor is built from layers of textiles, natural materials, plants and handmade pieces on a warm, neutral base, with no matching sets and no rigid rules. To bring it home, start with an earthy palette, add fibers like rattan or jute, mix objects of different origins and let imperfection do part of the work. This guide gathers the principles that hold the style together, a room-by-room overview and the mistakes that come up most often.
 
+Before you buy anything, sort your ideas with the [moodboard maker]({% link "moodboard" %}): pick a room, a palette, materials and pieces, and take the board with you as an image.
+
 ## What Boho Chic Decor Is and Isn't
 
 The style grows out of the bohemian idea of surrounding yourself with objects that have history, travel and hands behind them, and adds the "chic": a more careful edit. If you want to understand where the concept comes from in fashion, you can look it up in our glossary, but at home it translates in a very concrete way: a cozy, textured home with personality, where nothing looks fresh out of a catalog.

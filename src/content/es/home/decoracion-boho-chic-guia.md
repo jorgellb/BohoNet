@@ -21,6 +21,8 @@ faq:
 
 La decoración boho chic se construye con capas de textiles, materiales naturales, plantas y piezas artesanales sobre una base cálida y neutra, sin conjuntos a juego ni reglas rígidas. Para llevarla a casa, empieza por una paleta de tierras, añade fibras como el ratán o el yute, mezcla objetos de orígenes distintos y deja que la imperfección haga parte del trabajo. Esta guía reúne los principios que sostienen el estilo, un repaso estancia por estancia y los errores que más se repiten.
 
+Antes de comprar nada, ordena las ideas en el [creador de moodboards]({% link "moodboard" %}): eliges estancia, paleta, materiales y piezas, y te llevas el tablero en una imagen.
+
 ## Qué es la decoración boho chic y qué no es
 
 El estilo nace de la idea bohemia de rodearse de objetos con historia, viajes y manos detrás, y le suma el "chic": una edición más cuidada. Si quieres entender de dónde viene el concepto en la moda, puedes repasarlo en nuestro glosario, pero en casa se traduce de forma muy concreta: una vivienda acogedora, texturada y con personalidad, donde nada parece recién sacado de un catálogo.

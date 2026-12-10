@@ -515,7 +515,10 @@
           "metals": "Silber, Platin, Weißgold",
           "boho": "Samt in Juwelentönen, reinweiß mit schwarzer Stickerei, Silber und intensive Steine."
         }
-      }
+      },
+      "cardDownload": "Meine Farbkarte herunterladen",
+      "cardTitle": "Meine Farbkarte",
+      "cardHint": "Speichere sie auf dem Handy für den nächsten Einkauf."
     },
     "faceshape": {
       "title": "Gesichtsform-Rechner: Finde deine Gesichtsform",
@@ -835,6 +838,262 @@
           "makeup": "Intensive Lippen oder Augen"
         }
       }
+    },
+    "sizes": {
+      "title": "Größenrechner: Kleidung, Schuhe und Ringe",
+      "heading": "Größenrechner",
+      "eyebrow": "Kleidung, Schuhe und Ringe",
+      "description": "Rechne deine Kleider-, Schuh- und Ringgröße zwischen Deutschland, Frankreich, Italien, Spanien, Großbritannien, den USA und Brasilien um – oder finde sie über deine Maße.",
+      "intro": "Wähle aus, was du umrechnen willst. Geh von einer Größe aus, die du kennst, oder von deinen Maßen: Wir markieren deine Zeile in der Tabelle.",
+      "tabsLabel": "Was willst du umrechnen?",
+      "haveLabel": "Ich kenne meine Größe",
+      "systemLabel": "System",
+      "sizeLabel": "Größe",
+      "measureLabel": "Oder geh von deinen Maßen aus",
+      "findMine": "Meine Größe finden",
+      "equiv": "Entspricht",
+      "marked": "Deine Zeile ist in der Tabelle markiert.",
+      "invalid": "Gib mindestens ein Maß ein, als Zahl und in einem normalen Bereich.",
+      "outOfRange": "Dieses Maß liegt außerhalb der Tabelle: Sieh in der Größentabelle der Marke nach.",
+      "howTitle": "So misst du dich",
+      "disclaimer": "Die Umrechnungen sind Richtwerte. Jede Marke hat ihre eigene Passform: Wenn sie eine eigene Tabelle hat, gilt ihre.",
+      "noscript": "Ohne JavaScript wird deine Größe nicht markiert, aber unten findest du alle Tabellen vollständig.",
+      "sections": {
+        "women": {
+          "tab": "Damenmode",
+          "title": "Konfektionsgrößen für Damen",
+          "intro": "Übliche Damengrößen in Europa, Großbritannien, den USA und Brasilien, mit den Körpermaßen, denen sie meist entsprechen.",
+          "cols": {
+            "letter": "Buchstabe",
+            "ES": "ES",
+            "FR": "FR",
+            "IT": "IT",
+            "DE": "DE",
+            "UK": "UK",
+            "US": "US",
+            "BR": "BR",
+            "bust": "Brust (cm)",
+            "waist": "Taille (cm)",
+            "hips": "Hüfte (cm)"
+          },
+          "results": {
+            "top": "Blusen, Tops und Jacken: {size}",
+            "bottom": "Röcke und Hosen: {size}",
+            "dress": "Kleider und Jumpsuits: {size}"
+          },
+          "how": [
+            "Brust: um die stärkste Stelle messen, das Maßband waagerecht und ohne zu ziehen.",
+            "Taille: die schmalste Stelle des Rumpfs, meist zwei Finger über dem Bauchnabel.",
+            "Hüfte: die breiteste Stelle, mit geschlossenen Füßen.",
+            "Miss dich in dünner Unterwäsche vor dem Spiegel, damit das Band gerade sitzt."
+          ],
+          "note": "Deutsche Größen liegen 2 unter den französischen und spanischen, italienische 4 darüber. Fast Fashion fällt oft klein aus."
+        },
+        "men": {
+          "tab": "Herrenmode",
+          "title": "Konfektionsgrößen für Herren",
+          "intro": "Hemden, Pullover und Jacken wählst du nach dem Brustumfang, Hosen und Jeans nach der Bundweite (W, in Zoll).",
+          "cols": {
+            "letter": "Buchstabe",
+            "EU": "DE · EU · IT",
+            "UK": "UK · US (Jacke)",
+            "W": "Jeans (W)",
+            "BR": "BR",
+            "chest": "Brust (cm)",
+            "waist": "Taille (cm)"
+          },
+          "results": {
+            "top": "Hemden, Pullover und Jacken: {size}",
+            "bottom": "Hosen und Jeans: {size}"
+          },
+          "how": [
+            "Brust: unter den Achseln an der breitesten Stelle, die Arme locker.",
+            "Taille: dort, wo du die Hose trägst, meist auf Höhe des Bauchnabels.",
+            "Jeanslänge (L): an der Beininnenseite vom Schritt bis zum Boden."
+          ],
+          "note": "Buchstabengrößen schwanken stark zwischen Marken: Verlass dich eher auf Brust- oder Bundweite."
+        },
+        "shoes": {
+          "tab": "Schuhe",
+          "title": "Schuhgrößen",
+          "intro": "Am zuverlässigsten ist es, den Fuß zu messen: Die Größen ändern sich von Land zu Land und auch zwischen Marken.",
+          "cols": {
+            "EU": "EU",
+            "UK": "UK",
+            "USW": "US Damen",
+            "USM": "US Herren",
+            "BR": "BR",
+            "foot": "Fuß (cm)"
+          },
+          "results": {
+            "shoe": "Deine Größe: {size}"
+          },
+          "tip": "Wenn du zwischen zwei Größen liegst oder für Stiefel mit dicken Socken: Nimm die größere.",
+          "how": [
+            "Leg ein Blatt Papier vor eine Wand auf den Boden und stell die Ferse an die Wand.",
+            "Markier die Spitze des längsten Zehs und miss den Abstand zur Wand in Zentimetern.",
+            "Miss abends, im Stehen und mit den Socken, die du tragen wirst; ist ein Fuß länger, nimm diesen."
+          ],
+          "note": "Tabelle berechnet mit dem Pariser Stich (EU) und dem englischen System (UK). In Brasilien ist die Größe meist zwei kleiner als in Europa."
+        },
+        "rings": {
+          "tab": "Ringe",
+          "title": "Ringgrößen",
+          "intro": "Miss den Umfang deines Fingers oder den Innendurchmesser eines Rings, der dir gut passt.",
+          "cols": {
+            "US": "US",
+            "UK": "UK",
+            "FR": "DE · FR (Umfang)",
+            "ES": "ES · IT · BR",
+            "diameter": "Durchmesser (mm)",
+            "circumference": "Umfang (mm)"
+          },
+          "results": {
+            "ring": "Deine Größe: {size}"
+          },
+          "tip": "Bei breiten Ringen (über 6 mm) eine halbe Größe größer wählen.",
+          "how": [
+            "Mit einem Ring: Miss seinen Innendurchmesser von Rand zu Rand in Millimetern.",
+            "Ohne Ring: Leg einen Papierstreifen um den Finger, markier die Überlappung und miss den Streifen in Millimetern.",
+            "Miss am Ende des Tages mit warmen Händen: Bei Kälte schrumpfen die Finger, bei Hitze schwellen sie an."
+          ],
+          "note": "In Deutschland und Frankreich ist die Ringgröße der Umfang in Millimetern; in Spanien, Italien und Brasilien der Umfang minus 40."
+        }
+      }
+    },
+    "capsule": {
+      "title": "Boho-Capsule-Wardrobe: zähl deine Outfits",
+      "heading": "Capsule-Wardrobe-Planer",
+      "eyebrow": "Wenige Teile, viele Looks",
+      "description": "Hak die Boho-Teile an, die du hast, und sieh, wie viele Outfits sie ergeben, welche Looks möglich sind und welches Teil die meisten Kombinationen dazubringt.",
+      "intro": "Hak an, was du schon hast. Wir zählen die möglichen Outfits (Ober- und Unterteil oder ein Kleid, mit Schuhen und auf Wunsch einer Lage darüber) und zeigen dir, welches Teil am meisten bringt.",
+      "seasonLabel": "Jahreszeit",
+      "seasons": {
+        "all": "Ganzjährig",
+        "w": "Frühling und Sommer",
+        "c": "Herbst und Winter"
+      },
+      "starter": "Mit einer Grundgarderobe starten",
+      "clear": "Leeren",
+      "groups": {
+        "tops": "Oberteile",
+        "bottoms": "Unterteile",
+        "dresses": "Kleider und Jumpsuits",
+        "layers": "Lagen",
+        "shoes": "Schuhe"
+      },
+      "items": {
+        "blusa": "Bauernbluse",
+        "crochet": "Häkeltop",
+        "camiseta": "Schlichtes T-Shirt",
+        "camisa": "Leinenhemd",
+        "jersey": "Strickpullover",
+        "faldamaxi": "Maxirock",
+        "faldamidi": "Schwingender Midirock",
+        "vaqueros": "Schlagjeans",
+        "palazzo": "Palazzohose",
+        "shorts": "Jeansshorts",
+        "vestidomaxi": "Maxikleid",
+        "vestidomidi": "Gemustertes Midikleid",
+        "mono": "Jumpsuit",
+        "kimono": "Kimono",
+        "chaleco": "Fransenweste",
+        "chaqueta": "Jeansjacke",
+        "cardigan": "Langer Cardigan",
+        "sandalias": "Flache Sandalen",
+        "alpargatas": "Espadrilles",
+        "botines": "Stiefeletten",
+        "botas": "Cowboystiefel"
+      },
+      "outfitOne": "Outfit",
+      "outfitMany": "Outfits",
+      "pieces": "aus {n} Teilen",
+      "ratio": "Im Schnitt steckt jedes Teil in {avg} Outfits.",
+      "needBase": "Dir fehlen ein Ober- und ein Unterteil oder ein Kleid.",
+      "needShoes": "Dir fehlen Schuhe für diese Jahreszeit.",
+      "empty": "Hak deine Teile an, um zu starten.",
+      "nextTitle": "Dieses Teil brächte am meisten",
+      "nextItem": "+{n} Outfits",
+      "looksTitle": "Outfit-Ideen aus deinem Schrank",
+      "more": "Andere Kombinationen zeigen",
+      "note": "Wir zählen jede andere Kombination von Teilen. Mit Accessoires (Gürtel, Schmuck, Hüte) werden es viel mehr.",
+      "staticTitle": "So zählen wir die Outfits",
+      "staticText": [
+        "Ein Outfit ist ein Oberteil mit einem Unterteil oder ein Kleid oder Jumpsuit, immer mit Schuhen. Jedes lässt sich mit oder ohne eine Lage darüber tragen.",
+        "Wir kombinieren nur Teile derselben Jahreszeit: Cowboystiefel zählen im Sommer nicht zu Jeansshorts, aber ein Maxikleid geht mit der passenden Lage das ganze Jahr."
+      ],
+      "tableTitle": "Die Teile und ihre Jahreszeit",
+      "colPiece": "Teil",
+      "colSeason": "Jahreszeit",
+      "readGuide": "Den Ratgeber zur Boho-Capsule-Wardrobe lesen",
+      "noscript": "Der interaktive Kleiderschrank braucht JavaScript. Unten findest du die Teile und den Ratgeber zur Capsule Wardrobe."
+    },
+    "moodboard": {
+      "title": "Boho-Moodboard erstellen: dein Lieblingsplatz",
+      "heading": "Moodboard erstellen",
+      "eyebrow": "Dein Inspirationsboard",
+      "description": "Erstelle ein Boho-Moodboard für dein Zuhause: Raum, Farbpalette, Materialien und Deko wählen, einen Titel geben und für Pinterest herunterladen.",
+      "intro": "Wähle einen Raum, eine Palette, bis zu vier Materialien und bis zu vier Deko-Teile. Das Board entsteht, während du wählst: Wenn es dir gefällt, lade es herunter oder teile den Link.",
+      "roomLabel": "Raum",
+      "rooms": {
+        "salon": "Wohnzimmer",
+        "dormitorio": "Schlafzimmer",
+        "terraza": "Terrasse",
+        "bano": "Bad",
+        "boda": "Hochzeit",
+        "look": "Outfit"
+      },
+      "paletteLabel": "Palette",
+      "materialsLabel": "Materialien",
+      "elementsLabel": "Deko",
+      "max": "bis zu 4",
+      "materials": {
+        "ratan": "Rattan",
+        "lino": "Leinen",
+        "yute": "Jute",
+        "terracota": "Terrakotta",
+        "maderaclara": "Helles Holz",
+        "maderaoscura": "Dunkles Holz",
+        "macrame": "Makramee",
+        "ceramica": "Keramik",
+        "lana": "Wolle",
+        "laton": "Messing"
+      },
+      "elements": {
+        "planta": "Pflanzen",
+        "alfombra": "Teppich",
+        "atrapasuenos": "Traumfänger",
+        "farol": "Laterne",
+        "espejo": "Spiegel",
+        "sombrero": "Hut",
+        "joyas": "Schmuck",
+        "abanico": "Fächer",
+        "pampa": "Pampasgras",
+        "macrame": "Makramee-Ampel",
+        "concha": "Muscheln",
+        "flor": "Blumen",
+        "sol": "Sonne",
+        "pluma": "Federn"
+      },
+      "titleLabel": "Titel des Boards",
+      "defaultTitle": "Meine Boho-Ecke",
+      "download": "Bild herunterladen",
+      "share": "Teilen",
+      "copyLink": "Link kopieren",
+      "copied": "Link kopiert",
+      "surprise": "Überrasch mich",
+      "boardLabel": "Moodboard: {room}, Palette {palette}",
+      "tip": "Das Bild ist 1000 × 1500 Pixel groß, das Hochformat, das auf Pinterest am besten wirkt. Der Link speichert deine Auswahl, damit du später weitermachen kannst.",
+      "guideTitle": "So erstellst du ein Deko-Moodboard",
+      "guideSteps": [
+        "Beginne mit dem Raum und damit, wie du dich darin fühlen willst: ruhig, hell, gemütlich.",
+        "Wähle eine Palette aus fünf Farben und verteile sie: die helle an die Wände, zwei auf Textilien und Möbel, den Akzent nur in Details.",
+        "Nimm wenige Materialien und wiederhole sie: Mit drei oder vier wirkt der Raum stimmig statt überladen.",
+        "Ergänze die Teile, die Charakter geben (ein Teppich, eine Lampe, Pflanzen), und lass Luft dazwischen.",
+        "Speichere das Board und nimm es zum Einkaufen mit: So sagst du leichter Nein zu dem, was nicht passt."
+      ],
+      "readDecor": "Den Boho-Deko-Ratgeber lesen",
+      "noscript": "Der Moodboard-Generator braucht JavaScript. Unten findest du die Schritte, um deins von Hand zu machen."
     }
   },
   "diagrams": {
@@ -1182,7 +1441,9 @@
     "readFor": "Lesetipps für dich",
     "redo": "Wiederholen",
     "privacy": "Die Daten werden nur in diesem Browser gespeichert. Du kannst sie jederzeit löschen.",
-    "noscript": "Dein Stilprofil braucht JavaScript. In der Zwischenzeit kannst du die Tools des Ratgebers nutzen."
+    "noscript": "Dein Stilprofil braucht JavaScript. In der Zwischenzeit kannst du die Tools des Ratgebers nutzen.",
+    "wardrobe": "In deiner Capsule Wardrobe sind {n} Teile gespeichert.",
+    "wardrobeOpen": "Capsule Wardrobe öffnen"
   },
   "route": {
     "title": "Dein Weg durch den Ratgeber",
@@ -1219,7 +1480,7 @@
     "necessaryBadge": "Immer aktiv",
     "necessaryText": "Sie merken sich deine Auswahl hier und ob du den Tag- oder Nachtmodus magst.",
     "personalTitle": "Personalisierung",
-    "personalText": "Sie speichern dein Stilprofil (Farbtyp, Gesichtsform, Figurtyp und Kontrast) und die gelesenen Ratgeber, damit wir in den Grafiken markieren, was zu dir gehört, und deinen Fortschritt auf dem Weg zeigen. Sie verlassen diesen Browser nie.",
+    "personalText": "Sie speichern dein Stilprofil (Farbtyp, Gesichtsform, Figurtyp und Kontrast), die Teile deiner Capsule Wardrobe und die Ratgeber, die du gelesen hast, um deine Ergebnisse in den Tafeln und deinen Fortschritt auf dem Weg zu markieren. Sie verlassen diesen Browser nie.",
     "statsTitle": "Statistik ohne Cookies",
     "statsBadge": "Speichert nichts",
     "statsText": "Wir zählen Besuche mit Cloudflare Web Analytics. Es nutzt keine Cookies, speichert nichts auf deinem Gerät und erkennt dich nicht wieder.",
@@ -1262,7 +1523,7 @@
         },
         {
           "name": "boho-profile",
-          "purpose": "Die Ergebnisse deiner Stiltests speichern.",
+          "purpose": "Die Ergebnisse deiner Stiltests und deine Capsule Wardrobe speichern.",
           "duration": "Bis du es löschst oder die Erlaubnis widerrufst",
           "category": "Personalisierung"
         },
