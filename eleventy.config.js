@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { dateToRfc3339 } from "@11ty/eleventy-plugin-rss";
 import markdownIt from "markdown-it";
@@ -96,6 +97,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("hubPages", LANGS.flatMap((lang) => CATEGORIES.map((cat) => ({ lang, cat }))));
   eleventyConfig.addGlobalData("motifNames", MOTIF_NAMES);
   eleventyConfig.addGlobalData("hreflangCodes", HREFLANG);
+  // Huella del contenido de cada script: la URL cambia con cada versión y ninguna caché sirve una antigua.
+  const hashFile = (f) => createHash("sha1").update(readFileSync(f)).digest("hex").slice(0, 10);
+  eleventyConfig.addGlobalData("assetV", () => ({ main: hashFile("src/assets/js/main.js"), theme: hashFile("src/assets/js/theme.js") }));
   // CSS crítico: todo el CSS se inyecta en <head> minificado.
   eleventyConfig.addGlobalData("inlineCss", () => {
     const code = readFileSync("src/assets/css/main.css");
@@ -160,6 +164,8 @@ export default function (eleventyConfig) {
     (pages || []).filter((p) => p.lang === lang && p.items.some((i) => i.data.category === cat)).map((p) => ({ ...p, items: p.items.filter((i) => i.data.category === cat) })).filter((p) => p.items.length > 1),
   );
   eleventyConfig.addFilter("alternates", (data) => alternatesFor(data));
+  // URL de la versión de esta página en otro idioma (o la portada de ese idioma si no existe).
+  eleventyConfig.addFilter("altFor", (alts, lang) => (alts || []).find((a) => a.lang === lang)?.url || route("home", lang));
   eleventyConfig.addFilter("xDefault", (alts) => (alts.find((a) => a.lang === X_DEFAULT_LANG) || alts.find((a) => a.lang === DEFAULT_LANG) || alts[0])?.url);
   eleventyConfig.addFilter("langHome", (lang) => route("home", lang));
   eleventyConfig.addFilter("dateLocal", (d, lang) =>

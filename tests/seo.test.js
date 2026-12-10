@@ -223,3 +223,31 @@ test("llms.txt resume el sitio con enlaces válidos en los 6 idiomas", () => {
   }
   for (const l of LANGS) assert.ok(txt.includes(`## `), "faltan secciones");
 });
+
+test("el selector de idioma lleva a la misma página en cada idioma", () => {
+  for (const { rel, html, lang } of pages) {
+    const sw = html.match(/<details class="lang-switch">([\s\S]*?)<\/details>/);
+    assert.ok(sw, `${rel}: sin selector de idioma`);
+    const links = Object.fromEntries([...sw[1].matchAll(/<a href="([^"]+)" hreflang="([^"]+)"/g)].map(([, href, hl]) => [hl, href]));
+    assert.deepEqual(Object.keys(links).sort(), [...LANGS].sort(), `${rel}: faltan idiomas en el selector`);
+    if (!rel.endsWith("404.html")) assert.equal(links[lang], rel, `${rel}: su propio idioma no apunta a sí misma`);
+    for (const { hl, href } of hreflangs(html)) {
+      if (hl !== "x-default") assert.equal(ORIGIN + links[hl], href, `${rel}: el selector ${hl} lleva a ${links[hl]}, no a ${href}`);
+    }
+    for (const [hl, href] of Object.entries(links)) {
+      const target = href.endsWith("/") ? join(SITE, href, "index.html") : join(SITE, href);
+      assert.ok(existsSync(target), `${rel}: selector ${hl} roto (${href})`);
+      assert.equal(langOf(href), hl, `${rel}: el selector ${hl} lleva a una página en ${langOf(href)}`);
+    }
+  }
+});
+
+test("los scripts llevan huella de versión que coincide con su contenido", async () => {
+  const { createHash } = await import("node:crypto");
+  const html = readFileSync(join(SITE, "index.html"), "utf8");
+  for (const name of ["main", "theme"]) {
+    const v = pick(html, new RegExp(`src="/assets/js/${name}\\.js\\?v=([0-9a-f]+)"`));
+    const hash = createHash("sha1").update(readFileSync(join(SITE, `assets/js/${name}.js`))).digest("hex").slice(0, 10);
+    assert.equal(v, hash, `${name}.js sin huella o desactualizada`);
+  }
+});

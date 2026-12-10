@@ -31,8 +31,7 @@
         <summary aria-label="{{ t.nav.language }}: {{ t.langName }}"><span aria-hidden="true">{{ lang | upper }}</span></summary>
         <ul>
           {%- for l in langs %}
-          {%- set altUrl = (alts | selectattr("lang", "equalto", l) | first).url if alts.length else null %}
-          <li><a href="{{ altUrl or (l | langHome) }}" hreflang="{{ hreflangCodes[l] }}" lang="{{ hreflangCodes[l] }}"{% if l == lang %} aria-current="true"{% endif %}>{{ i18n[l].langName if i18n[l] else l }}</a></li>
+          <li><a href="{{ alts | altFor(l) }}" hreflang="{{ hreflangCodes[l] }}" lang="{{ hreflangCodes[l] }}"{% if l == lang %} aria-current="true"{% endif %}>{{ i18n[l].langName if i18n[l] else l }}</a></li>
           {%- endfor %}
         </ul>
       </details>

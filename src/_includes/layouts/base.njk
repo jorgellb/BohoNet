@@ -26,7 +26,7 @@
 <meta name="theme-color" content="{{ site.themeColor }}">
 <meta name="color-scheme" content="light dark">
 <meta name="author" content="{{ t.editorial }}">
-<script src="/assets/js/theme.js"></script>
+<script src="/assets/js/theme.js?v={{ assetV.theme }}"></script>
 <link rel="preload" href="/assets/fonts/caprasimo-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -72,7 +72,7 @@
   definedTerms: glossary[lang] if pageId == "glossary" else null
 } %}
 <script type="application/ld+json">{{ ld | schema | safe }}</script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v={{ assetV.main }}" defer></script>
 </head>
 <body class="{{ bodyClass or '' }}">
 <a class="skip" href="#contenido">{{ t.a11y.skip }}</a>

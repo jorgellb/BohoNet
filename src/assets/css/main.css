@@ -605,3 +605,17 @@ body, .card-art, .palette-band, .chips a { transition: background-color .6s ease
 .scene-hint .h-night, [data-theme="night"] .scene-hint .h-day { display: none; }
 [data-theme="night"] .scene-hint .h-night { display: inline; }
 @media (max-width: 900px) { .menu-btn { order: 3; } .header-tools { order: 2; } }
+/* Red de seguridad: nada puede crear scroll horizontal (clip no rompe position: sticky). */
+html, body { overflow-x: clip; }
+.brand { min-width: 0; flex-shrink: 1; }
+@media (max-width: 420px) {
+  .header-inner { gap: .35rem; }
+  .header-tools { gap: 0; }
+  .icon-btn { width: 2.2rem; height: 2.2rem; }
+  .lang-switch summary { padding: .4rem .5rem; font-size: .82rem; }
+  .brand { gap: .2rem; }
+  .brand-hang, .brand-hang svg { width: 30px; height: 48px; }
+  .brand-hang { margin-top: -.9rem; margin-bottom: -.4rem; }
+  .brand-word { font-size: 1.22rem; }
+  .menu-btn { padding: .4rem 0 .4rem .3rem; }
+}
