@@ -5,7 +5,7 @@ seoTitle: "Natural Boho Makeup: Guide by Undertone and Skin"
 description: "Natural, glowy, sun-kissed boho makeup for your undertone and color season: bronzer, blush, earth-tone eyeshadow, lips and a step-by-step routine."
 date: 2026-12-09
 tags: [maquillaje, colorimetria]
-motif: sol
+motif: polvera
 keyword: "boho makeup"
 faq:
   - q: "How do you do natural boho makeup?"
@@ -65,9 +65,13 @@ Autumn is the season most associated with boho, but each one has its own version
 
 > **Tip:** bronzer and blush are the only products where it is worth getting the undertone right. If you are unsure, choose one slightly warmer than your skin: it looks alive, while a cool shade on warm skin dulls it.
 
+{% diagram "makeup-seasons" %}
+
 ## For Every Skin Tone
 
 The same technique, adapted to each shade.
+
+{% diagram "skin-undertones" %}
 
 ### Fair Skin
 

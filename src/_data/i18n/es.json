@@ -697,7 +697,8 @@
       "spring": "Primavera",
       "summer": "Verano",
       "autumn": "Otoño",
-      "winter": "Invierno"
+      "winter": "Invierno",
+      "pick": "Toca una estación para ver su paleta:"
     },
     "seasonPalette": {
       "caption": "Paleta de {season}: colores que te favorecen y colores mejor lejos de la cara.",
@@ -804,7 +805,9 @@
       "twoThirds": "2/3",
       "half": "1/2",
       "balanced": "Equilibrado",
-      "flat": "Partido a la mitad"
+      "flat": "Partido a la mitad",
+      "slider": "Mueve la línea de la cintura de la figura de la derecha:",
+      "near": "Acércala a 1/3 o 2/3"
     },
     "necklines": {
       "caption": "Ocho escotes y cuellos habituales en la moda boho.",
@@ -823,7 +826,8 @@
       "princess": "Princesa",
       "matinee": "Matiné",
       "opera": "Ópera",
-      "rope": "Lariat"
+      "rope": "Lariat",
+      "pick": "Toca un largo para quitarlo o ponerlo y prueba a superponerlos:"
     },
     "hair": {
       "caption": "Los cuatro tipos de pelo según su forma natural.",
@@ -875,7 +879,101 @@
       "bottoms": "Partes de abajo",
       "layers": "Capas",
       "shoes": "Calzado",
-      "looks": "+30 looks"
+      "looks": "+30 looks",
+      "pick": "Cambia cuántas prendas tienes de cada tipo:",
+      "combos": "combinaciones",
+      "less": "Quitar",
+      "more": "Añadir"
+    },
+    "drape": {
+      "caption": "La prueba del pañuelo: el mismo rostro con un color cálido y con uno frío junto a la cara.",
+      "try": "Prueba un color junto a la cara:",
+      "glow": "Te ilumina: la piel se ve uniforme y la mirada, luminosa.",
+      "dull": "Te apaga: aparecen sombras, ojeras y un tono grisáceo.",
+      "glowShort": "¡Ilumina!",
+      "dullShort": "Apaga",
+      "warm": "Cálidos",
+      "cool": "Fríos",
+      "note": "Ejemplo con una piel de subtono cálido.",
+      "colors": {
+        "terracotta": "Terracota",
+        "mustard": "Mostaza",
+        "olive": "Verde oliva",
+        "fuchsia": "Fucsia",
+        "ice": "Azul hielo",
+        "slate": "Gris pizarra"
+      }
+    },
+    "skinTones": {
+      "caption": "Profundidad y subtono van por separado: cualquier tono de piel puede ser frío, neutro, cálido u oliva.",
+      "depth": [
+        "Muy clara",
+        "Clara",
+        "Media",
+        "Morena",
+        "Profunda"
+      ],
+      "cool": "Frío",
+      "neutral": "Neutro",
+      "warm": "Cálido",
+      "olive": "Oliva"
+    },
+    "hemlines": {
+      "caption": "Dónde cortar el bajo: en los puntos más estrechos de la pierna.",
+      "pick": "Elige un largo:",
+      "narrow": "Puntos estrechos",
+      "mini": "Mini",
+      "knee": "Rodilla",
+      "midi": "Midi",
+      "ankle": "Tobillo",
+      "maxi": "Maxi",
+      "tips": {
+        "mini": "Mini: termina por encima de la rodilla, donde el muslo se estrecha; alarga mucho la pierna.",
+        "knee": "Rodilla: justo debajo de la rótula; favorece a casi todas las alturas.",
+        "midi": "Midi: en la parte más estrecha bajo el gemelo; con plataforma o tacón alarga aún más.",
+        "ankle": "Tobillo: deja ver el tobillo, el punto más fino; ideal para petite con faldas largas.",
+        "maxi": "Maxi: hasta el suelo; si eres petite, mejor con cintura alta y plataforma."
+      }
+    },
+    "lookBuilder": {
+      "caption": "Un look boho se construye por capas: base, capa, cinturón, joyas y complementos.",
+      "steps": [
+        "Base: vestido",
+        "Capa: kimono",
+        "Cinturón",
+        "Joyas",
+        "Sombrero y bolso"
+      ],
+      "hint": "Toca cada paso para quitarlo o ponerlo.",
+      "replay": "Repetir"
+    },
+    "fabrics": {
+      "caption": "Texturas boho: mezcla al menos dos tipos (mate, con brillo y con relieve).",
+      "crochet": "Crochet",
+      "linen": "Lino",
+      "suede": "Ante con flecos",
+      "velvet": "Terciopelo",
+      "silk": "Seda y gasa",
+      "denim": "Denim",
+      "matte": "Mate",
+      "shine": "Con brillo",
+      "relief": "Con relieve"
+    },
+    "belts": {
+      "caption": "Dónde llevar el cinturón cambia las proporciones del look.",
+      "high": "Cintura alta",
+      "natural": "Cintura natural",
+      "hip": "En la cadera",
+      "highTip": "Alarga las piernas",
+      "naturalTip": "Marca la cintura",
+      "hipTip": "Alarga el torso",
+      "legend": "Largo visual de las piernas"
+    },
+    "makeupSeasons": {
+      "caption": "Colorete, sombras y labios que favorecen a cada estación de color.",
+      "lips": "Labios",
+      "blush": "Colorete",
+      "eyes": "Sombras"
     }
   }
 }

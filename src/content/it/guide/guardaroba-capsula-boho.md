@@ -145,6 +145,8 @@ Per non pensarci ogni mattina, usa una formula fissa: **base + strato + accessor
 
 Le regole per distribuire i colori dentro ogni formula sono in [come abbinare i colori nei vestiti]({% link "combinar-colores-ropa" %}), e quelle per abbinare le fantasie dentro la capsula in [come mixare fantasie e texture]({% link "mezclar-estampados-texturas" %}).
 
+{% diagram "look-builder" %}
+
 ## Passo 5: tabella delle combinazioni rapide
 
 Questa tabella mostra quali capi si abbinano tra loro con una palette di esempio (écru, cammello e denim come neutri; terracotta e verde salvia come accenti).

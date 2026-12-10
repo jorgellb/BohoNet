@@ -5,7 +5,7 @@ seoTitle: "Boho per petite e alte: lunghezze e proporzioni"
 description: "Come portare il boho in base all'altezza: regola dei terzi, vita alta, lunghezze di gonne, abiti e kimono, scala delle fantasie e scarpe per petite e alte."
 date: 2026-12-08
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "boho per petite"
 faq:
   - q: "Che lunghezza di abito boho va meglio se sono bassa?"
@@ -67,6 +67,8 @@ Se hai una figura minuta, la priorità è che nessun capo ti “accorci”. I te
 
 Look di esempio: abito midi in chiffon color terracotta con taglio impero + kimono corto écru fino ai fianchi + sandali di cuoio con laccetti sottili + cerchi dorati di media grandezza.
 
+{% diagram "belt-positions" %}
+
 ## Boho per alte: giocare con volume e lunghezza
 
 Se sei alta, puoi portare volumi, strati e fantasie grandi senza che ti sopraffacciano. La sfida non è aggiungere lunghezza, ma distribuire la silhouette con intenzione.
@@ -91,6 +93,8 @@ La lunghezza dell'orlo è la decisione che cambia di più le proporzioni. I rife
 | Maxi | Con platform o zeppa di corda, oppure con vita alta | Libero, con sandali o stivali | Il posto migliore per valorizzarlo con i volant |
 
 Un criterio semplice: evita che l'orlo finisca proprio nel punto più largo del polpaccio o sul ginocchio, perché lì spezza la linea della gamba. Pochi millimetri più su o più giù cambiano molto. Se vuoi rivedere i tagli di abito più utili, dai un'occhiata agli [abiti boho chic]({% link "vestidos-boho-chic" %}).
+
+{% diagram "hemlines" %}
 
 ## Lunghezza del kimono in base alla tua altezza
 

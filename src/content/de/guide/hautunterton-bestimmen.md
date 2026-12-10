@@ -41,6 +41,8 @@ Dein Unterton entscheidet über die Farbe nahe am Gesicht. Wählst du gut, wirkt
 
 Das ist eine nützliche Vereinfachung. Viele Menschen liegen zwischen zwei Feldern, und das ist normal: Haut ist komplex und verändert sich mit Licht, Körperstelle und Alter.
 
+{% diagram "skin-undertones" %}
+
 ## Sechs Tests für zu Hause
 
 Mach alle Tests bei Tageslicht, ungeschminkt und am besten morgens mit ausgeruhter Haut. Wenn drei oder vier in dieselbe Richtung zeigen, hast du es.
@@ -66,6 +68,8 @@ Wenn du einen geführten Weg möchtest, der diese Tests mit denen zu Helligkeit 
 - **Unklare Ergebnisse mit grünlichem Grundton.** Wahrscheinlich oliv (siehe unten).
 
 Wenn Zweifel bleiben, ist das in Ordnung: Der Unterton ist ein Kontinuum. Nützlich ist zu wissen, in welche Richtung du neigst und welche Kleidung dir ein gutes Gefühl gibt.
+
+{% diagram "drape-test" %}
 
 ## Der olivfarbene Unterton im Detail
 

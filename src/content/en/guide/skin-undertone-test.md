@@ -41,6 +41,8 @@ Your undertone rules the color you wear near your face. If you choose well, your
 
 It is a useful simplification. Many people fall between two boxes, and that is normal: skin is complex and changes with light, areas of the body and age.
 
+{% diagram "skin-undertones" %}
+
 ## Six At-Home Tests
 
 Do all the tests in natural light, without makeup and preferably in the morning, when your skin is rested. If three or four point the same way, you have your answer.
@@ -66,6 +68,8 @@ If you want a guided route that combines these tests with the ones for value and
 - **Confusing results with a greenish base.** Probably olive (see below).
 
 If you are left with doubts, that is fine: undertone is a continuum. What is useful is knowing which way you lean and which garments make you feel comfortable.
+
+{% diagram "drape-test" %}
 
 ## The Olive Undertone in Detail
 

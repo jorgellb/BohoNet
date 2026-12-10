@@ -108,6 +108,122 @@
     });
   }
 
+  // 5c. Láminas interactivas de la guía: sin JS se ven estáticas; aquí se activan sus mandos.
+  $$(".dg-x").forEach((fig) => {
+    const ctrl = $(".dg-ctrl", fig);
+    if (ctrl) ctrl.hidden = false;
+    const status = $(".dg-status", fig);
+    const json = (k) => { try { return JSON.parse(fig.dataset[k] || "{}"); } catch { return {}; } };
+    const press = (btns, on) => btns.forEach((b) => b.setAttribute("aria-pressed", String(b === on)));
+    const toggle = (b) => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); return on; };
+    const kind = fig.dataset.dg;
+
+    if (kind === "seasons-wheel") {
+      const pal = json("palettes"), chips = $$(".dg-chip", fig), strip = $(".dg-strip", fig), quads = $$(".dg-q", fig);
+      const pick = (k) => {
+        const sel = fig.dataset.sel === k ? "" : k;
+        fig.dataset.sel = sel;
+        chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.q === sel)));
+        quads.forEach((q) => q.classList.toggle("is-dim", !!sel && q.dataset.q !== sel));
+        strip.replaceChildren(...(sel ? pal[sel] : []).map((c, i) => {
+          const sp = document.createElement("span");
+          sp.style.background = c;
+          sp.style.animationDelay = `${i * 40}ms`;
+          return sp;
+        }));
+      };
+      chips.forEach((c) => c.addEventListener("click", () => pick(c.dataset.q)));
+      quads.forEach((q) => q.addEventListener("click", () => pick(q.dataset.q)));
+    }
+
+    if (kind === "necklace-lengths") {
+      $$(".dg-chip", fig).forEach((c) => c.addEventListener("click", () => {
+        $(`.dg-chain[data-i="${c.dataset.i}"]`, fig)?.classList.toggle("is-off", !toggle(c));
+      }));
+    }
+
+    if (kind === "proportions") {
+      const L = json("labels"), x = Number(fig.dataset.x) || 330, g = $('[data-fig="2"]', fig), input = $("input", fig);
+      const top = 50, bottom = 250;
+      const near = (r, v, tol) => Math.abs(r - v) < tol;
+      const frac = (r) => (near(r, 1 / 3, 0.03) ? L.third : near(r, 2 / 3, 0.03) ? L.twoThirds : near(r, 0.5, 0.03) ? L.half : `${Math.round(r * 100)}%`);
+      input.addEventListener("input", () => {
+        const r = input.value / 100, y = top + (bottom - top) * r;
+        $(".dg-pt", g).setAttribute("d", `M${x - 22} ${top} h44 l4 ${y - top} h-52z`);
+        $(".dg-pb", g).setAttribute("d", `M${x - 26} ${y} h52 l14 ${bottom - y - 14} h-80z`);
+        $(".dg-pk", g).setAttribute("d", `M${x + 52} ${top} h12 M${x + 52} ${y} h12 M${x + 52} ${bottom} h12`);
+        const tt = $(".dg-ptt", g), tb = $(".dg-ptb", g), v = $(".dg-pv", g);
+        tt.setAttribute("y", (top + y) / 2 + 4);
+        tt.textContent = frac(r);
+        tb.setAttribute("y", (y + bottom) / 2 + 4);
+        tb.textContent = frac(1 - r);
+        const ok = near(r, 1 / 3, 0.06) || near(r, 2 / 3, 0.06);
+        v.textContent = ok ? L.balanced : near(r, 0.5, 0.06) ? L.flat : L.near;
+        v.classList.toggle("dg-accent-t", ok);
+        v.classList.toggle("dg-muted", !ok);
+      });
+    }
+
+    if (kind === "capsule-grid") {
+      const steppers = $$(".dg-stepper", fig), out = $(".dg-count", fig);
+      const counts = steppers.map((st) => Number(st.dataset.max));
+      const sync = () => {
+        steppers.forEach((st, ri) => {
+          $("output", st).textContent = counts[ri];
+          $('[data-d="-1"]', st).disabled = counts[ri] <= Number(st.dataset.min);
+          $('[data-d="1"]', st).disabled = counts[ri] >= Number(st.dataset.max);
+        });
+        $$(".dg-gm", fig).forEach((gm) => gm.classList.toggle("is-off", Number(gm.dataset.i) >= counts[Number(gm.dataset.row)]));
+        const [tops, bottoms, layers, shoes] = counts;
+        out.textContent = tops * bottoms * shoes * (layers + 1);
+      };
+      steppers.forEach((st, ri) => st.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b || b.disabled) return;
+        counts[ri] += Number(b.dataset.d);
+        sync();
+      }));
+      sync();
+    }
+
+    if (kind === "drape-test") {
+      const tx = json("text"), verdict = $(".dg-verdict", fig), drape = $(".dg-drape", fig), bounce = $(".dg-bounce", fig), sw = $$(".dg-swatch", fig);
+      sw.forEach((b) => b.addEventListener("click", () => {
+        press(sw, b);
+        drape.style.fill = b.dataset.c;
+        bounce.style.fill = b.dataset.c;
+        const dull = b.dataset.temp === "cool";
+        fig.classList.toggle("is-dull", dull);
+        verdict.textContent = dull ? tx.dullShort : tx.glowShort;
+        status.textContent = dull ? tx.dull : tx.glow;
+      }));
+    }
+
+    if (kind === "hemlines") {
+      const tips = json("tips"), chips = $$(".dg-chip", fig);
+      chips.forEach((c) => c.addEventListener("click", () => {
+        press(chips, c);
+        $$(".dg-skirt, .dg-len", fig).forEach((g) => g.classList.toggle("is-on", g.dataset.len === c.dataset.len));
+        status.textContent = tips[c.dataset.len] || "";
+      }));
+    }
+
+    if (kind === "look-builder") {
+      const steps = $$(".dg-step", fig), replay = $(".dg-replay", fig);
+      steps.forEach((b) => {
+        b.disabled = false;
+        b.addEventListener("click", () => $(`.dg-layer[data-layer="${b.dataset.layer}"]`, fig).classList.toggle("is-off", !toggle(b)));
+      });
+      $(".dg-hint", fig).hidden = false;
+      replay.hidden = false;
+      replay.addEventListener("click", () => {
+        steps.forEach((b) => b.setAttribute("aria-pressed", "true"));
+        $$(".dg-layer", fig).forEach((l) => l.classList.remove("is-off"));
+        $$(".dg-layer-in", fig).forEach((g) => { g.style.animation = "none"; void g.getBoundingClientRect(); g.style.animation = ""; });
+      });
+    }
+  });
+
   // 6. Artículo: índice activo y pluma de progreso de lectura.
   const tocLinks = $$(".toc a[href^='#']");
   if (tocLinks.length && "IntersectionObserver" in window) {

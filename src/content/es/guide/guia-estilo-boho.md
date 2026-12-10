@@ -4,7 +4,7 @@ seoTitle: "Guía de estilo boho: método completo paso a paso"
 description: "Guía de estilo boho en 7 pasos: color, cara, silueta, pelo, prendas, estampados, joyas y maquillaje para vestirte con boho chic y sentirte tú misma."
 date: 2026-12-10
 tags: [guia-basica, colorimetria, siluetas, inspiracion]
-motif: abanico
+motif: maniqui
 keyword: "guía de estilo boho"
 faq:
   - q: "¿Por dónde empiezo si quiero encontrar mi estilo boho?"
@@ -57,6 +57,8 @@ El color es lo primero que se ve de un look y el rasgo que más influye en cómo
 {% diagram "seasons-wheel" %}
 
 Las dos pruebas más rápidas son mirarte con luz natural junto a una tela blanco puro y otra crudo (¿cuál te ilumina más?) y comparar una joya dorada con una plateada sobre la muñeca. Detalles, pruebas y casos especiales en [subtono de piel]({% link "subtono-de-piel" %}) y en [colorimetría y estaciones]({% link "colorimetria-estaciones" %}). Si prefieres hacerlo de forma guiada, el [test de colorimetría]({% link "colortest" %}) te acompaña paso a paso.
+
+{% diagram "drape-test" %}
 
 ### Tu contraste personal
 
@@ -135,6 +137,8 @@ Una vez tienes prendas, conjuntarlas es cuestión de patrones que se repiten. Es
 
 La regla práctica: una pieza protagonista por look y el resto, en segundo plano.
 
+{% diagram "look-builder" %}
+
 ### Armonías de color
 
 Para combinar colores sin dudar, usa el círculo cromático. Los complementarios (opuestos) dan contraste vivo; los análogos (vecinos) dan calma; los monocromáticos (variaciones de un mismo color) dan elegancia.
@@ -150,6 +154,8 @@ Para repartir las cantidades, funciona bien el 60-30-10: un color dominante (60 
 Mezclar estampados se resuelve con tres criterios: **escala** (uno grande, uno mediano, uno pequeño), **color en común** (un tono que repite en todos) y **descanso visual** (alternar con una prenda lisa). El boho además trabaja con texturas: ganchillo con lino, ante con algodón, flecos con punto. Todo explicado con ejemplos en [mezclar estampados y texturas]({% link "mezclar-estampados-texturas" %}).
 
 > **Consejo:** si dudas, empieza con un solo estampado y tres texturas. Cuando el look te funcione, añade el segundo estampado en un tamaño distinto y del mismo color base.
+
+{% diagram "fabric-textures" %}
 
 ## Paso 4: complementar
 

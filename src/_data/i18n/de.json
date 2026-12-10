@@ -697,7 +697,8 @@
       "spring": "Frühling",
       "summer": "Sommer",
       "autumn": "Herbst",
-      "winter": "Winter"
+      "winter": "Winter",
+      "pick": "Tippe auf einen Farbtyp, um seine Palette zu sehen:"
     },
     "seasonPalette": {
       "caption": "Farbpalette {season}: Farben, die dir schmeicheln, und Farben, die du besser nicht am Gesicht trägst.",
@@ -805,7 +806,9 @@
       "twoThirds": "2/3",
       "half": "1/2",
       "balanced": "Ausgewogen",
-      "flat": "In der Mitte geteilt"
+      "flat": "In der Mitte geteilt",
+      "slider": "Verschiebe die Taillenlinie der rechten Figur:",
+      "near": "Näher an 1/3 oder 2/3"
     },
     "necklines": {
       "caption": "Acht gängige Ausschnitte und Kragenformen in der Boho-Mode.",
@@ -824,7 +827,8 @@
       "princess": "Princess",
       "matinee": "Matinee",
       "opera": "Opera",
-      "rope": "Lariat"
+      "rope": "Lariat",
+      "pick": "Tippe auf eine Länge, um sie weg- oder dazuzunehmen, und probiere Layering:"
     },
     "hair": {
       "caption": "Die vier Haartypen nach ihrer natürlichen Form.",
@@ -876,7 +880,101 @@
       "bottoms": "Unterteile",
       "layers": "Lagen",
       "shoes": "Schuhe",
-      "looks": "+30 Looks"
+      "looks": "+30 Looks",
+      "pick": "Ändere, wie viele Teile du pro Art hast:",
+      "combos": "Kombinationen",
+      "less": "Weniger",
+      "more": "Mehr"
+    },
+    "drape": {
+      "caption": "Der Tuchtest: dasselbe Gesicht mit einer warmen und einer kühlen Farbe daneben.",
+      "try": "Probiere eine Farbe am Gesicht:",
+      "glow": "Sie lässt dich strahlen: ebenmäßige Haut, wacher Blick.",
+      "dull": "Sie macht dich fahl: Schatten, Augenringe, gräulicher Ton.",
+      "glowShort": "Strahlt!",
+      "dullShort": "Fahl",
+      "warm": "Warm",
+      "cool": "Kühl",
+      "note": "Beispiel mit warmem Hautunterton.",
+      "colors": {
+        "terracotta": "Terrakotta",
+        "mustard": "Senf",
+        "olive": "Olivgrün",
+        "fuchsia": "Fuchsia",
+        "ice": "Eisblau",
+        "slate": "Schiefergrau"
+      }
+    },
+    "skinTones": {
+      "caption": "Helligkeit und Unterton sind unabhängig: Jeder Hautton kann kühl, neutral, warm oder oliv sein.",
+      "depth": [
+        "Sehr hell",
+        "Hell",
+        "Mittel",
+        "Gebräunt",
+        "Dunkel"
+      ],
+      "cool": "Kühl",
+      "neutral": "Neutral",
+      "warm": "Warm",
+      "olive": "Oliv"
+    },
+    "hemlines": {
+      "caption": "Wo der Saum enden sollte: an den schmalsten Stellen des Beins.",
+      "pick": "Wähle eine Länge:",
+      "narrow": "Schmale Stellen",
+      "mini": "Mini",
+      "knee": "Knie",
+      "midi": "Midi",
+      "ankle": "Knöchel",
+      "maxi": "Maxi",
+      "tips": {
+        "mini": "Mini: endet über dem Knie, wo der Oberschenkel schmaler wird; streckt das Bein stark.",
+        "knee": "Knie: knapp unter der Kniescheibe; steht fast jeder Körpergröße.",
+        "midi": "Midi: an der schmalsten Stelle unter der Wade; Plateau oder Absatz strecken zusätzlich.",
+        "ankle": "Knöchel: zeigt den Knöchel, die schmalste Stelle; ideal für Kleine in langen Röcken.",
+        "maxi": "Maxi: bodenlang; wenn du klein bist, am besten mit hoher Taille und Plateau."
+      }
+    },
+    "lookBuilder": {
+      "caption": "Ein Boho-Look entsteht in Schichten: Basis, Lage, Gürtel, Schmuck und Accessoires.",
+      "steps": [
+        "Basis: Kleid",
+        "Lage: Kimono",
+        "Gürtel",
+        "Schmuck",
+        "Hut und Tasche"
+      ],
+      "hint": "Tippe auf einen Schritt, um ihn weg- oder dazuzunehmen.",
+      "replay": "Nochmal"
+    },
+    "fabrics": {
+      "caption": "Boho-Texturen: Kombiniere mindestens zwei Arten (matt, glänzend und strukturiert).",
+      "crochet": "Häkelarbeit",
+      "linen": "Leinen",
+      "suede": "Fransen-Wildleder",
+      "velvet": "Samt",
+      "silk": "Seide und Chiffon",
+      "denim": "Denim",
+      "matte": "Matt",
+      "shine": "Glänzend",
+      "relief": "Strukturiert"
+    },
+    "belts": {
+      "caption": "Wo der Gürtel sitzt, verändert die Proportionen des Looks.",
+      "high": "Hohe Taille",
+      "natural": "Natürliche Taille",
+      "hip": "Auf der Hüfte",
+      "highTip": "Streckt die Beine",
+      "naturalTip": "Betont die Taille",
+      "hipTip": "Streckt den Oberkörper",
+      "legend": "Optische Beinlänge"
+    },
+    "makeupSeasons": {
+      "caption": "Rouge, Lidschatten und Lippen, die jedem Farbtyp schmeicheln.",
+      "lips": "Lippen",
+      "blush": "Rouge",
+      "eyes": "Lidschatten"
     }
   }
 }

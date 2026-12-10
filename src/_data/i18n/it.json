@@ -697,7 +697,8 @@
       "spring": "Primavera",
       "summer": "Estate",
       "autumn": "Autunno",
-      "winter": "Inverno"
+      "winter": "Inverno",
+      "pick": "Tocca una stagione per vedere la sua palette:"
     },
     "seasonPalette": {
       "caption": "Palette {season}: colori che ti donano e colori meglio lontani dal viso.",
@@ -804,7 +805,9 @@
       "twoThirds": "2/3",
       "half": "1/2",
       "balanced": "Equilibrato",
-      "flat": "Diviso a metà"
+      "flat": "Diviso a metà",
+      "slider": "Sposta la linea di vita della figura a destra:",
+      "near": "Avvicinala a 1/3 o 2/3"
     },
     "necklines": {
       "caption": "Otto scollature e colli frequenti nella moda boho.",
@@ -823,7 +826,8 @@
       "princess": "Principessa",
       "matinee": "Matinée",
       "opera": "Opera",
-      "rope": "Lariat"
+      "rope": "Lariat",
+      "pick": "Tocca una lunghezza per toglierla o aggiungerla e prova a sovrapporle:"
     },
     "hair": {
       "caption": "I quattro tipi di capelli in base alla loro forma naturale.",
@@ -875,7 +879,101 @@
       "bottoms": "Parti basse",
       "layers": "Strati",
       "shoes": "Scarpe",
-      "looks": "+30 look"
+      "looks": "+30 look",
+      "pick": "Cambia quanti capi hai di ogni tipo:",
+      "combos": "combinazioni",
+      "less": "Togli",
+      "more": "Aggiungi"
+    },
+    "drape": {
+      "caption": "La prova del foulard: lo stesso viso con un colore caldo e uno freddo accanto.",
+      "try": "Prova un colore vicino al viso:",
+      "glow": "Ti illumina: pelle uniforme e sguardo luminoso.",
+      "dull": "Ti spegne: ombre, occhiaie e un tono grigiastro.",
+      "glowShort": "Illumina!",
+      "dullShort": "Spegne",
+      "warm": "Caldi",
+      "cool": "Freddi",
+      "note": "Esempio con pelle dal sottotono caldo.",
+      "colors": {
+        "terracotta": "Terracotta",
+        "mustard": "Senape",
+        "olive": "Verde oliva",
+        "fuchsia": "Fucsia",
+        "ice": "Azzurro ghiaccio",
+        "slate": "Grigio ardesia"
+      }
+    },
+    "skinTones": {
+      "caption": "Profondità e sottotono sono indipendenti: ogni incarnato può essere freddo, neutro, caldo od olivastro.",
+      "depth": [
+        "Molto chiara",
+        "Chiara",
+        "Media",
+        "Ambrata",
+        "Scura"
+      ],
+      "cool": "Freddo",
+      "neutral": "Neutro",
+      "warm": "Caldo",
+      "olive": "Olivastro"
+    },
+    "hemlines": {
+      "caption": "Dove far finire l'orlo: nei punti più sottili della gamba.",
+      "pick": "Scegli una lunghezza:",
+      "narrow": "Punti sottili",
+      "mini": "Mini",
+      "knee": "Ginocchio",
+      "midi": "Midi",
+      "ankle": "Caviglia",
+      "maxi": "Maxi",
+      "tips": {
+        "mini": "Mini: finisce sopra il ginocchio, dove la coscia si assottiglia; allunga molto la gamba.",
+        "knee": "Ginocchio: appena sotto la rotula; dona a quasi tutte le altezze.",
+        "midi": "Midi: nel punto più sottile sotto il polpaccio; zeppe o tacchi allungano ancora.",
+        "ankle": "Caviglia: lascia vedere la caviglia, il punto più sottile; ideale per le petite con gonne lunghe.",
+        "maxi": "Maxi: fino a terra; se sei petite, meglio con vita alta e zeppa."
+      }
+    },
+    "lookBuilder": {
+      "caption": "Un look boho si costruisce a strati: base, strato, cintura, gioielli e accessori.",
+      "steps": [
+        "Base: abito",
+        "Strato: kimono",
+        "Cintura",
+        "Gioielli",
+        "Cappello e borsa"
+      ],
+      "hint": "Tocca ogni passaggio per toglierlo o rimetterlo.",
+      "replay": "Ripeti"
+    },
+    "fabrics": {
+      "caption": "Texture boho: mescola almeno due tipi (opaco, lucido e in rilievo).",
+      "crochet": "Uncinetto",
+      "linen": "Lino",
+      "suede": "Scamosciato con frange",
+      "velvet": "Velluto",
+      "silk": "Seta e chiffon",
+      "denim": "Denim",
+      "matte": "Opaco",
+      "shine": "Lucido",
+      "relief": "In rilievo"
+    },
+    "belts": {
+      "caption": "Dove porti la cintura cambia le proporzioni del look.",
+      "high": "Vita alta",
+      "natural": "Vita naturale",
+      "hip": "Sui fianchi",
+      "highTip": "Allunga le gambe",
+      "naturalTip": "Segna il punto vita",
+      "hipTip": "Allunga il busto",
+      "legend": "Lunghezza visiva delle gambe"
+    },
+    "makeupSeasons": {
+      "caption": "Blush, ombretti e labbra che valorizzano ogni stagione cromatica.",
+      "lips": "Labbra",
+      "blush": "Blush",
+      "eyes": "Ombretti"
     }
   }
 }

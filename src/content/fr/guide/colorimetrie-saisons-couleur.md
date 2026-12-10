@@ -124,6 +124,8 @@ Si vous préférez un parcours guidé, le [test de colorimétrie]({% link "color
 
 > **Conseil :** faites l'analyse à deux. Un second regard, sans hâte et à la lumière naturelle, repère des différences que vous ne voyez pas en vous regardant toujours dans le même miroir.
 
+{% diagram "drape-test" %}
+
 ## Que faire si vous hésitez entre deux saisons
 
 C'est le cas le plus fréquent et cela ne signifie pas que vous avez mal fait quelque chose. Presque personne n'est un cas d'école : en général, l'une des trois dimensions (température, valeur ou intensité) pèse plus que les autres, qui restent à mi-chemin. Pour départager, suivez cet ordre :

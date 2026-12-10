@@ -145,6 +145,8 @@ Pour ne pas réfléchir chaque matin, utilisez une formule fixe : **base + couc
 
 Les règles pour répartir les couleurs dans chaque formule se trouvent dans [associer les couleurs des vêtements]({% link "combinar-colores-ropa" %}), et celles pour associer les imprimés dans la capsule, dans [comment mélanger imprimés et matières]({% link "mezclar-estampados-texturas" %}).
 
+{% diagram "look-builder" %}
+
 ## Étape 5 : tableau des associations rapides
 
 Ce tableau montre quelles pièces se combinent entre elles avec une palette d'exemple (écru, camel et denim comme neutres ; terracotta et vert sauge comme accents).

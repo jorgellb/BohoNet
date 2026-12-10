@@ -124,6 +124,8 @@ Se preferisci un percorso guidato, il [test di armocromia]({% link "colortest" %
 
 > **Consiglio:** fai l'analisi in compagnia. Un secondo paio d'occhi, senza fretta e con luce naturale, individua differenze che tu non vedi guardandoti tante volte nello stesso specchio.
 
+{% diagram "drape-test" %}
+
 ## Che cosa fare se resti tra due stagioni
 
 È la cosa più comune e non significa che tu abbia sbagliato qualcosa. Quasi nessuno è un caso da manuale: di solito una delle tre dimensioni (temperatura, valore o intensità) pesa più delle altre e le altre restano a metà strada. Per decidere, segui questo ordine:

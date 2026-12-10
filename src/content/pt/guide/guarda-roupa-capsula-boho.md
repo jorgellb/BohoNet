@@ -145,6 +145,8 @@ Para não pensar toda manhã, use uma fórmula fixa: **base + camada + complemen
 
 As regras para distribuir as cores dentro de cada fórmula estão em [como combinar cores na roupa]({% link "combinar-colores-ropa" %}), e as de combinar estampas dentro da cápsula, em [como misturar estampas e texturas]({% link "mezclar-estampados-texturas" %}).
 
+{% diagram "look-builder" %}
+
 ## Passo 5: tabela de combinações rápidas
 
 Esta tabela mostra quais peças se combinam entre si com uma paleta de exemplo (cru, camel e jeans como neutros; terracota e verde-sálvia como destaques).

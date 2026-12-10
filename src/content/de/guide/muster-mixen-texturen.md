@@ -5,7 +5,7 @@ seoTitle: "Muster und Texturen mixen: so klappt es im Boho-Stil"
 description: "Anleitung zum Mustermix im Boho-Stil: Mustergröße, gemeinsame Farbe, maximal drei Muster, neutrale Ruhepole und Looks mit Paisley, Ikat und Häkelstoffen."
 date: 2026-12-05
 tags: [textiles, ropa, color]
-motif: flor
+motif: retales
 keyword: "Muster mixen"
 faq:
   - q: "Wie mixt man Muster, ohne dass es überladen wirkt?"
@@ -147,6 +147,8 @@ Boho fühlt man genauso, wie man es sieht. Ist die Farbe ruhig, gibt die Textur 
 | **Häkelei** | Durchbrochen, handwerklich, mit Volumen | Tops, Westen, Taschen | Leinen, Denim, Chiffon |
 
 Mehr Details zu jedem Stoff, zur Pflege und Herkunft findest du im Ratgeber zu den [Naturmaterialien im Boho-Stil]({% link "materiales-naturales-boho" %}).
+
+{% diagram "fabric-textures" %}
 
 ### So kombinierst du sie
 

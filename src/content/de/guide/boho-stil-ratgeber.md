@@ -5,7 +5,7 @@ seoTitle: "Boho-Stilratgeber: Die Methode in 7 Schritten"
 description: "Boho-Stilratgeber in 7 Schritten: Farbtyp, Gesicht, Figur, Haare, Kleidung, Muster, Schmuck und Make-up für deinen Boho Chic, in dem du dich ganz wohlfühlst."
 date: 2026-12-10
 tags: [guia-basica, colorimetria, siluetas, inspiracion]
-motif: abanico
+motif: maniqui
 keyword: "Boho-Stilratgeber"
 faq:
   - q: "Wo fange ich an, wenn ich meinen Boho-Stil finden will?"
@@ -58,6 +58,8 @@ Die Farbe ist das Erste, was man an einem Look sieht, und das Merkmal, das am st
 {% diagram "seasons-wheel" %}
 
 Die zwei schnellsten Tests: Betrachte dich bei Tageslicht neben einem reinweißen und einem cremeweißen Stoff (welcher bringt dein Gesicht mehr zum Leuchten?) und vergleiche ein goldenes mit einem silbernen Schmuckstück am Handgelenk. Details, Tests und Sonderfälle findest du unter [Hautunterton bestimmen]({% link "subtono-de-piel" %}) und [Farbtypberatung und Jahreszeitentypen]({% link "colorimetria-estaciones" %}). Wenn du es lieber geführt machen möchtest, begleitet dich der [Farbtyp-Test]({% link "colortest" %}) Schritt für Schritt.
+
+{% diagram "drape-test" %}
 
 ### Dein persönlicher Kontrast
 
@@ -136,6 +138,8 @@ Hast du Kleidungsstücke, ist Kombinieren eine Frage wiederkehrender Muster. Die
 
 Die Faustregel: ein Hauptdarsteller pro Look, alles andere im Hintergrund.
 
+{% diagram "look-builder" %}
+
 ### Farbharmonien
 
 Um Farben sicher zu kombinieren, nutze den Farbkreis. Komplementärfarben (Gegenüber) sorgen für lebendigen Kontrast, analoge (Nachbarn) für Ruhe, monochrome (Variationen einer Farbe) für Eleganz.
@@ -151,6 +155,8 @@ Für die Mengenverteilung funktioniert die 60-30-10-Regel gut: eine dominante Fa
 Das Mixen von Mustern gelingt mit drei Kriterien: **Größe** (eins groß, eins mittel, eins klein), **gemeinsame Farbe** (ein Ton, der in allen wiederkehrt) und **optische Ruhe** (im Wechsel mit einem schlichten Teil). Boho arbeitet außerdem mit Texturen: Häkelei mit Leinen, Wildleder mit Baumwolle, Fransen mit Strick. Alles mit Beispielen erklärt unter [Muster und Texturen mischen]({% link "mezclar-estampados-texturas" %}).
 
 > **Tipp:** Wenn du unsicher bist, fang mit nur einem Muster und drei Texturen an. Sobald der Look funktioniert, ergänze das zweite Muster in einer anderen Größe und in derselben Grundfarbe.
+
+{% diagram "fabric-textures" %}
 
 ## Schritt 4: ergänzen
 

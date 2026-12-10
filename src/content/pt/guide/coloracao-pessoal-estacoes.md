@@ -124,6 +124,8 @@ Se preferir um caminho guiado, o [teste de coloração pessoal]({% link "colorte
 
 > **Dica:** faça a análise acompanhado. Um segundo par de olhos, sem pressa e com luz natural, percebe diferenças que você não vê ao se olhar tantas vezes no mesmo espelho.
 
+{% diagram "drape-test" %}
+
 ## O que fazer se você ficar entre duas estações
 
 É o mais comum e não significa que você fez algo errado. Quase ninguém é um caso de manual: o normal é que uma das três dimensões (temperatura, valor ou intensidade) pese mais que as outras e que as demais fiquem no meio do caminho. Para desempatar, siga esta ordem:

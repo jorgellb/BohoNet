@@ -5,7 +5,7 @@ seoTitle: "Boho Style Guide: A Complete Step-by-Step Method"
 description: "Boho style guide in 7 steps: color, face, body shape, hair, clothes, prints, jewelry and makeup to dress boho chic and feel completely like yourself."
 date: 2026-12-10
 tags: [guia-basica, colorimetria, siluetas, inspiracion]
-motif: abanico
+motif: maniqui
 keyword: "boho style guide"
 faq:
   - q: "Where do I start if I want to find my boho style?"
@@ -58,6 +58,8 @@ Color is the first thing people see in a look and the trait that most influences
 {% diagram "seasons-wheel" %}
 
 The two quickest tests are to look at yourself in natural light next to a pure white fabric and an ecru one (which one brightens you more?) and to compare a gold piece of jewelry with a silver one on your wrist. You will find details, tests and special cases in [skin undertone]({% link "subtono-de-piel" %}) and in [seasonal color analysis]({% link "colorimetria-estaciones" %}). If you prefer a guided route, the [color analysis quiz]({% link "colortest" %}) takes you through it step by step.
+
+{% diagram "drape-test" %}
 
 ### Your Personal Contrast
 
@@ -136,6 +138,8 @@ Once you have clothes, putting them together is a matter of repeating patterns. 
 
 The practical rule: one star piece per look and everything else in the background.
 
+{% diagram "look-builder" %}
+
 ### Color Harmonies
 
 To combine colors without second-guessing, use the color wheel. Complementary colors (opposites) give lively contrast; analogous colors (neighbors) give calm; monochromatic looks (variations of one color) give elegance.
@@ -151,6 +155,8 @@ To split up the amounts, 60-30-10 works well: one dominant color (60%), one seco
 Mixing prints comes down to three criteria: **scale** (one large, one medium, one small), **a shared color** (one tone that repeats in all of them) and **visual rest** (alternating with a plain garment). Boho also works with textures: crochet with linen, suede with cotton, fringe with knit. It is all explained with examples in [mixing prints and textures]({% link "mezclar-estampados-texturas" %}).
 
 > **Tip:** if you are unsure, start with a single print and three textures. Once the look works, add the second print in a different size and in the same base color.
+
+{% diagram "fabric-textures" %}
 
 ## Step 4: Accessorize
 

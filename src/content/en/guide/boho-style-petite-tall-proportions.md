@@ -5,7 +5,7 @@ seoTitle: "Boho for Petite and Tall: Lengths and Proportions"
 description: "How to wear boho for your height: the rule of thirds, high waists, skirt, dress and kimono lengths, print scale and shoes for petite and tall frames."
 date: 2026-12-08
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "boho style for petite"
 faq:
   - q: "What length of boho dress is best if I'm petite?"
@@ -67,6 +67,8 @@ If you have a small frame, the priority is that no piece “cuts you off.” Flu
 
 Example look: terracotta chiffon midi dress with an empire waist + short cream kimono to the hip + thin-strap leather sandals + medium gold hoops.
 
+{% diagram "belt-positions" %}
+
 ## Boho for Tall: Playing with Volume and Length
 
 If you are tall, you can wear volume, layers and large prints without being overwhelmed by them. The challenge is not adding length but dividing the silhouette with intention.
@@ -91,6 +93,8 @@ Hem length is the decision that changes proportions the most. The references her
 | Maxi | With a platform or an espadrille wedge, or with a high waist | Free choice, with sandals or boots | The best place to show off ruffles |
 
 A simple rule: avoid a hem that ends right at the widest part of the calf or at the knee, because that cuts the line of the leg. Moving it up or down by half an inch makes a big difference. If you want to review the dress cuts that work best, see our [boho chic dresses]({% link "vestidos-boho-chic" %}).
+
+{% diagram "hemlines" %}
 
 ## Kimono Length by Height
 

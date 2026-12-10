@@ -124,6 +124,8 @@ Wenn du lieber einem geführten Weg folgst, stellt dir der [Farbtyp-Test]({% lin
 
 > **Tipp:** Mach die Analyse zu zweit. Ein zweites Augenpaar, ohne Eile und bei Tageslicht, erkennt Unterschiede, die du selbst nicht siehst, wenn du dich so oft im selben Spiegel betrachtest.
 
+{% diagram "drape-test" %}
+
 ## Was tun, wenn du zwischen zwei Farbtypen liegst
 
 Das ist ganz normal und heißt nicht, dass du etwas falsch gemacht hast. Fast niemand ist ein Lehrbuchfall: Meist wiegt eine der drei Dimensionen (Temperatur, Helligkeit oder Intensität) schwerer als die anderen, und der Rest liegt dazwischen. Um zu entscheiden, geh in dieser Reihenfolge vor:

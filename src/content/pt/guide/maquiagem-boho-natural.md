@@ -5,7 +5,7 @@ seoTitle: "Maquiagem boho natural: guia por subtom e tipo de pele"
 description: "Como fazer uma maquiagem boho natural, luminosa e sun-kissed conforme o seu subtom e a sua estação: bronzer, blush, sombras terrosas, lábios e passo a passo."
 date: 2026-12-09
 tags: [maquillaje, colorimetria]
-motif: sol
+motif: polvera
 keyword: "maquiagem boho"
 faq:
   - q: "Como fazer uma maquiagem boho natural?"
@@ -65,9 +65,13 @@ O outono é a estação que mais se identifica com o boho, mas cada uma tem a su
 
 > **Dica:** o bronzer e o blush são os únicos produtos em que vale acertar o subtom. Se estiver em dúvida, escolha um um pouco mais quente que a sua pele: fica vivo, enquanto o frio em pele quente apaga.
 
+{% diagram "makeup-seasons" %}
+
 ## Para todas as peles
 
 A mesma técnica, adaptada a cada tom.
+
+{% diagram "skin-undertones" %}
 
 ### Peles claras
 

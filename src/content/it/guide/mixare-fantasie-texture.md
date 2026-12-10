@@ -5,7 +5,7 @@ seoTitle: "Mixare fantasie e texture senza caos: guida boho"
 description: "Guida per mixare fantasie e texture boho senza caos: scala, colore in comune, massimo tre fantasie, neutri di riposo e look con paisley, ikat e uncinetto."
 date: 2026-12-05
 tags: [textiles, ropa, color]
-motif: flor
+motif: retales
 keyword: "mixare fantasie"
 faq:
   - q: "Come si mixano le fantasie senza che il look sembri troppo carico?"
@@ -147,6 +147,8 @@ Il boho si sente tanto quanto si vede. Quando il colore è sobrio, la texture è
 | **Uncinetto** | Traforato, artigianale, con volume | Top, gilet, borse | Lino, denim, chiffon |
 
 Maggiori dettagli su ogni tessuto, cura e origine nella guida ai [materiali naturali del boho]({% link "materiales-naturales-boho" %}).
+
+{% diagram "fabric-textures" %}
 
 ### Come combinarle
 

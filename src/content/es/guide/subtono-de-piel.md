@@ -40,6 +40,8 @@ Tu subtono manda sobre el color que llevas cerca de la cara. Si eliges bien, la 
 
 Es una simplificación útil. Muchas personas están entre dos casillas, y es normal: la piel es compleja y cambia con la luz, las zonas del cuerpo y la edad.
 
+{% diagram "skin-undertones" %}
+
 ## Seis pruebas caseras
 
 Haz todas las pruebas con luz natural, sin maquillaje y mejor por la mañana, con la piel descansada. Si tres o cuatro apuntan al mismo lado, ya lo tienes.
@@ -65,6 +67,8 @@ Si quieres un camino guiado que combine estas pruebas con las de valor e intensi
 - **Resultados confusos con fondo verdoso.** Probablemente oliva (ver más abajo).
 
 Si te quedas con dudas, no pasa nada: el subtono es un continuo. Lo útil es saber hacia qué lado tiras y qué prendas te hacen sentir cómoda.
+
+{% diagram "drape-test" %}
 
 ## El subtono oliva en detalle
 

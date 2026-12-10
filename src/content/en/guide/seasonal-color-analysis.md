@@ -124,6 +124,8 @@ If you prefer a guided route, the [color analysis quiz]({% link "colortest" %}) 
 
 > **Tip:** do the analysis with a friend. A second pair of eyes, with no rush and in natural light, picks up differences you cannot see after looking at yourself in the same mirror so many times.
 
+{% diagram "drape-test" %}
+
 ## What to Do If You Land Between Two Seasons
 
 This is the most common situation and it does not mean you did anything wrong. Almost nobody is a textbook case: usually one of the three dimensions (temperature, value or intensity) weighs more than the others, and the rest sit somewhere in between. To break the tie, follow this order:

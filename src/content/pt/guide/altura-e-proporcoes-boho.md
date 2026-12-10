@@ -5,7 +5,7 @@ seoTitle: "Boho para petite e altas: comprimentos e proporções"
 description: "Use o boho conforme a sua altura: regra dos terços, cintura alta, comprimento de saia, vestido e quimono, escala de estampas e calçados para petite e altas."
 date: 2026-12-08
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "boho para petite"
 faq:
   - q: "Qual comprimento de vestido boho é melhor se eu sou baixinha?"
@@ -67,6 +67,8 @@ Se você tem estatura baixa, a prioridade é que nenhuma peça “corte” a sil
 
 Look de exemplo: vestido midi de chiffon terracota com corte império + quimono curto cru até o quadril + sandálias de couro de tira fina + argolas douradas médias.
 
+{% diagram "belt-positions" %}
+
 ## Boho para altas: brincar com volume e comprimento
 
 Se você é alta, pode usar volumes, camadas e estampas grandes sem se sentir sobrecarregada. O desafio não é acrescentar comprimento, e sim distribuir a silhueta com intenção.
@@ -91,6 +93,8 @@ O comprimento da barra é a decisão que mais muda as proporções. As referênc
 | Maxi | Com plataforma ou salto de juta, ou com cintura alta | Livre, com sandálias ou botas | O melhor lugar para exibir com babados |
 
 Um critério simples: evite que a barra termine exatamente na parte mais larga da panturrilha ou no joelho, porque ali ela corta a linha da perna. Um pouquinho mais acima ou mais abaixo muda muito. Se quiser rever os cortes de vestido que mais funcionam, veja os [vestidos boho chic]({% link "vestidos-boho-chic" %}).
+
+{% diagram "hemlines" %}
 
 ## Comprimento do quimono conforme a sua altura
 

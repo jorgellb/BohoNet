@@ -41,6 +41,8 @@ O seu subtom manda na cor que você usa perto do rosto. Se você escolhe bem, a 
 
 É uma simplificação útil. Muita gente está entre duas casas, e é normal: a pele é complexa e muda com a luz, as regiões do corpo e a idade.
 
+{% diagram "skin-undertones" %}
+
 ## Seis testes caseiros
 
 Faça todos os testes com luz natural, sem maquiagem e, de preferência, pela manhã, com a pele descansada. Se três ou quatro apontarem para o mesmo lado, você já tem a resposta.
@@ -66,6 +68,8 @@ Se você quiser um caminho guiado que combine esses testes com os de valor e int
 - **Resultados confusos com fundo esverdeado.** Provavelmente oliva (veja mais abaixo).
 
 Se ficar com dúvidas, tudo bem: o subtom é um contínuo. O útil é saber para qual lado você pende e quais peças fazem você se sentir à vontade.
+
+{% diagram "drape-test" %}
 
 ## O subtom oliva em detalhe
 

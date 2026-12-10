@@ -697,7 +697,8 @@
       "spring": "Spring",
       "summer": "Summer",
       "autumn": "Autumn",
-      "winter": "Winter"
+      "winter": "Winter",
+      "pick": "Tap a season to see its palette:"
     },
     "seasonPalette": {
       "caption": "{season} palette: colors that flatter you and colors better kept away from your face.",
@@ -804,7 +805,9 @@
       "twoThirds": "2/3",
       "half": "1/2",
       "balanced": "Balanced",
-      "flat": "Split in half"
+      "flat": "Split in half",
+      "slider": "Move the waistline of the figure on the right:",
+      "near": "Bring it closer to 1/3 or 2/3"
     },
     "necklines": {
       "caption": "Eight common necklines and collars in boho fashion.",
@@ -823,7 +826,8 @@
       "princess": "Princess",
       "matinee": "Matinee",
       "opera": "Opera",
-      "rope": "Lariat"
+      "rope": "Lariat",
+      "pick": "Tap a length to remove or add it, and try layering them:"
     },
     "hair": {
       "caption": "The four hair types by natural shape.",
@@ -875,7 +879,101 @@
       "bottoms": "Bottoms",
       "layers": "Layers",
       "shoes": "Shoes",
-      "looks": "30+ looks"
+      "looks": "30+ looks",
+      "pick": "Change how many pieces you have of each kind:",
+      "combos": "combinations",
+      "less": "Remove",
+      "more": "Add"
+    },
+    "drape": {
+      "caption": "The drape test: the same face with a warm color and a cool color next to it.",
+      "try": "Try a color next to the face:",
+      "glow": "It lights you up: even-looking skin and bright eyes.",
+      "dull": "It drains you: shadows, dark circles and a grayish cast.",
+      "glowShort": "Glow!",
+      "dullShort": "Dull",
+      "warm": "Warm",
+      "cool": "Cool",
+      "note": "Example with warm-undertone skin.",
+      "colors": {
+        "terracotta": "Terracotta",
+        "mustard": "Mustard",
+        "olive": "Olive green",
+        "fuchsia": "Fuchsia",
+        "ice": "Icy blue",
+        "slate": "Slate gray"
+      }
+    },
+    "skinTones": {
+      "caption": "Depth and undertone are separate: any skin tone can be cool, neutral, warm or olive.",
+      "depth": [
+        "Very fair",
+        "Fair",
+        "Medium",
+        "Tan",
+        "Deep"
+      ],
+      "cool": "Cool",
+      "neutral": "Neutral",
+      "warm": "Warm",
+      "olive": "Olive"
+    },
+    "hemlines": {
+      "caption": "Where to end a hem: at the narrowest points of the leg.",
+      "pick": "Choose a length:",
+      "narrow": "Narrow points",
+      "mini": "Mini",
+      "knee": "Knee",
+      "midi": "Midi",
+      "ankle": "Ankle",
+      "maxi": "Maxi",
+      "tips": {
+        "mini": "Mini: ends above the knee, where the thigh narrows; makes legs look much longer.",
+        "knee": "Knee: just below the kneecap; flatters almost every height.",
+        "midi": "Midi: at the narrowest point below the calf; platforms or heels lengthen it further.",
+        "ankle": "Ankle: shows the ankle, the slimmest point; ideal for petites in long skirts.",
+        "maxi": "Maxi: floor length; if you are petite, pair it with a high waist and platforms."
+      }
+    },
+    "lookBuilder": {
+      "caption": "A boho look is built in layers: base, layer, belt, jewelry and accessories.",
+      "steps": [
+        "Base: dress",
+        "Layer: kimono",
+        "Belt",
+        "Jewelry",
+        "Hat and bag"
+      ],
+      "hint": "Tap each step to remove it or add it back.",
+      "replay": "Replay"
+    },
+    "fabrics": {
+      "caption": "Boho textures: mix at least two kinds (matte, shiny and textured).",
+      "crochet": "Crochet",
+      "linen": "Linen",
+      "suede": "Fringed suede",
+      "velvet": "Velvet",
+      "silk": "Silk and chiffon",
+      "denim": "Denim",
+      "matte": "Matte",
+      "shine": "Shiny",
+      "relief": "Textured"
+    },
+    "belts": {
+      "caption": "Where you wear a belt changes the proportions of the look.",
+      "high": "High waist",
+      "natural": "Natural waist",
+      "hip": "On the hips",
+      "highTip": "Lengthens the legs",
+      "naturalTip": "Defines the waist",
+      "hipTip": "Lengthens the torso",
+      "legend": "Visual leg length"
+    },
+    "makeupSeasons": {
+      "caption": "Blush, eyeshadows and lips that flatter each color season.",
+      "lips": "Lips",
+      "blush": "Blush",
+      "eyes": "Eyeshadow"
     }
   }
 }

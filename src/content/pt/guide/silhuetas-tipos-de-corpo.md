@@ -5,7 +5,7 @@ seoTitle: "Vestir boho conforme a silhueta: A, V, H, X e O"
 description: "Identifique a sua silhueta (A, V, H, X ou O) e descubra quais vestidos, saias, pantalonas, quimonos e cintos boho realçam o que você quiser destacar."
 date: 2026-12-07
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "tipos de corpo"
 faq:
   - q: "Como saber qual é a minha silhueta?"
@@ -67,6 +67,8 @@ Antes de ver cada silhueta, convém saber o que cada peça faz, porque é isso q
 {% diagram "proportions" %}
 
 A referência que une tudo isso é a regra dos terços: um look parece harmônico quando a linha que o divide, por exemplo a cintura ou a barra de um quimono, deixa uma parte na proporção de 1 para 2 com a outra, e não em metades exatas. Se você quiser explorá-la a fundo, ela está explicada em [altura e proporções]({% link "altura-y-proporciones" %}).
+
+{% diagram "belt-positions" %}
 
 ## Silhueta A (triângulo): quadril com protagonismo
 

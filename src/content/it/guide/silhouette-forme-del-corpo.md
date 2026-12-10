@@ -5,7 +5,7 @@ seoTitle: "Vestire boho in base alla silhouette: A, V, H, X, O"
 description: "Riconosci la tua silhouette (A, V, H, X od O) e scopri quali abiti, gonne, palazzo, kimono e cinture boho valorizzano ciò che vuoi mettere in risalto."
 date: 2026-12-07
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "forme del corpo"
 faq:
   - q: "Come faccio a sapere che silhouette ho?"
@@ -67,6 +67,8 @@ Prima di vedere ogni silhouette, conviene sapere che cosa fa ogni capo, perché 
 {% diagram "proportions" %}
 
 Il riferimento che unisce tutto questo è la regola dei terzi: un look appare armonico quando la linea che lo divide, per esempio la vita o il bordo di un kimono, lascia una parte in proporzione 1 a 2 rispetto all'altra, e non a metà esatta. Se vuoi approfondirla, è spiegata in [altezza e proporzioni]({% link "altura-y-proporciones" %}).
+
+{% diagram "belt-positions" %}
 
 ## Silhouette A (triangolo): fianchi in primo piano
 

@@ -5,7 +5,7 @@ seoTitle: "Maquillage bohème naturel : guide par sous-ton et peau"
 description: "Réussir un maquillage bohème naturel et lumineux selon votre sous-ton et votre saison : bronzer, blush, fards terre, lèvres et pas à pas en dix minutes."
 date: 2026-12-09
 tags: [maquillaje, colorimetria]
-motif: sol
+motif: polvera
 keyword: "maquillage bohème"
 faq:
   - q: "Comment réaliser un maquillage bohème naturel ?"
@@ -65,9 +65,13 @@ L'automne est la saison la plus associée au bohème, mais chacune a sa version.
 
 > **Conseil :** le bronzer et le blush sont les seuls produits pour lesquels il vaut la peine de bien choisir le sous-ton. En cas de doute, prenez-en un peu plus chaud que votre peau : il donne bonne mine, alors qu'un ton froid sur une peau chaude la ternit.
 
+{% diagram "makeup-seasons" %}
+
 ## Pour toutes les peaux
 
 La même technique, adaptée à chaque carnation.
+
+{% diagram "skin-undertones" %}
 
 ### Peaux claires
 

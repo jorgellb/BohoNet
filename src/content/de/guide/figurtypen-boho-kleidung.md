@@ -5,7 +5,7 @@ seoTitle: "Figurtypen bestimmen: Boho-Mode für A, V, H, X, O"
 description: "Bestimme deinen Figurtyp (A, V, H, X oder O) und finde Boho-Kleider, Röcke, Palazzo-Hosen, Kimonos und Gürtel, die hervorheben, was du betonen möchtest."
 date: 2026-12-07
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "Figurtypen"
 faq:
   - q: "Wie finde ich heraus, welchen Figurtyp ich habe?"
@@ -67,6 +67,8 @@ Bevor wir zu den einzelnen Figurtypen kommen, ist es gut zu wissen, was jedes Te
 {% diagram "proportions" %}
 
 Die Referenz, die all das verbindet, ist die Drittelregel: Ein Look wirkt harmonisch, wenn die Linie, die ihn teilt, etwa die Taille oder der Saum eines Kimonos, einen Teil im Verhältnis 1 zu 2 zum anderen lässt und nicht in exakten Hälften. Wenn du sie vertiefen möchtest, wird sie unter [Körpergröße und Proportionen]({% link "altura-y-proporciones" %}) erklärt.
+
+{% diagram "belt-positions" %}
 
 ## Figurtyp A (Dreieck): Hüften im Mittelpunkt
 

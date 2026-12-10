@@ -145,6 +145,8 @@ To avoid thinking every morning, use a fixed formula: **base + layer + accessory
 
 The rules for distributing colors within each formula are in [how to match colors in clothes]({% link "combinar-colores-ropa" %}), and those for combining prints within the capsule are in [how to mix prints and textures]({% link "mezclar-estampados-texturas" %}).
 
+{% diagram "look-builder" %}
+
 ## Step 5: Quick Combination Table
 
 This table shows which pieces go with each other using a sample palette (cream, camel and denim as neutrals; terracotta and sage green as accents).

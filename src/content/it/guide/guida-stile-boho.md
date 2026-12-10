@@ -5,7 +5,7 @@ seoTitle: "Guida allo stile boho: metodo completo passo passo"
 description: "Guida allo stile boho in 7 passi: colore, viso, silhouette, capelli, capi, stampe, gioielli e trucco per vestirti boho chic e sentirti a tuo agio."
 date: 2026-12-10
 tags: [guia-basica, colorimetria, siluetas, inspiracion]
-motif: abanico
+motif: maniqui
 keyword: "guida allo stile boho"
 faq:
   - q: "Da dove comincio se voglio trovare il mio stile boho?"
@@ -58,6 +58,8 @@ Il colore è la prima cosa che si vede in un look e il tratto che più influisce
 {% diagram "seasons-wheel" %}
 
 Le due prove più rapide sono guardarti con luce naturale accanto a un tessuto bianco puro e a uno écru (quale ti illumina di più?) e confrontare un gioiello dorato con uno argentato sul polso. Dettagli, prove e casi particolari in [sottotono della pelle]({% link "subtono-de-piel" %}) e in [armocromia e stagioni]({% link "colorimetria-estaciones" %}). Se preferisci farlo in modo guidato, il [test di armocromia]({% link "colortest" %}) ti accompagna passo dopo passo.
+
+{% diagram "drape-test" %}
 
 ### Il tuo contrasto personale
 
@@ -136,6 +138,8 @@ Quando hai i capi, abbinarli è questione di schemi che si ripetono. Queste quat
 
 La regola pratica: un capo protagonista per look e il resto sullo sfondo.
 
+{% diagram "look-builder" %}
+
 ### Armonie di colore
 
 Per abbinare i colori senza dubbi, usa il cerchio cromatico. I complementari (opposti) danno contrasto vivo; gli analoghi (vicini) danno calma; i monocromatici (variazioni di uno stesso colore) danno eleganza.
@@ -151,6 +155,8 @@ Per ripartire le quantità funziona bene il 60-30-10: un colore dominante (60 %)
 Mescolare le stampe si risolve con tre criteri: **scala** (una grande, una media, una piccola), **colore in comune** (un tono che ritorna in tutte) e **respiro visivo** (alternare con un capo in tinta unita). Il boho lavora inoltre con le texture: uncinetto con lino, camoscio con cotone, frange con maglia. Tutto spiegato con esempi in [mescolare stampe e texture]({% link "mezclar-estampados-texturas" %}).
 
 > **Consiglio:** se hai dubbi, comincia con una sola stampa e tre texture. Quando il look funziona, aggiungi la seconda stampa in una dimensione diversa e con lo stesso colore di base.
+
+{% diagram "fabric-textures" %}
 
 ## Passo 4: completare con gli accessori
 

@@ -5,7 +5,7 @@ seoTitle: "Style bohème selon votre morphologie : A, V, H, X, O"
 description: "Identifiez votre silhouette (A, V, H, X ou O) et découvrez quelles robes, jupes, kimonos et ceintures bohème mettent en valeur ce que vous souhaitez."
 date: 2026-12-07
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "morphologie du corps"
 faq:
   - q: "Comment savoir quelle est ma silhouette ?"
@@ -67,6 +67,8 @@ Avant de voir chaque silhouette, mieux vaut savoir ce que fait chaque pièce, ca
 {% diagram "proportions" %}
 
 Le repère qui relie tout cela est la règle des tiers : un look paraît harmonieux quand la ligne qui le divise, par exemple la taille ou le bord d'un kimono, laisse une partie en proportion 1 à 2 avec l'autre, et non à moitiés exactes. Si vous voulez l'explorer à fond, elle est expliquée dans [taille et proportions]({% link "altura-y-proporciones" %}).
+
+{% diagram "belt-positions" %}
 
 ## Silhouette A (triangle) : hanches en vedette
 

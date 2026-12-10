@@ -4,7 +4,7 @@ export default {
   themeColor: "#2B1E3F",
   env: process.env.ELEVENTY_ENV || "development",
   // Motivo ilustrado de cada sección.
-  categoryMotifs: { fashion: "vestido", home: "sillon", styles: "flor", guide: "abanico" },
+  categoryMotifs: { fashion: "vestido", home: "sillon", styles: "flor", guide: "maniqui" },
   // Paleta compartida por CSS (variables), ilustraciones y tarjetas OG.
   palette: {
     ink: "#2B1E3F",

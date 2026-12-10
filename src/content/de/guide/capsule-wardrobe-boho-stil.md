@@ -145,6 +145,8 @@ Um dir nicht jeden Morgen den Kopf zu zerbrechen, nutze eine feste Formel: **Bas
 
 Die Regeln für die Verteilung der Farben innerhalb jeder Formel stehen im Ratgeber zum [Kombinieren von Farben in der Kleidung]({% link "combinar-colores-ropa" %}), die zum Mixen von Mustern innerhalb der Capsule bei [Muster und Texturen mixen]({% link "mezclar-estampados-texturas" %}).
 
+{% diagram "look-builder" %}
+
 ## Schritt 5: Tabelle schneller Kombinationen
 
 Diese Tabelle zeigt, welche Teile sich mit einer Beispielpalette miteinander kombinieren lassen (Creme, Camel und Denim als Neutrals; Terrakotta und Salbeigrün als Akzente).

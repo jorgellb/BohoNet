@@ -5,7 +5,7 @@ seoTitle: "Guide de style bohème : la méthode complète pas à pas"
 description: "Guide de style bohème en 7 étapes : couleur, visage, silhouette, cheveux, imprimés, bijoux et maquillage pour vous habiller bohème chic en restant vous-même."
 date: 2026-12-10
 tags: [guia-basica, colorimetria, siluetas, inspiracion]
-motif: abanico
+motif: maniqui
 keyword: "guide de style bohème"
 faq:
   - q: "Par où commencer pour trouver mon style bohème ?"
@@ -58,6 +58,8 @@ La couleur est la première chose que l'on voit dans un look et le trait qui inf
 {% diagram "seasons-wheel" %}
 
 Les deux tests les plus rapides consistent à vous regarder à la lumière naturelle à côté d'un tissu blanc pur et d'un autre écru (lequel vous éclaire le plus ?) et à comparer un bijou doré et un bijou argenté sur le poignet. Détails, tests et cas particuliers dans [sous-ton de peau]({% link "subtono-de-piel" %}) et dans [colorimétrie et saisons]({% link "colorimetria-estaciones" %}). Si vous préférez être guidé, le [test de colorimétrie]({% link "colortest" %}) vous accompagne pas à pas.
+
+{% diagram "drape-test" %}
 
 ### Votre contraste personnel
 
@@ -136,6 +138,8 @@ Une fois vos pièces choisies, les assortir est affaire de motifs qui se répèt
 
 La règle pratique : une pièce vedette par look, le reste en arrière-plan.
 
+{% diagram "look-builder" %}
+
 ### Harmonies de couleurs
 
 Pour assortir les couleurs sans hésiter, servez-vous du cercle chromatique. Les complémentaires (opposées) donnent un contraste vif ; les analogues (voisines) apportent du calme ; les monochromes (variations d'une même couleur) donnent de l'élégance.
@@ -151,6 +155,8 @@ Pour répartir les quantités, la règle 60-30-10 fonctionne bien : une couleur
 Mixer les imprimés se règle avec trois critères : l'**échelle** (un grand, un moyen, un petit), la **couleur commune** (un ton qui se répète dans tous) et le **repos visuel** (alterner avec une pièce unie). Le bohème travaille en outre les textures : crochet avec lin, daim avec coton, franges avec maille. Tout est expliqué avec des exemples dans [mélanger imprimés et matières]({% link "mezclar-estampados-texturas" %}).
 
 > **Conseil :** dans le doute, commencez avec un seul imprimé et trois textures. Quand le look vous convient, ajoutez le deuxième imprimé dans une taille différente et de la même couleur de base.
+
+{% diagram "fabric-textures" %}
 
 ## Étape 4 : accessoiriser
 

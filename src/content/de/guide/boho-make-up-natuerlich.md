@@ -5,7 +5,7 @@ seoTitle: "Natürliches Boho-Make-up nach Unterton und Haut"
 description: "So gelingt natürliches, strahlendes Boho-Make-up im Sun-kissed-Look nach Unterton und Farbtyp: Bronzer, Rouge, Erdtöne, Lippen und Anleitung in 10 Minuten."
 date: 2026-12-09
 tags: [maquillaje, colorimetria]
-motif: sol
+motif: polvera
 keyword: "Boho-Make-up"
 faq:
   - q: "Wie schminkt man sich natürliches Boho-Make-up?"
@@ -65,9 +65,13 @@ Der Herbst ist der Farbtyp, der am meisten mit dem Boho-Stil verbunden wird, abe
 
 > **Tipp:** Bronzer und Rouge sind die einzigen Produkte, bei denen du den Unterton treffen solltest. Wenn du unsicher bist, wähle eines, das etwas wärmer ist als deine Haut: Es wirkt lebendig, während Kühles auf warmer Haut stumpf macht.
 
+{% diagram "makeup-seasons" %}
+
 ## Für alle Hauttöne
 
 Dieselbe Technik, auf jeden Ton angepasst.
+
+{% diagram "skin-undertones" %}
 
 ### Helle Haut
 

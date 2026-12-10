@@ -5,7 +5,7 @@ seoTitle: "Mélanger imprimés et matières bohèmes sans fouillis"
 description: "Mélangez imprimés et matières bohèmes sans fouillis : échelle, couleur commune, trois imprimés maximum, neutres de repos et tenues cachemire, ikat et crochet."
 date: 2026-12-05
 tags: [textiles, ropa, color]
-motif: flor
+motif: retales
 keyword: "mélanger les imprimés"
 faq:
   - q: "Comment mélanger des imprimés sans que ce soit surchargé ?"
@@ -147,6 +147,8 @@ Le bohème se ressent autant qu'il se voit. Quand la couleur est sobre, c'est la
 | **Crochet** | Ajouré, artisanal, avec du volume | Tops, gilets, sacs | Lin, denim, mousseline |
 
 Plus de détails sur chaque tissu, son entretien et son origine dans le guide des [matières naturelles du style bohème]({% link "materiales-naturales-boho" %}).
+
+{% diagram "fabric-textures" %}
 
 ### Comment les associer
 

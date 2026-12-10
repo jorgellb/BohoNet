@@ -41,6 +41,8 @@ Il tuo sottotono guida il colore che porti vicino al viso. Se scegli bene, la pe
 
 È una semplificazione utile. Molte persone stanno a metà tra due caselle, ed è normale: la pelle è complessa e cambia con la luce, con le zone del corpo e con l'età.
 
+{% diagram "skin-undertones" %}
+
 ## Sei prove casalinghe
 
 Fai tutte le prove con luce naturale, senza trucco e meglio al mattino, con la pelle riposata. Se tre o quattro indicano lo stesso lato, hai la risposta.
@@ -66,6 +68,8 @@ Se vuoi un percorso guidato che combini queste prove con quelle di valore e inte
 - **Risultati confusi con fondo verdastro.** Probabilmente oliva (vedi più sotto).
 
 Se resti con dei dubbi, non succede nulla: il sottotono è un continuo. L'utile è sapere verso quale lato tendi e quali capi ti fanno sentire a tuo agio.
+
+{% diagram "drape-test" %}
 
 ## Il sottotono oliva nel dettaglio
 

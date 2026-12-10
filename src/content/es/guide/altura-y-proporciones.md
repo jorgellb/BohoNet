@@ -4,7 +4,7 @@ seoTitle: "Boho para petite y altas: largos y proporciones"
 description: "Cómo llevar el boho según tu altura: regla de tercios, cintura alta, largos de falda, vestido y kimono, escala de estampados y calzado para petite y altas."
 date: 2026-12-08
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "boho para petite"
 faq:
   - q: "¿Qué largo de vestido boho va mejor si soy bajita?"
@@ -66,6 +66,8 @@ Si eres menuda, la prioridad es que ninguna prenda te «recorte». Los tejidos f
 
 Look de ejemplo: vestido midi de gasa terracota con corte imperio + kimono corto crudo hasta la cadera + sandalias de cuero con tira fina + aros dorados medianos.
 
+{% diagram "belt-positions" %}
+
 ## Boho para altas: jugar con el volumen y la longitud
 
 Si eres alta, puedes llevar volúmenes, capas y estampados grandes sin que te abrumen. El reto no es añadir longitud, sino repartir la silueta con intención.
@@ -90,6 +92,8 @@ El largo del dobladillo es la decisión que más cambia las proporciones. Las re
 | Maxi | Con plataforma o con tacón de esparto, o con cintura alta | Libre, con sandalias o botas | El mejor lugar para lucirlo con volantes |
 
 Un criterio sencillo: evita que el dobladillo termine justo en la parte más ancha de la pantorrilla o en la rodilla, porque ahí corta la línea de la pierna. Un cuarto de dedo más arriba o más abajo cambia mucho. Si quieres revisar los cortes de vestido que más sirven, mira los [vestidos boho chic]({% link "vestidos-boho-chic" %}).
+
+{% diagram "hemlines" %}
 
 ## Largo de kimono según tu altura
 

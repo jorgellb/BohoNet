@@ -5,7 +5,7 @@ seoTitle: "Dress Boho for Your Body Shape: A, V, H, X, O"
 description: "Identify your body shape (A, V, H, X or O) and find which boho dresses, skirts, palazzo pants, kimonos and belts highlight what you want to stand out."
 date: 2026-12-07
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "body shape"
 faq:
   - q: "How do I know what body shape I have?"
@@ -67,6 +67,8 @@ Before going through each shape, it helps to know what each garment does, becaus
 {% diagram "proportions" %}
 
 The reference that ties all this together is the rule of thirds: a look appears harmonious when the line that divides it, such as the waist or the edge of a kimono, leaves one part in a 1 to 2 proportion with the other, and not in exact halves. If you want to explore it in depth, it is explained in [height and proportions]({% link "altura-y-proporciones" %}).
+
+{% diagram "belt-positions" %}
 
 ## A Shape (Triangle): Hips Take Center Stage
 

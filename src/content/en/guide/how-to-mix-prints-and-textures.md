@@ -5,7 +5,7 @@ seoTitle: "How to Mix Prints and Textures Without Chaos: Boho"
 description: "Mix boho prints and textures without chaos: scale, a shared color, three prints at most, neutral rest pieces and looks with paisley, ikat and crochet."
 date: 2026-12-05
 tags: [textiles, ropa, color]
-motif: flor
+motif: retales
 keyword: "how to mix prints"
 faq:
   - q: "How do you mix prints without it looking overdone?"
@@ -147,6 +147,8 @@ Boho is felt as much as it is seen. When the color is restrained, texture is wha
 | **Crochet** | Openwork, handcrafted, with volume | Tops, vests, bags | Linen, denim, chiffon |
 
 More detail on each fabric, its care and its origin in the guide to [boho natural materials]({% link "materiales-naturales-boho" %}).
+
+{% diagram "fabric-textures" %}
 
 ### How to Combine Them
 

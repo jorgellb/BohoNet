@@ -41,6 +41,8 @@ Votre sous-ton commande la couleur que vous portez près du visage. Si vous choi
 
 C'est une simplification utile. Beaucoup de personnes se situent entre deux cases, et c'est normal : la peau est complexe et change avec la lumière, les zones du corps et l'âge.
 
+{% diagram "skin-undertones" %}
+
 ## Six tests maison
 
 Faites tous les tests à la lumière naturelle, sans maquillage et de préférence le matin, la peau reposée. Si trois ou quatre tests pointent du même côté, vous avez votre réponse.
@@ -66,6 +68,8 @@ Si vous voulez un parcours guidé qui combine ces tests avec ceux de valeur et d
 - **Résultats confus avec un fond verdâtre.** Probablement olive (voir plus bas).
 
 Si vous gardez des doutes, ce n'est pas grave : le sous-ton est un continuum. L'utile est de savoir vers quel côté vous tirez et quels vêtements vous mettent à l'aise.
+
+{% diagram "drape-test" %}
 
 ## Le sous-ton olive en détail
 

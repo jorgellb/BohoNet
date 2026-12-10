@@ -4,7 +4,7 @@ seoTitle: "Vestir boho según tu silueta: A, V, H, X y O"
 description: "Identifica tu silueta (A, V, H, X u O) y descubre qué vestidos, faldas, palazzos, kimonos y cinturones boho realzan lo que tú quieras destacar."
 date: 2026-12-07
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "tipos de cuerpo"
 faq:
   - q: "¿Cómo saber qué silueta tengo?"
@@ -66,6 +66,8 @@ Antes de ver cada silueta, conviene saber qué hace cada prenda, porque es lo qu
 {% diagram "proportions" %}
 
 La referencia que une todo esto es la regla de tercios: un look se ve armónico cuando la línea que lo divide, por ejemplo la cintura o el borde de un kimono, deja una parte en proporción 1 a 2 con la otra, y no a mitades exactas. Si quieres explorarla a fondo, está explicada en [altura y proporciones]({% link "altura-y-proporciones" %}).
+
+{% diagram "belt-positions" %}
 
 ## Silueta A (triángulo): caderas con protagonismo
 

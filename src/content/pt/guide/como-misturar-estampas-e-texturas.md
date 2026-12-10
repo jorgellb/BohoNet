@@ -5,7 +5,7 @@ seoTitle: "Como misturar estampas e texturas sem caos: boho"
 description: "Guia para misturar estampas e texturas boho sem caos: escala, cor em comum, no máximo três estampas, neutros de descanso e looks com paisley, ikat e crochê."
 date: 2026-12-05
 tags: [textiles, ropa, color]
-motif: flor
+motif: retales
 keyword: "misturar estampas"
 faq:
   - q: "Como misturar estampas sem ficar carregado?"
@@ -147,6 +147,8 @@ O boho se sente tanto quanto se vê. Quando a cor é sóbria, a textura é o que
 | **Crochê** | Vazado, artesanal, com volume | Tops, coletes, bolsas | Linho, jeans, chiffon |
 
 Mais detalhes sobre cada tecido, cuidados e origem no guia de [materiais naturais do boho]({% link "materiales-naturales-boho" %}).
+
+{% diagram "fabric-textures" %}
 
 ### Como combiná-las
 

@@ -5,7 +5,7 @@ seoTitle: "Boho für Petite und Große: Längen & Proportionen"
 description: "Boho-Stil nach Körpergröße: Drittelregel, hohe Taille, Rock-, Kleid- und Kimonolängen, Mustergröße und Schuhe für kleine und große Figuren einfach erklärt."
 date: 2026-12-08
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "Boho für Petite"
 faq:
   - q: "Welche Boho-Kleidlänge passt zu mir, wenn ich klein bin?"
@@ -67,6 +67,8 @@ Bist du zierlich, ist das Wichtigste, dass kein Teil dich optisch „abschneidet
 
 Beispiel-Look: Midikleid aus Chiffon in Terrakotta mit Empire-Schnitt + kurzer Kimono in Creme bis zur Hüfte + Ledersandalen mit dünnen Riemchen + mittelgroße goldene Creolen.
 
+{% diagram "belt-positions" %}
+
 ## Boho für Große: mit Volumen und Länge spielen
 
 Bist du groß, kannst du Volumen, Lagen und große Muster tragen, ohne dass sie dich erdrücken. Die Herausforderung ist nicht, Länge hinzuzufügen, sondern die Silhouette bewusst zu gliedern.
@@ -91,6 +93,8 @@ Die Saumlänge verändert die Proportionen am stärksten. Die Angaben sind Richt
 | Maxi | Mit Plateau oder Espadrille-Absatz oder mit hoher Taille | Frei, mit Sandalen oder Stiefeln | Hier kommen Volants am besten zur Geltung |
 
 Eine einfache Faustregel: Der Saum sollte nicht genau an der breitesten Stelle der Wade oder am Knie enden, denn dort durchschneidet er die Beinlinie. Schon eine halbe Fingerbreite höher oder tiefer macht viel aus. Welche Kleiderschnitte sich am besten eignen, siehst du bei den [Boho-Chic-Kleidern]({% link "vestidos-boho-chic" %}).
+
+{% diagram "hemlines" %}
 
 ## Kimonolänge nach Körpergröße
 

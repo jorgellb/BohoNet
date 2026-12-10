@@ -123,6 +123,8 @@ Si prefieres un camino guiado, el [test de colorimetría]({% link "colortest" %}
 
 > **Consejo:** haz el análisis acompañada. Un segundo par de ojos, sin prisa y con luz natural, detecta diferencias que tú no ves mirándote tantas veces en el mismo espejo.
 
+{% diagram "drape-test" %}
+
 ## Qué hacer si te quedas entre dos estaciones
 
 Es lo más habitual y no significa que hayas hecho algo mal. Casi nadie es un caso de manual: lo normal es que una de las tres dimensiones (temperatura, valor o intensidad) pese más que las otras y que las demás queden a medio camino. Para desempatar, sigue este orden:

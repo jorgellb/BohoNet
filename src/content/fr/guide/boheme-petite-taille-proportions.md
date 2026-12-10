@@ -5,7 +5,7 @@ seoTitle: "Bohème petite taille ou grande : longueurs et coupes"
 description: "Adaptez le style bohème à votre taille : règle des tiers, taille haute, longueurs de jupe, de robe et de kimono, échelle des imprimés et chaussures."
 date: 2026-12-08
 tags: [siluetas, ropa, guia-basica]
-motif: vestido
+motif: maniqui
 keyword: "bohème petite taille"
 faq:
   - q: "Quelle longueur de robe bohème choisir quand on est petite ?"
@@ -67,6 +67,8 @@ Si vous êtes menue, la priorité est qu'aucune pièce ne vous « coupe ». Le
 
 Exemple de tenue : robe midi en mousseline terracotta à coupe empire + kimono court écru jusqu'aux hanches + sandales en cuir à fine bride + créoles dorées de taille moyenne.
 
+{% diagram "belt-positions" %}
+
 ## Le bohème en grande taille : jouer avec le volume et la longueur
 
 Si vous êtes grande, vous pouvez porter volumes, superpositions et grands imprimés sans que cela vous écrase. Le défi n'est pas d'ajouter de la longueur, mais de répartir la silhouette avec intention.
@@ -91,6 +93,8 @@ La longueur de l'ourlet est la décision qui change le plus les proportions. Les
 | Maxi | Avec des semelles compensées ou des talons en espadrille, ou avec la taille haute | Libre, avec sandales ou bottes | Le meilleur terrain pour le porter avec des volants |
 
 Un critère simple : évitez que l'ourlet ne s'arrête juste à l'endroit le plus large du mollet ou au genou, car il y coupe la ligne de la jambe. Un demi-centimètre de plus ou de moins change beaucoup. Pour revoir les coupes de robe qui servent le plus, regardez nos [robes bohème chic]({% link "vestidos-boho-chic" %}).
+
+{% diagram "hemlines" %}
 
 ## Longueur de kimono selon votre taille
 

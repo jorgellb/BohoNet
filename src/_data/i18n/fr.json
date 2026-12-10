@@ -697,7 +697,8 @@
       "spring": "Printemps",
       "summer": "Été",
       "autumn": "Automne",
-      "winter": "Hiver"
+      "winter": "Hiver",
+      "pick": "Touchez une saison pour voir sa palette :"
     },
     "seasonPalette": {
       "caption": "Palette {season} : les couleurs qui vous mettent en valeur et celles à éloigner du visage.",
@@ -804,7 +805,9 @@
       "twoThirds": "2/3",
       "half": "1/2",
       "balanced": "Équilibré",
-      "flat": "Coupé en deux"
+      "flat": "Coupé en deux",
+      "slider": "Déplacez la ligne de taille de la silhouette de droite :",
+      "near": "Rapprochez-la de 1/3 ou 2/3"
     },
     "necklines": {
       "caption": "Huit décolletés et cols courants dans la mode bohème.",
@@ -823,7 +826,8 @@
       "princess": "Princesse",
       "matinee": "Matinée",
       "opera": "Opéra",
-      "rope": "Lariat"
+      "rope": "Lariat",
+      "pick": "Touchez une longueur pour l'enlever ou l'ajouter, et essayez de les superposer :"
     },
     "hair": {
       "caption": "Les quatre types de cheveux selon leur forme naturelle.",
@@ -875,7 +879,101 @@
       "bottoms": "Bas",
       "layers": "Couches",
       "shoes": "Chaussures",
-      "looks": "+30 looks"
+      "looks": "+30 looks",
+      "pick": "Changez le nombre de pièces de chaque type :",
+      "combos": "combinaisons",
+      "less": "Retirer",
+      "more": "Ajouter"
+    },
+    "drape": {
+      "caption": "Le test du foulard : le même visage avec une couleur chaude et une couleur froide.",
+      "try": "Essayez une couleur près du visage :",
+      "glow": "Elle vous illumine : teint unifié et regard lumineux.",
+      "dull": "Elle vous éteint : ombres, cernes et teint grisâtre.",
+      "glowShort": "Illumine !",
+      "dullShort": "Éteint",
+      "warm": "Chaudes",
+      "cool": "Froides",
+      "note": "Exemple avec une peau au sous-ton chaud.",
+      "colors": {
+        "terracotta": "Terracotta",
+        "mustard": "Moutarde",
+        "olive": "Vert olive",
+        "fuchsia": "Fuchsia",
+        "ice": "Bleu glacier",
+        "slate": "Gris ardoise"
+      }
+    },
+    "skinTones": {
+      "caption": "Profondeur et sous-ton sont indépendants : toute carnation peut être froide, neutre, chaude ou olive.",
+      "depth": [
+        "Très claire",
+        "Claire",
+        "Moyenne",
+        "Mate",
+        "Foncée"
+      ],
+      "cool": "Froid",
+      "neutral": "Neutre",
+      "warm": "Chaud",
+      "olive": "Olive"
+    },
+    "hemlines": {
+      "caption": "Où arrêter l'ourlet : aux points les plus fins de la jambe.",
+      "pick": "Choisissez une longueur :",
+      "narrow": "Points fins",
+      "mini": "Mini",
+      "knee": "Genou",
+      "midi": "Midi",
+      "ankle": "Cheville",
+      "maxi": "Maxi",
+      "tips": {
+        "mini": "Mini : s'arrête au-dessus du genou, là où la cuisse s'affine ; allonge beaucoup la jambe.",
+        "knee": "Genou : juste sous la rotule ; flatte presque toutes les tailles.",
+        "midi": "Midi : au point le plus fin sous le mollet ; plateformes ou talons allongent encore.",
+        "ankle": "Cheville : dévoile la cheville, le point le plus fin ; idéal pour les petites en jupe longue.",
+        "maxi": "Maxi : jusqu'au sol ; si vous êtes petite, plutôt avec taille haute et plateformes."
+      }
+    },
+    "lookBuilder": {
+      "caption": "Un look bohème se construit par couches : base, superposition, ceinture, bijoux et accessoires.",
+      "steps": [
+        "Base : robe",
+        "Couche : kimono",
+        "Ceinture",
+        "Bijoux",
+        "Chapeau et sac"
+      ],
+      "hint": "Touchez chaque étape pour l'enlever ou la remettre.",
+      "replay": "Rejouer"
+    },
+    "fabrics": {
+      "caption": "Textures bohèmes : mélangez au moins deux types (mat, brillant et en relief).",
+      "crochet": "Crochet",
+      "linen": "Lin",
+      "suede": "Daim à franges",
+      "velvet": "Velours",
+      "silk": "Soie et mousseline",
+      "denim": "Denim",
+      "matte": "Mat",
+      "shine": "Brillant",
+      "relief": "En relief"
+    },
+    "belts": {
+      "caption": "La hauteur de la ceinture change les proportions du look.",
+      "high": "Taille haute",
+      "natural": "Taille naturelle",
+      "hip": "Sur les hanches",
+      "highTip": "Allonge les jambes",
+      "naturalTip": "Marque la taille",
+      "hipTip": "Allonge le buste",
+      "legend": "Longueur visuelle des jambes"
+    },
+    "makeupSeasons": {
+      "caption": "Blush, fards et lèvres qui flattent chaque saison de couleur.",
+      "lips": "Lèvres",
+      "blush": "Blush",
+      "eyes": "Fards"
     }
   }
 }

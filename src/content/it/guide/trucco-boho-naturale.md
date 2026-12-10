@@ -5,7 +5,7 @@ seoTitle: "Trucco boho naturale: guida per sottotono e pelle"
 description: "Come ottenere un trucco boho naturale, luminoso e sun-kissed in base a sottotono e stagione: bronzer, blush, ombretti terra, labbra e passaggi da seguire."
 date: 2026-12-09
 tags: [maquillaje, colorimetria]
-motif: sol
+motif: polvera
 keyword: "trucco boho"
 faq:
   - q: "Come si fa un trucco boho naturale?"
@@ -65,9 +65,13 @@ L'autunno è la stagione che si identifica di più con il boho, ma ognuna ha la 
 
 > **Consiglio:** bronzer e blush sono gli unici prodotti per i quali conviene azzeccare il sottotono. Se hai dei dubbi, scegline uno un po' più caldo della tua pelle: appare vivo, mentre il freddo su pelle calda spegne.
 
+{% diagram "makeup-seasons" %}
+
 ## Per tutte le pelli
 
 La stessa tecnica, adattata a ogni tono.
+
+{% diagram "skin-undertones" %}
 
 ### Pelli chiare
 

@@ -4,7 +4,7 @@ seoTitle: "Maquillaje boho natural: guía por subtono y piel"
 description: "Cómo lograr un maquillaje boho natural, luminoso y sun-kissed según tu subtono y estación: bronceador, colorete, sombras tierra, labios y paso a paso."
 date: 2026-12-09
 tags: [maquillaje, colorimetria]
-motif: sol
+motif: polvera
 keyword: "maquillaje boho"
 faq:
   - q: "¿Cómo se hace un maquillaje boho natural?"
@@ -64,9 +64,13 @@ El otoño es la estación que más se identifica con el boho, pero cada una tien
 
 > **Consejo:** el bronceador y el colorete son los únicos productos en los que conviene acertar con el subtono. Si dudas, elige uno un poco más cálido que tu piel: se ve vivo, mientras que el frío en piel cálida apaga.
 
+{% diagram "makeup-seasons" %}
+
 ## Para todas las pieles
 
 La misma técnica, adaptada a cada tono.
+
+{% diagram "skin-undertones" %}
 
 ### Pieles claras
 
