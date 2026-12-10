@@ -800,3 +800,18 @@ html, body { overflow-x: clip; }
 .hub-intro .guide-tools .tool-body strong { font-size: 1.15rem; }
 @media (max-width: 860px) { .guide-grid { grid-template-columns: 1fr; } }
 .ct .pg-tip { color: rgb(246 233 225 / .75); position: relative; }
+
+/* Láminas de varias figuras: rejilla que se recoloca en móvil */
+.dg-cells { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: .9rem .6rem; }
+.dg-cell { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; overflow-wrap: break-word; hyphens: auto; align-content: start; gap: .15rem; text-align: center; }
+.dg-cell svg { width: 100%; max-width: 150px; height: auto; overflow: visible; }
+.dg-cell-label { font: 700 .92rem/1.2 var(--body); color: var(--dg-ink); }
+.dg-cell-sub { font: italic .88rem/1.2 var(--body); color: #8a3328; }
+.dg-legend { position: relative; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; margin: 1rem 0 0; padding: 0; font-size: .9rem; color: var(--dg-ink); }
+.dg-legend li::before { content: ""; display: inline-block; width: 1.4rem; height: 3px; margin-right: .4rem; vertical-align: middle; border-radius: 2px; background: var(--c); }
+.dg-necklines .dg-cell svg { max-width: 170px; }
+@media (max-width: 640px) {
+  .dg-cells { grid-template-columns: repeat(var(--mcols), minmax(0, 1fr)); gap: 1.1rem .5rem; }
+  .dg-cell-label { font-size: .84rem; }
+  .dg-cell-sub { font-size: .8rem; }
+}
