@@ -1,0 +1,69 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('bodyshape') }}"
+pageId: bodyshape
+motif: maniqui
+pageClass: page-tool page-bodyshape
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.bodyshape.title }}"
+  heading: "{{ i18n[lang].tools.bodyshape.heading }}"
+  navLabel: "{{ i18n[lang].tools.bodyshape.heading }}"
+  eyebrow: "{{ i18n[lang].tools.bodyshape.eyebrow }}"
+  description: "{{ i18n[lang].tools.bodyshape.description }}"
+  lead: "{{ i18n[lang].tools.bodyshape.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set bs = t.tools.bodyshape -%}
+{%- set shapes = ["A", "V", "H", "X", "O"] -%}
+<div class="fs bs" data-bodyshape hidden data-invalid="{{ bs.invalid }}">
+  <form class="fs-form" novalidate>
+    <div class="fs-measure bs-measure" aria-hidden="true">
+      <svg viewBox="-70 30 140 150"><path d="{{ 'X' | bodyPath(0, 96) }}" fill="#E9BFAE" stroke="#6B2D52" stroke-width="1.5"/>
+        <g stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M-40 58 H40" stroke="#B5473A"/><path d="M-22 88 H22" stroke="#E3A23B"/><path d="M-40 114 H40" stroke="#3F8F8A"/></g>
+        <g font-size="11" font-weight="700" fill="#2B1E3F" text-anchor="start"><text x="46" y="62">1</text><text x="46" y="92">2</text><text x="46" y="118">3</text></g>
+        <path d="M0 146 V176 M-18 180 L0 170 L18 180" stroke="#8B5A2B" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <div class="fs-fields">
+      {%- for key in ["bust", "waist", "hips"] %}
+      <label class="fs-field"><span class="fs-num">{{ loop.index }}</span><span class="fs-label"><strong>{{ bs.fields[key].label }}</strong><small>{{ bs.fields[key].help }}</small></span>
+        <span class="fs-input"><input type="number" inputmode="decimal" min="50" max="200" step="0.5" name="bs-{{ key }}" required><span>{{ bs.unit }}</span></span></label>
+      {%- endfor %}
+      <p class="fs-error" role="alert" hidden></p>
+      <button class="btn btn-sun" type="submit">{{ bs.calculate }}</button>
+    </div>
+  </form>
+  <div class="fs-results" aria-live="polite">
+    {%- for k in shapes %}
+    {%- set sh = bs.shapes[k] %}
+    <section class="fs-result" data-shape="{{ k }}" hidden tabindex="-1" aria-labelledby="br-{{ k }}">
+      <svg class="fs-face bs-body" viewBox="-50 38 100 116" aria-hidden="true"><path d="{{ k | bodyPath(0, 96) }}"/></svg>
+      <div>
+        <p class="tag-hand">{{ bs.resultEyebrow }}</p>
+        <h2 id="br-{{ k }}">{{ sh.name }}</h2>
+        <p>{{ sh.summary }}</p>
+        <dl class="ct-facts">
+          <div><dt>{{ bs.recTops }}</dt><dd>{{ sh.tops }}</dd></div>
+          <div><dt>{{ bs.recBottoms }}</dt><dd>{{ sh.bottoms }}</dd></div>
+          <div><dt>{{ bs.recDresses }}</dt><dd>{{ sh.dresses }}</dd></div>
+          <div><dt>{{ bs.recLayers }}</dt><dd>{{ sh.layers }}</dd></div>
+          <div><dt>{{ bs.recAccessories }}</dt><dd>{{ sh.accessories }}</dd></div>
+        </dl>
+        <p class="ctas"><a class="btn btn-sun" href="{{ 'siluetas-tipos-de-cuerpo' | linkTo(lang) }}">{{ bs.readGuide }}</a> <a class="btn btn-ghost" href="{{ 'altura-y-proporciones' | linkTo(lang) }}">{{ bs.readMore }}</a></p>
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+  {% include "partials/saved-note.njk" %}
+  <p class="pg-tip">{{ bs.note }}</p>
+</div>
+<noscript><p>{{ bs.noscript }}</p></noscript>
+<div class="tool-static">
+  <h2>{{ bs.tryOthers }}</h2>
+  {{ "body-shapes" | diagram(undefined, lang) | safe }}
+  <div class="table-wrap"><table class="fs-table">
+    <thead><tr><th scope="col"></th><th scope="col">{{ bs.recTops }}</th><th scope="col">{{ bs.recBottoms }}</th><th scope="col">{{ bs.recDresses }}</th><th scope="col">{{ bs.recAccessories }}</th></tr></thead>
+    <tbody>{% for k in shapes %}{% set sh = bs.shapes[k] %}<tr><th scope="row">{{ sh.name }}</th><td>{{ sh.tops }}</td><td>{{ sh.bottoms }}</td><td>{{ sh.dresses }}</td><td>{{ sh.accessories }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>

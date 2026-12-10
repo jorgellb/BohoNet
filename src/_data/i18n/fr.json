@@ -677,6 +677,164 @@
         "Bordeaux",
         "Corail"
       ]
+    },
+    "bodyshape": {
+      "title": "Calculateur de silhouette : découvrez votre morphologie",
+      "heading": "Calculateur de silhouette",
+      "eyebrow": "Trois mesures, cinq silhouettes",
+      "description": "Saisissez votre tour de poitrine, de taille et de hanches pour savoir si votre silhouette est A, V, H, X ou O, et quelles pièces bohème accompagnent chacune.",
+      "intro": "Il vous faut un mètre ruban souple. Mesurez-vous debout, sur des vêtements fins ou en sous-vêtements, sans serrer le ruban, et en centimètres.",
+      "fields": {
+        "bust": {
+          "label": "Poitrine",
+          "help": "Tour mesuré au niveau de la partie la plus saillante de la poitrine."
+        },
+        "waist": {
+          "label": "Taille",
+          "help": "Tour mesuré à l'endroit le plus étroit du buste, généralement au-dessus du nombril."
+        },
+        "hips": {
+          "label": "Hanches",
+          "help": "Tour mesuré à l'endroit le plus large des hanches et des fesses."
+        }
+      },
+      "unit": "cm",
+      "calculate": "Calculer ma silhouette",
+      "resultEyebrow": "Votre silhouette est",
+      "tryOthers": "Les cinq silhouettes",
+      "recTops": "Hauts",
+      "recBottoms": "Bas",
+      "recDresses": "Robes",
+      "recLayers": "Couches et kimonos",
+      "recAccessories": "Ceinture et accessoires",
+      "readGuide": "Lire le guide des silhouettes",
+      "readMore": "Taille et proportions",
+      "invalid": "Vérifiez les mesures : il doit s'agir de nombres entre 50 et 200 cm.",
+      "note": "Une silhouette est une tendance, pas une étiquette : si vous êtes entre deux, gardez ce qui vous plaît le plus dans chacune.",
+      "noscript": "Le calculateur nécessite JavaScript. Vous trouverez ci-dessous les cinq silhouettes avec leurs recommandations.",
+      "shapes": {
+        "A": {
+          "name": "Triangle (A)",
+          "summary": "Les hanches sont plus larges que la poitrine. Attirer le regard vers les épaules et le décolleté et laisser le bas fluide fonctionne bien.",
+          "tops": "Blouses paysannes, encolure bateau ou épaules dénudées, broderies en haut",
+          "bottoms": "Jupes midi trapèze et palazzos fluides dans des tons unis",
+          "dresses": "Robes à buste brodé et jupe qui tombe librement",
+          "layers": "Kimonos courts aux hanches, ou longs et ouverts",
+          "accessories": "Colliers voyants, grandes boucles d'oreilles, ceinture à la taille naturelle"
+        },
+        "V": {
+          "name": "Triangle inversé (V)",
+          "summary": "Épaules ou poitrine plus larges que les hanches. Vous pouvez donner du volume en bas et adoucir la ligne des épaules.",
+          "tops": "Décolleté en V ou halter, tissus fluides et unis en haut",
+          "bottoms": "Jupes évasées, imprimés et franges en bas, palazzos",
+          "dresses": "Robes à jupe ample ou à étages",
+          "layers": "Kimonos longs et ouverts qui dessinent une ligne verticale",
+          "accessories": "Ceinture sur les hanches, sac à franges à cette hauteur, sautoirs"
+        },
+        "H": {
+          "name": "Rectangle (H)",
+          "summary": "Poitrine, taille et hanches proches. Vous pouvez créer des courbes avec des couches et des ceintures, ou affirmer votre ligne droite.",
+          "tops": "Blouses froncées, crochet texturé, cols à volant",
+          "bottoms": "Jupes à étages, pantalons taille haute à pinces",
+          "dresses": "Robes chemises ceinturées et robes à volants",
+          "layers": "Gilets à franges et kimonos ceinturés",
+          "accessories": "Larges ceintures en cuir et colliers superposés"
+        },
+        "X": {
+          "name": "Sablier (X)",
+          "summary": "Poitrine et hanches proches, avec une taille marquée. Les pièces qui suivent votre ligne et marquent la taille vous vont bien.",
+          "tops": "Blouses portefeuille ou nouées, décolleté cœur ou carré",
+          "bottoms": "Jupes midi taille haute, pantalons évasés",
+          "dresses": "Robes portefeuille ou froncées à la taille",
+          "layers": "Kimonos ceinturés, vestes arrêtées à la taille",
+          "accessories": "Ceinture à la taille naturelle, colliers à hauteur du décolleté"
+        },
+        "O": {
+          "name": "Ovale (O)",
+          "summary": "Le volume se concentre sur la zone centrale. Les lignes verticales, les décolletés ouverts et les tissus fluides fonctionnent bien.",
+          "tops": "Décolleté en V, tuniques fluides, blouses coupe empire",
+          "bottoms": "Pantalons droits ou palazzo, jupes longues fluides",
+          "dresses": "Robes empire et robes longues fluides",
+          "layers": "Kimonos longs et ouverts, longs gilets",
+          "accessories": "Sautoirs en V, boucles d'oreilles vedettes, ceinture sous la poitrine si vous en avez envie"
+        }
+      }
+    },
+    "contrast": {
+      "title": "Calculateur de contraste : peau, cheveux et yeux",
+      "heading": "Calculateur de contraste",
+      "eyebrow": "Peau, cheveux et yeux",
+      "description": "Indiquez la teinte de votre peau, de vos cheveux et de vos yeux pour savoir si votre contraste est faible, moyen ou fort, et l'appliquer à vos looks bohème.",
+      "intro": "Regardez-vous à la lumière naturelle et sans maquillage. Choisissez la teinte la plus proche de votre peau, de vos cheveux tels que vous les portez aujourd'hui et de vos yeux.",
+      "skinLabel": "Votre peau",
+      "hairLabel": "Vos cheveux",
+      "eyesLabel": "Vos yeux",
+      "skins": [
+        "Très claire",
+        "Claire",
+        "Moyenne",
+        "Mate",
+        "Foncée",
+        "Profonde"
+      ],
+      "hairs": [
+        "Blond platine",
+        "Blond",
+        "Châtain clair",
+        "Roux",
+        "Châtain",
+        "Châtain foncé",
+        "Noir",
+        "Blancs ou gris"
+      ],
+      "eyes": [
+        "Bleus",
+        "Verts",
+        "Noisette",
+        "Marron clair",
+        "Marron foncé",
+        "Gris"
+      ],
+      "calculate": "Voir mon contraste",
+      "pickAll": "Choisissez une teinte de peau, de cheveux et d'yeux.",
+      "resultEyebrow": "Votre contraste est",
+      "meterLow": "Faible",
+      "meterHigh": "Fort",
+      "tryOthers": "Les trois niveaux de contraste",
+      "recColors": "Associations de couleurs",
+      "recPrints": "Imprimés",
+      "recJewelry": "Bijoux",
+      "recMakeup": "Maquillage",
+      "readGuide": "Lire sur la colorimétrie et le contraste",
+      "readHair": "Couleur de cheveux selon votre colorimétrie",
+      "note": "Le contraste change avec une coloration ou avec les cheveux blancs : refaites le test quand vous changez de couleur de cheveux.",
+      "noscript": "Le calculateur nécessite JavaScript. Vous trouverez ci-dessous les trois niveaux de contraste avec leurs recommandations.",
+      "levels": {
+        "low": {
+          "name": "Faible",
+          "summary": "Peau, cheveux et yeux ont une clarté proche. Les associations douces, ton sur ton, vous mettent en valeur.",
+          "colors": "Monochromes et couleurs voisines ; contrastes doux comme le sable avec le terracotta clair",
+          "prints": "Imprimés estompés, petit paisley, tie-dye doux",
+          "jewelry": "Or mat, laiton brossé, pièces délicates",
+          "makeup": "Des tons proches de votre peau et des lèvres naturelles"
+        },
+        "medium": {
+          "name": "Moyen",
+          "summary": "Il y a une différence, mais sans extrêmes. Vous pouvez associer une couleur claire à une couleur moyenne sans perdre l'harmonie.",
+          "colors": "Un clair avec un moyen : écru et rouille, sauge et camel",
+          "prints": "Imprimés moyens, rayures façon couverture, motifs floraux",
+          "jewelry": "Mélange de métaux et de pierres en couches de longueur moyenne",
+          "makeup": "Une touche de définition sur les yeux ou les lèvres"
+        },
+        "high": {
+          "name": "Fort",
+          "summary": "La différence de clarté est importante, par exemple une peau claire et des cheveux très foncés. Les contrastes marqués et les couleurs intenses vous vont bien.",
+          "colors": "Clair avec foncé : blanc cassé et bordeaux, écru et noir",
+          "prints": "Grands imprimés nets, géométriques, ikat",
+          "jewelry": "Grandes pièces, argent poli ou or brillant, turquoise intense",
+          "makeup": "Lèvres ou yeux intenses"
+        }
+      }
     }
   },
   "diagrams": {
@@ -974,6 +1132,76 @@
       "lips": "Lèvres",
       "blush": "Blush",
       "eyes": "Fards"
+    },
+    "pin": "Enregistrer sur Pinterest",
+    "hairDye": {
+      "caption": "Les nuances de coloration qui vont souvent le mieux à chaque saison colorimétrique.",
+      "spring": "Blond miel, caramel, cuivré clair",
+      "summer": "Blond cendré, châtain froid, vison",
+      "autumn": "Cuivré, acajou, châtain chocolat",
+      "winter": "Noir bleuté, brun café, argent"
     }
+  },
+  "profile": {
+    "title": "Mon profil de style : tous vos résultats sur une fiche",
+    "heading": "Mon profil de style",
+    "eyebrow": "Votre fiche bohème",
+    "description": "Réunissez sur une fiche votre saison, votre morphologie du visage, votre silhouette et votre contraste, puis téléchargez votre palette bohème en fond d'écran.",
+    "intro": "Chaque outil du guide enregistre ici son résultat. Il reste dans votre navigateur : pas d'inscription, et rien n'est envoyé nulle part.",
+    "fields": {
+      "season": {
+        "label": "Saison colorimétrique",
+        "cta": "Faire le test de colorimétrie"
+      },
+      "face": {
+        "label": "Morphologie du visage",
+        "cta": "Utiliser le calculateur de visage"
+      },
+      "body": {
+        "label": "Silhouette",
+        "cta": "Utiliser le calculateur de silhouette"
+      },
+      "contrast": {
+        "label": "Contraste",
+        "cta": "Utiliser le calculateur de contraste"
+      }
+    },
+    "empty": "Vous n'avez encore fait aucun test. Commencez par celui de votre choix : c'est l'affaire d'une minute.",
+    "pending": "À faire",
+    "progress": "Tests réalisés : {n} sur 4",
+    "paletteTitle": "Votre palette",
+    "download": "Télécharger ma palette (fond d'écran)",
+    "share": "Partager",
+    "clear": "Effacer mon profil",
+    "cleared": "Profil effacé.",
+    "wallTitle": "Ma palette bohème",
+    "saved": "Enregistré dans votre profil de style.",
+    "view": "Voir mon profil",
+    "mine": "Vous",
+    "readFor": "Lectures pour vous",
+    "redo": "Refaire",
+    "privacy": "Les données sont enregistrées uniquement dans ce navigateur. Vous pouvez les effacer quand vous le souhaitez.",
+    "noscript": "Votre profil de style nécessite JavaScript. En attendant, vous pouvez utiliser les outils du guide."
+  },
+  "route": {
+    "title": "Votre parcours dans le guide",
+    "lead": "Sept étapes, dans l'ordre : chacune s'appuie sur la précédente. Les guides que vous avez déjà lus sont cochés.",
+    "stepOf": "Étape {n} sur {total}",
+    "start": "Commencez ici",
+    "pillar": "Le guide complet",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "read": "Guides lus : {n} sur {total}",
+    "done": "Lu",
+    "steps": [
+      "Votre sous-ton",
+      "Votre saison et votre contraste",
+      "Visage, silhouette et proportions",
+      "Votre palette bohème",
+      "Vos pièces maîtresses",
+      "Des accessoires bien choisis",
+      "Cheveux et maquillage"
+    ],
+    "extras": "Autres guides pour vous"
   }
 }

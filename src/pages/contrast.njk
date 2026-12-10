@@ -1,0 +1,79 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('contrast') }}"
+pageId: contrast
+motif: espejo
+pageClass: page-tool page-contrast
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.contrast.title }}"
+  heading: "{{ i18n[lang].tools.contrast.heading }}"
+  navLabel: "{{ i18n[lang].tools.contrast.heading }}"
+  eyebrow: "{{ i18n[lang].tools.contrast.eyebrow }}"
+  description: "{{ i18n[lang].tools.contrast.description }}"
+  lead: "{{ i18n[lang].tools.contrast.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set cs = t.tools.contrast -%}
+{#- Tonos de muestra y su claridad (L* aproximada); la puntuación es 0,7·|piel−pelo| + 0,3·|piel−ojos|. -#}
+{%- set groups = [
+  ["skin", cs.skinLabel, cs.skins, [["#F6E0D2", 91], ["#EBC6A8", 82], ["#C99A74", 67], ["#A8754F", 54], ["#7A4E33", 38], ["#4A2E1F", 22]]],
+  ["hair", cs.hairLabel, cs.hairs, [["#EFE3C2", 90], ["#D2AF6E", 73], ["#A57A4E", 55], ["#A8492A", 43], ["#6B4630", 33], ["#3E2A1E", 19], ["#1A1514", 7], ["#C9C6C2", 80]]],
+  ["eyes", cs.eyesLabel, cs.eyes, [["#5E86B5", 55], ["#5F8A4A", 53], ["#8A7A3E", 51], ["#8B5E3C", 44], ["#3E2618", 18], ["#8C979E", 62]]]
+] -%}
+<div class="fs cx" data-contrast hidden data-pick="{{ cs.pickAll }}">
+  <form class="cx-form" novalidate>
+    <div class="cx-preview" aria-hidden="true">
+      <svg viewBox="-60 -64 120 128"><path class="cx-hair" d="M-44 46 q-6 -96 44 -96 q50 0 44 96 q-10 -44 -12 -56 q-32 8 -64 0 q-2 12 -12 56z" fill="#6B4630"/>
+        <path class="cx-skin" d="{{ 'oval' | facePath(0, 0, 0.78) }}" fill="#C99A74"/>
+        <g class="cx-eyes" fill="#3E2618"><circle cx="-11" cy="-3" r="3.6"/><circle cx="11" cy="-3" r="3.6"/></g>
+        <path class="cx-brows" d="M-17 -12 q6 -4 12 0 M5 -12 q6 -4 12 0" stroke="#6B4630" stroke-width="2.2" fill="none"/><path d="M-6 20 q6 4 12 0" stroke="#B5473A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <div class="cx-fields">
+      {%- for g in groups %}
+      <fieldset class="cx-group">
+        <legend>{{ g[1] }}</legend>
+        <div class="cx-swatches">
+          {%- for sw in g[3] %}
+          <label class="cx-sw" style="--sw:{{ sw[0] }}"><input type="radio" name="cx-{{ g[0] }}" value="{{ sw[1] }}" data-hex="{{ sw[0] }}"><span class="cx-dot" aria-hidden="true"></span><span class="cx-name">{{ g[2][loop.index0] }}</span></label>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      {%- endfor %}
+      <p class="fs-error" role="alert" hidden></p>
+      <button class="btn btn-sun" type="submit">{{ cs.calculate }}</button>
+    </div>
+  </form>
+  <div class="fs-results" aria-live="polite">
+    {%- for k in ["low", "medium", "high"] %}
+    {%- set lv = cs.levels[k] %}
+    <section class="fs-result cx-result" data-level="{{ k }}" hidden tabindex="-1" aria-labelledby="cr-{{ k }}">
+      <div class="cx-meter" aria-hidden="true"><span class="cx-track"></span><span class="cx-mark"></span><span class="cx-ends"><span>{{ cs.meterLow }}</span><span>{{ cs.meterHigh }}</span></span></div>
+      <div>
+        <p class="tag-hand">{{ cs.resultEyebrow }}</p>
+        <h2 id="cr-{{ k }}">{{ lv.name }}</h2>
+        <p>{{ lv.summary }}</p>
+        <dl class="ct-facts">
+          <div><dt>{{ cs.recColors }}</dt><dd>{{ lv.colors }}</dd></div>
+          <div><dt>{{ cs.recPrints }}</dt><dd>{{ lv.prints }}</dd></div>
+          <div><dt>{{ cs.recJewelry }}</dt><dd>{{ lv.jewelry }}</dd></div>
+          <div><dt>{{ cs.recMakeup }}</dt><dd>{{ lv.makeup }}</dd></div>
+        </dl>
+        <p class="ctas"><a class="btn btn-sun" href="{{ 'colorimetria-estaciones' | linkTo(lang) }}">{{ cs.readGuide }}</a> <a class="btn btn-ghost" href="{{ 'tinte-pelo-colorimetria' | linkTo(lang) }}">{{ cs.readHair }}</a></p>
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+  {% include "partials/saved-note.njk" %}
+  <p class="pg-tip">{{ cs.note }}</p>
+</div>
+<noscript><p>{{ cs.noscript }}</p></noscript>
+<div class="tool-static">
+  <h2>{{ cs.tryOthers }}</h2>
+  {{ "contrast-scale" | diagram(undefined, lang) | safe }}
+  <div class="table-wrap"><table class="fs-table">
+    <thead><tr><th scope="col"></th><th scope="col">{{ cs.recColors }}</th><th scope="col">{{ cs.recPrints }}</th><th scope="col">{{ cs.recJewelry }}</th><th scope="col">{{ cs.recMakeup }}</th></tr></thead>
+    <tbody>{% for k in ["low", "medium", "high"] %}{% set lv = cs.levels[k] %}<tr><th scope="row">{{ lv.name }}</th><td>{{ lv.colors }}</td><td>{{ lv.prints }}</td><td>{{ lv.jewelry }}</td><td>{{ lv.makeup }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>

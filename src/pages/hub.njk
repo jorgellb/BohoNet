@@ -18,9 +18,33 @@ eleventyComputed:
 {%- if pageParam == "guide" %}
 <h2 class="guide-tools-h">{{ i18n[lang].categories.guide.toolsTitle }}</h2>
 <ul class="guide-tools">
-  {%- for tool in [["colortest", "abanico"], ["faceshape", "rostro"], ["colorwheel", "flor"]] %}
+  {%- for tool in [["colortest", "abanico"], ["contrast", "espejo"], ["faceshape", "rostro"], ["bodyshape", "maniqui"], ["colorwheel", "flor"]] %}
   <li><a class="tool-card" href="{{ lang | route(tool[0]) }}" data-tilt><span class="tool-art" style="{{ tool[1] | motifBg }}">{% motif tool[1] %}</span><span class="tool-body"><strong>{{ i18n[lang].tools[tool[0]].heading }}</strong><span>{{ i18n[lang].tools[tool[0]].eyebrow }}</span></span></a></li>
   {%- endfor %}
 </ul>
+<p class="profile-cta"><a class="btn btn-sun" href="{{ lang | route('profile') }}">{{ i18n[lang].profile.heading }} →</a> <span>{{ i18n[lang].profile.privacy }}</span></p>
+{%- set rt = i18n[lang].route %}
+<section class="route-map" id="recorrido" aria-labelledby="route-map-h">
+  <h2 id="route-map-h">{{ rt.title }}</h2>
+  <p>{{ rt.lead }}</p>
+  <p class="route-progress" data-route-progress data-tpl="{{ rt.read }}" hidden></p>
+  <p class="route-start"><a href="{{ guideRoute.pillar | linkTo(lang) }}" data-read-key="{{ guideRoute.pillar }}">{{ rt.start }}: {{ guideRoute.pillar | keyTitle(lang) }}</a></p>
+  <ol class="rm-steps">
+    {%- for st in guideRoute.steps %}
+    <li class="rm-step" data-step-keys="{{ st.keys | join(' ') }}">
+      <span class="rm-n" aria-hidden="true">{{ loop.index }}</span>
+      <div>
+        <h3>{{ rt.steps[loop.index0] }}</h3>
+        <ul>
+          {%- for k in st.keys %}<li><a href="{{ k | linkTo(lang) }}" data-read-key="{{ k }}">{{ k | keyTitle(lang) }}</a></li>{% endfor %}
+          {%- for tl in st.tools %}<li class="rm-tool"><a href="{{ lang | route(tl) }}">{{ i18n[lang].tools[tl].heading }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </li>
+    {%- endfor %}
+  </ol>
+  <h3 class="rm-extras-h">{{ rt.extras }}</h3>
+  <ul class="rm-extras">{% for k in guideRoute.extras %}<li><a href="{{ k | linkTo(lang) }}" data-read-key="{{ k }}">{{ k | keyTitle(lang) }}</a></li>{% endfor %}</ul>
+</section>
 {%- endif %}
 {%- if pageParam == "styles" %}<p><a class="btn btn-sun" href="{{ lang | route('quiz') }}">{{ i18n[lang].quiz.heading }}</a></p>{% endif %}

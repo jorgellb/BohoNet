@@ -48,6 +48,7 @@ eleventyComputed:
     {%- endfor %}
   </div>
   <div class="quiz-progress" aria-hidden="true"><span></span></div>
+  {% include "partials/saved-note.njk" %}
   <p class="pg-tip">{{ ct.note }}</p>
 </div>
 <noscript><p>{{ ct.noscript }} <a href="{{ 'colorimetria-estaciones' | linkTo(lang) }}">{{ ct.readGuide }}</a></p></noscript>

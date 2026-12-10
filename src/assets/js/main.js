@@ -8,6 +8,29 @@
   const fmt = (s, v) => String(s).replace(/\{(\w+)\}/g, (_, k) => (k in v ? v[k] : `{${k}}`));
   const norm = (s) => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
+  // 0. Perfil de estilo: los resultados de las herramientas se guardan solo en este navegador.
+  const store = (key) => ({
+    get() { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+    set(v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch {} },
+    clear() { try { localStorage.removeItem(key); } catch {} },
+  });
+  const profileStore = store("boho-profile");
+  const readStore = store("boho-read");
+  const getProfile = () => profileStore.get() || {};
+  const saveResult = (field, value) => {
+    profileStore.set({ ...getProfile(), [field]: value });
+    $$("[data-saved-note]").forEach((n) => (n.hidden = false));
+  };
+  // Muestra el resultado elegido de una lista de resultados y lo lleva a la vista.
+  const revealResult = (results, match) => {
+    results.forEach((r) => (r.hidden = !match(r)));
+    const el = results.find((r) => !r.hidden);
+    if (!el) return;
+    el.classList.remove("is-shown"); void el.offsetWidth; el.classList.add("is-shown");
+    el.focus({ preventScroll: true });
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  };
+
   // 1. Día / noche: "hora mágica". Botón de la cabecera y el sol del hero.
   const root = document.documentElement;
   const themeBtn = $(".theme-btn");
@@ -223,6 +246,73 @@
       });
     }
   });
+
+  // 5d. «Tú»: en las láminas se resalta lo que coincide con tu perfil de estilo.
+  const mine = getProfile();
+  const mineLabel = document.body.dataset.mineLabel || "★";
+  if (Object.keys(mine).length) {
+    $$("[data-mine]").forEach((el) => {
+      const [k, v] = el.dataset.mine.split(":");
+      if (mine[k] !== v) return;
+      el.classList.add("is-mine");
+      if (!(el instanceof SVGElement)) { el.dataset.mineLabel = mineLabel; return; }
+      const x = Number(el.dataset.mineX), y = Number(el.dataset.mineY);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "dg-mine-badge");
+      g.setAttribute("transform", `translate(${x} ${y})`);
+      g.innerHTML = '<rect x="-22" y="-11" width="44" height="22" rx="11"/><text y="4.5" text-anchor="middle" font-size="12" font-weight="700"></text>';
+      g.querySelector("text").textContent = mineLabel;
+      el.appendChild(g);
+    });
+    // La rueda de estaciones se abre en la tuya.
+    if (mine.season) $$('[data-dg="seasons-wheel"]').forEach((fig) => {
+      const chip = $(`.dg-chip[data-q="${mine.season}"]`, fig);
+      if (!chip) return;
+      chip.classList.add("is-mine");
+      chip.dataset.mineLabel = mineLabel;
+      chip.click();
+    });
+  }
+  // Franja «Mi perfil de estilo» en los artículos de la guía.
+  const strip = $("[data-profile-strip]");
+  if (strip) {
+    try {
+      const names = JSON.parse(strip.dataset.names);
+      const vals = ["season", "face", "body", "contrast"].map((k) => {
+        const n = mine[k] && names[k]?.[mine[k]];
+        return n && (k === "contrast" ? `${names.labels.contrast}: ${n}` : n);
+      }).filter(Boolean);
+      if (vals.length) { $(".mp-values", strip).textContent = vals.join(" · "); strip.hidden = false; }
+    } catch {}
+  }
+
+  // 5e. Recorrido por la guía: la guía cuenta como leída al llegar a su final.
+  const read = new Set(readStore.get() || []);
+  const markRead = () => {
+    $$("[data-read-key]").forEach((el) => el.classList.toggle("is-read", read.has(el.dataset.readKey)));
+    $$("[data-step-keys]").forEach((el) => el.classList.toggle("is-done", el.dataset.stepKeys.split(" ").every((k) => read.has(k))));
+    const rp = $("[data-route-progress]");
+    if (rp) {
+      const keys = [...new Set($$("[data-read-key]").map((el) => el.dataset.readKey))];
+      const n = keys.filter((k) => read.has(k)).length;
+      rp.textContent = fmt(rp.dataset.tpl, { n, total: keys.length });
+      rp.hidden = n === 0;
+    }
+  };
+  const routeBar = $("[data-route-key]");
+  const routeEnd = $(".route-next") || $(".faq");
+  if (routeBar && routeEnd && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      read.add(routeBar.dataset.routeKey);
+      readStore.set([...read]);
+      markRead();
+      io.disconnect();
+    });
+    io.observe(routeEnd);
+  }
+  markRead();
 
   // 6. Artículo: índice activo y pluma de progreso de lectura.
   const tocLinks = $$(".toc a[href^='#']");
@@ -448,6 +538,7 @@
       else season = L > 0 ? (contrast > 0 ? "spring" : "summer") : (contrast > 0 ? "winter" : "autumn");
       bar.style.width = "100%";
       show(results.find((r) => r.dataset.season === season));
+      saveResult("season", season);
     };
     $("[data-ct-start]", ct).addEventListener("click", () => { answers = []; step(0); });
     qs.forEach((q, i) => {
@@ -485,12 +576,150 @@
       if (Object.values(v).some((n) => !(n >= 5 && n <= 40))) { err.textContent = fs.dataset.invalid; err.hidden = false; return; }
       err.hidden = true;
       const shape = classify(v, form.elements["jaw-type"].value === "sharp");
-      results.forEach((r) => (r.hidden = r.dataset.shape !== shape));
-      const el = results.find((r) => !r.hidden);
-      el.classList.remove("is-shown"); void el.offsetWidth; el.classList.add("is-shown");
-      el.focus({ preventScroll: true });
-      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      revealResult(results, (r) => r.dataset.shape === shape);
+      saveResult("face", shape);
     });
+  }
+
+  // 12b. Calculadora de silueta: pecho, cintura y cadera respecto a su media.
+  const bsEl = $("[data-bodyshape]");
+  if (bsEl) {
+    bsEl.hidden = false;
+    const form = $("form", bsEl);
+    const err = $(".fs-error", bsEl);
+    const results = $$(".fs-result", bsEl);
+    const classify = (bust, waist, hips) => {
+      const avg = (bust + hips) / 2, diff = (hips - bust) / avg, wr = waist / avg;
+      if (wr >= 0.92) return "O";
+      if (diff > 0.05) return "A";
+      if (diff < -0.05) return "V";
+      if (wr <= 0.75) return "X";
+      return "H";
+    };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = ["bust", "waist", "hips"].map((k) => parseFloat(String(form.elements[`bs-${k}`].value).replace(",", ".")));
+      if (v.some((n) => !(n >= 50 && n <= 200))) { err.textContent = bsEl.dataset.invalid; err.hidden = false; return; }
+      err.hidden = true;
+      const shape = classify(...v);
+      revealResult(results, (r) => r.dataset.shape === shape);
+      saveResult("body", shape);
+    });
+  }
+
+  // 12c. Calculadora de contraste: diferencia de claridad entre piel, pelo y ojos.
+  const cxEl = $("[data-contrast]");
+  if (cxEl) {
+    cxEl.hidden = false;
+    const form = $("form", cxEl);
+    const err = $(".fs-error", cxEl);
+    const results = $$(".cx-result", cxEl);
+    const svg = $(".cx-preview svg", cxEl);
+    const paint = () => {
+      const pick = (g) => $(`input[name="cx-${g}"]:checked`, form);
+      const [s, h, e] = ["skin", "hair", "eyes"].map(pick);
+      if (s) $(".cx-skin", svg).setAttribute("fill", s.dataset.hex);
+      if (h) { $(".cx-hair", svg).setAttribute("fill", h.dataset.hex); $(".cx-brows", svg).setAttribute("stroke", h.dataset.hex); }
+      if (e) $(".cx-eyes", svg).setAttribute("fill", e.dataset.hex);
+      return [s, h, e];
+    };
+    form.addEventListener("change", paint);
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      const [s, h, e] = paint();
+      if (!s || !h || !e) { err.textContent = cxEl.dataset.pick; err.hidden = false; return; }
+      err.hidden = true;
+      const skin = Number(s.value);
+      const score = 0.7 * Math.abs(skin - Number(h.value)) + 0.3 * Math.abs(skin - Number(e.value));
+      const level = score < 25 ? "low" : score < 50 ? "medium" : "high";
+      results.forEach((r) => r.style.setProperty("--pos", `${Math.min(100, (score / 80) * 100).toFixed(0)}%`));
+      revealResult(results, (r) => r.dataset.level === level);
+      saveResult("contrast", level);
+    });
+  }
+
+  // 12d. Mi perfil de estilo: ficha con los resultados, paleta descargable y lecturas.
+  const pf = $("[data-profile]");
+  if (pf) {
+    pf.hidden = false;
+    const D = JSON.parse($("[data-pf-data]").textContent);
+    const names = JSON.parse(pf.dataset.names);
+    const FIELDS = ["season", "face", "body", "contrast"];
+    const nameOf = (p, k) => p[k] && names[k]?.[p[k]];
+    const render = () => {
+      const p = getProfile();
+      const done = FIELDS.filter((k) => nameOf(p, k));
+      $(".pf-progress", pf).textContent = fmt(pf.dataset.progress, { n: done.length });
+      $$("[data-dot]", pf).forEach((d) => d.classList.toggle("is-done", done.includes(d.dataset.dot)));
+      $(".pf-empty", pf).hidden = done.length > 0;
+      $$(".pf-card", pf).forEach((card) => {
+        const v = nameOf(p, card.dataset.field);
+        $(".pf-value", card).textContent = v || pf.dataset.pending;
+        card.classList.toggle("is-done", !!v);
+        const a = $(".pf-cta", card);
+        a.textContent = v ? a.dataset.redo : a.dataset.cta;
+      });
+      const pal = D.palettes[p.season];
+      $(".pf-palette", pf).hidden = !pal;
+      $(".pf-swatches", pf).innerHTML = (pal || []).map((h, i) => `<li style="--sw:${h};--i:${i}"><span class="sw"></span><code>${h}</code></li>`).join("");
+      const reads = [...new Map(done.flatMap((k) => D.reads[k] || []).map((r) => [r.url, r])).values()];
+      $(".pf-reads", pf).hidden = !reads.length;
+      $(".pf-read-list", pf).innerHTML = reads.map((r) => `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join("");
+    };
+    // Fondo de pantalla 1080×1920 con tu paleta (canvas → PNG).
+    const wallpaper = async () => {
+      const p = getProfile();
+      const pal = D.palettes[p.season];
+      if (!pal) return null;
+      try { await Promise.all(["84px Caprasimo", "96px Caveat", "30px 'Source Serif'"].map((f) => document.fonts.load(f))); } catch {}
+      const W = 1080, H = 1920, c = document.createElement("canvas");
+      c.width = W; c.height = H;
+      const x = c.getContext("2d");
+      const bg = x.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#2B1E3F"); bg.addColorStop(1, "#4a2350");
+      x.fillStyle = bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = "rgba(246,233,225,.5)";
+      [[120, 140, 3], [930, 220, 2.4], [80, 1700, 2.6], [1000, 1560, 3], [860, 90, 2]].forEach(([a, b, r]) => { x.beginPath(); x.arc(a, b, r, 0, Math.PI * 2); x.fill(); });
+      const arch = (inset) => { x.beginPath(); x.moveTo(120 - inset, 1680); x.lineTo(120 - inset, 720); x.arc(540, 720, 420 + inset, Math.PI, 0); x.lineTo(960 + inset, 1680); };
+      arch(0); x.fillStyle = "#F6E9E1"; x.fill();
+      arch(26); x.setLineDash([3, 18]); x.lineCap = "round"; x.lineWidth = 5; x.strokeStyle = "#E3A23B"; x.stroke(); x.setLineDash([]);
+      x.textAlign = "center"; x.fillStyle = "#2B1E3F";
+      x.font = "84px Caprasimo, serif"; x.fillText(D.wallTitle, 540, 560, 760);
+      x.fillStyle = "#6B2D52"; x.font = "600 96px Caveat, cursive"; x.fillText(names.season[p.season] || "", 540, 680, 760);
+      pal.forEach((h, i) => {
+        const col = i % 5, row = Math.floor(i / 5), px = 186 + col * 148, py = 760 + row * 330;
+        x.fillStyle = h; x.beginPath(); x.roundRect(px, py, 116, 290, 58); x.fill();
+        x.strokeStyle = "rgba(43,30,63,.15)"; x.lineWidth = 2; x.stroke();
+        x.fillStyle = "#2B1E3F"; x.font = "24px 'Source Serif', Georgia, serif"; x.fillText(h, px + 58, py + 318);
+      });
+      const lines = ["face", "body", "contrast"].map((k) => nameOf(p, k) && `${D.labels[k]}: ${nameOf(p, k)}`).filter(Boolean);
+      x.font = "34px 'Source Serif', Georgia, serif"; x.fillStyle = "#2B1E3F";
+      lines.forEach((l, i) => x.fillText(l, 540, 1500 + i * 50, 780));
+      x.fillStyle = "#E3A23B"; x.font = "46px Caprasimo, serif"; x.fillText(D.site, 540, 1800);
+      return new Promise((res) => c.toBlob(res, "image/png"));
+    };
+    const fileName = () => `boho-${getProfile().season || "palette"}.png`;
+    $("[data-pf-download]", pf).addEventListener("click", async () => {
+      const blob = await wallpaper();
+      if (!blob) return;
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = fileName();
+      document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    });
+    const shareBtn = $("[data-pf-share]", pf);
+    try { shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: [new File([""], "x.png", { type: "image/png" })] })); } catch { shareBtn.hidden = true; }
+    shareBtn.addEventListener("click", async () => {
+      const blob = await wallpaper();
+      if (!blob) return;
+      try { await navigator.share({ files: [new File([blob], fileName(), { type: "image/png" })], title: D.wallTitle }); } catch {}
+    });
+    $("[data-pf-clear]", pf).addEventListener("click", (e) => {
+      profileStore.clear();
+      render();
+      e.currentTarget.textContent = e.currentTarget.dataset.done;
+    });
+    render();
   }
 
   // 13. Combinador de colores: círculo cromático, armonías y vista previa de un look.

@@ -254,7 +254,7 @@ test("los scripts llevan huella de versión que coincide con su contenido", asyn
 
 test("guía de estilo: diagramas renderizados, accesibles y sin textos vacíos", () => {
   const guide = pages.filter((p) => /<figure class="dg /.test(p.html));
-  assert.ok(guide.length >= 15 * 6, `solo ${guide.length} páginas con diagramas`);
+  assert.ok(guide.length >= 19 * 6, `solo ${guide.length} páginas con diagramas`);
   for (const { rel, html } of pages) {
     assert.ok(!html.includes("{% diagram"), `${rel}: shortcode de diagrama sin procesar`);
     for (const [fig] of html.matchAll(/<figure class="dg [\s\S]*?<\/figure>/g)) {
@@ -269,9 +269,73 @@ test("guía de estilo: diagramas renderizados, accesibles y sin textos vacíos",
 });
 
 test("herramientas de la guía: existen en los 6 idiomas con su WebApplication", () => {
-  for (const marker of ["data-colortest", "data-faceshape", "data-colorwheel"]) {
+  for (const marker of ["data-colortest", "data-faceshape", "data-colorwheel", "data-bodyshape", "data-contrast"]) {
     const found = pages.filter((p) => p.html.includes(marker));
     assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort(), `${marker}: no está en todos los idiomas`);
     for (const { rel, html } of found) assert.ok(html.includes('"@type":"WebApplication"') || html.includes('"@type": "WebApplication"'), `${rel}: sin WebApplication`);
+  }
+});
+
+test("perfil de estilo: existe en los 6 idiomas y no se indexa", () => {
+  const found = pages.filter((p) => p.html.includes("data-profile>") || p.html.includes("data-profile "));
+  assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort(), "el perfil no está en todos los idiomas");
+  for (const { rel, html } of found) {
+    assert.match(html, /<meta name="robots" content="[^"]*noindex/, `${rel}: el perfil debería ser noindex`);
+    assert.match(html, /<script type="application\/json" data-pf-data>\{[\s\S]*?"palettes"/, `${rel}: faltan los datos del perfil`);
+  }
+});
+
+test("diccionarios: todos los idiomas tienen las mismas claves que el español", () => {
+  const I18N = new URL("../src/_data/i18n/", import.meta.url).pathname;
+  // Claves propias de un idioma (en alemán las estaciones conservan la mayúscula).
+  const OWN = { de: ["diagrams.seasonPalette.lowercase"] };
+  const shape = (o, p = "") => Object.entries(o).flatMap(([k, v]) =>
+    v && typeof v === "object" && !Array.isArray(v) ? shape(v, `${p}${k}.`) : [`${p}${k}${Array.isArray(v) ? `[${v.length}]` : ""}`]);
+  const es = shape(JSON.parse(readFileSync(join(I18N, "es.json"), "utf8")));
+  for (const l of LANGS.filter((x) => x !== "es")) {
+    const own = new Set(OWN[l] || []);
+    const keys = shape(JSON.parse(readFileSync(join(I18N, `${l}.json`), "utf8"))).filter((k) => !own.has(k));
+    const set = new Set(keys);
+    const missing = es.filter((k) => !set.has(k));
+    const extra = keys.filter((k) => !es.includes(k));
+    assert.deepEqual({ missing, extra }, { missing: [], extra: [] }, `${l}.json no coincide con es.json`);
+  }
+});
+
+const pngSize = (file) => { const b = readFileSync(file); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+
+test("Pinterest: cada lámina y cada artículo de la guía enlazan a una imagen 1000×1500 que existe", () => {
+  const seen = new Set();
+  let n = 0;
+  for (const { rel, html } of pages) {
+    for (const [, href] of html.matchAll(/<a class="(?:dg-pin|btn btn-line pin-btn)" href="([^"]+)"/g)) {
+      const url = new URL(decode(href));
+      assert.equal(url.origin + url.pathname, "https://www.pinterest.com/pin/create/button/", `${rel}: enlace de Pinterest mal formado`);
+      assert.equal(url.searchParams.get("url"), ORIGIN + rel, `${rel}: el pin no apunta a la propia página`);
+      assert.ok((url.searchParams.get("description") || "").length > 10, `${rel}: pin sin descripción`);
+      const media = url.searchParams.get("media");
+      assert.ok(media?.startsWith(`${ORIGIN}/pins/`), `${rel}: imagen del pin fuera de /pins/`);
+      const file = join(SITE, media.slice(ORIGIN.length));
+      assert.ok(existsSync(file), `${rel}: falta ${media}`);
+      if (!seen.has(file)) { seen.add(file); assert.deepEqual(pngSize(file), [1000, 1500], `${media}: tamaño incorrecto`); }
+      n++;
+    }
+  }
+  assert.ok(n >= 19 * 6 * 2, `solo ${n} enlaces de Pinterest`);
+});
+
+test("recorrido de la guía: cada artículo lleva su barra de pasos y el mapa de la portada los enlaza todos", () => {
+  for (const l of LANGS) {
+    const articles = pages.filter((p) => p.lang === l && p.html.includes('<nav class="route-bar'));
+    const hub = pages.find((p) => p.lang === l && p.html.includes('id="recorrido"'));
+    assert.ok(hub, `${l}: la portada de la guía no tiene el mapa del recorrido`);
+    const keys = new Set([...hub.html.matchAll(/data-read-key="([^"]+)"/g)].map((m) => m[1]));
+    assert.equal(articles.length, 19, `${l}: ${articles.length} artículos con barra de pasos`);
+    assert.equal(keys.size, articles.length, `${l}: el mapa enlaza ${keys.size} guías de ${articles.length}`);
+    for (const { rel, html } of articles) {
+      assert.equal((html.match(/<li[^>]*data-step-keys=/g) || []).length, 7, `${rel}: la barra no tiene 7 pasos`);
+      assert.ok((html.match(/aria-current="step"/g) || []).length <= 1, `${rel}: más de un paso actual`);
+      assert.match(html, /<nav class="route-next"/, `${rel}: falta anterior/siguiente`);
+    }
   }
 });

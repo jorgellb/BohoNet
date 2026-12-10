@@ -54,6 +54,7 @@ eleventyComputed:
     </section>
     {%- endfor %}
   </div>
+  {% include "partials/saved-note.njk" %}
   <p class="pg-tip">{{ fs.note }}</p>
 </div>
 <noscript><p>{{ fs.noscript }}</p></noscript>

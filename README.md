@@ -9,28 +9,35 @@ Portal multilingüe (es, en, fr, de, it, pt) de moda, hogar y estilos boho chic 
 | `npm run dev` | Servidor local con recarga en `http://localhost:8080` |
 | `npm run build` | Build de producción en `_site/` (HTML minificado, imágenes OG, iconos) |
 | `npm test` | Build + comprobaciones SEO automáticas (`tests/seo.test.js`) |
-| `npm run deploy` | Buil## Estructura
+| `npm run deploy` | Build y subida a Cloudflare Pages con Wrangler |
 
-- `src/content/<lang>/<fashion|home|styles>/*.md` — artículos. Cada traducción lleva `translationKey` (el slug español) y su propio slug localizado; el idioma, la sección y la URL salen de la ruta (`src/content/content.11tydata.js`).
+## Estructura
+
+- `src/content/<lang>/<fashion|home|styles|guide>/*.md` — artículos. Cada traducción lleva `translationKey` (el slug español) y su propio slug localizado; el idioma, la sección y la URL salen de la ruta (`src/content/content.11tydata.js`).
 - `lib/i18n.js` — idiomas, segmentos de URL por idioma (`/moda/`, `/en/fashion/`, `/fr/mode/`…) y `route()`.
-- `src/_data/i18n/<lang>.json` — todos los textos de la interfaz, títulos y descripciones de las páginas de sistema, test y paletas.
+- `src/_data/i18n/<lang>.json` — todos los textos de la interfaz, títulos y descripciones de las páginas de sistema, test y paletas. Todos los idiomas deben tener las mismas claves que `es.json` (lo comprueba `npm test`). En desarrollo, una clave que falte se rellena con el español para que el build no se pare; en producción no.
 - `src/_data/glossary/<lang>.json` — glosario (37 términos) por idioma.
 - `src/pages/` — páginas paginadas por idioma: portada, secciones, temas, glosario, test de estilo, generador de paletas, búsqueda, 404, feeds e índices de búsqueda.
 - `lib/motifs.js` — ilustraciones SVG animadas (pluma, atrapasueños, macramé, pampa, sol, luna, sillón, planta, alfombra, arco, sombrero, joyas, vestido, farol, concha, flor).
 - `lib/palettes.js` — colores del generador de paletas y orden de estilos del test.
 - `lib/diagrams.js` — láminas SVG de la Guía de estilo (estaciones de color, formas de cara, siluetas, escotes, collares, trenzas, círculo cromático…). Se insertan en Markdown con `{% diagram "nombre" %}` o `{% diagram "nombre", "arg" %}`; los textos salen de `diagrams` en `src/_data/i18n/<idioma>.json`. Algunas son interactivas (prueba del pañuelo, largos de falda, look por capas, estaciones, collares, regla de tercios, armario cápsula): sin JavaScript se ven estáticas y `main.js` (apartado 5c) activa sus mandos. Las animaciones en bucle se paran tras unas pocas repeticiones.
 - `lib/og.js` — imágenes Open Graph 1200×630 por página e idioma.
+- `lib/pins.js` — imágenes para Pinterest de 1000×1500: una por lámina (`/pins/<lang>/dg-<nombre>[-arg].png`, con el botón «Guardar en Pinterest» bajo cada lámina) y una por artículo de la guía (`/pins/<lang>/<slug>.png`). El texto se convierte en trazados con opentype.js (carácter a carácter, sin ligaduras) y se guardan en caché en `.cache/pins`.
+- `src/_data/guideRoute.js` — el recorrido de la guía en 7 pasos (artículos y herramientas de cada paso, más los artículos extra). Alimenta la barra «Paso X de 7» de cada artículo, los enlaces anterior/siguiente y el mapa de la portada de la guía.
 - `lib/schema.js` — grafo JSON-LD con `inLanguage` y `workTranslation` entre versiones.
-- `src/assets/js/theme.js` (día/noche sin parpadeo) y `main.js` (paralaje, test, paletas, filtro del glosario, buscador, progreso de lectura, menú móvil, test de colorimetría, calculadora de forma de cara y combinador de colores).
+- `src/assets/js/theme.js` (día/noche sin parpadeo) y `main.js` (paralaje, test, paletas, filtro del glosario, buscador, progreso de lectura, menú móvil, test de colorimetría, calculadoras de forma de cara, silueta y contraste, combinador de colores, perfil de estilo y recorrido).
+
+## Perfil de estilo
+
+Los resultados de las pruebas (estación de color, forma de cara, silueta y contraste) se guardan solo en el navegador, en `localStorage['boho-profile']`; las guías leídas, en `localStorage['boho-read']`. La página «Mi perfil de estilo» (`noindex`) los reúne, propone lecturas y genera un fondo de pantalla 1080×1920 con la paleta. En las láminas, los elementos con `data-mine="campo:valor"` se marcan con «Tú» cuando coinciden con el perfil.
 
 ## Añadir un artículo
 
 1. Crea `src/content/es/<sección>/mi-articulo.md` (sección: `fashion`, `home`, `styles` o `guide`) con el front matter de los existentes (`title`, `seoTitle`, `description`, `date`, `tags`, `motif`, `keyword`, `faq`).
 2. Crea sus traducciones en `src/content/<lang>/<sección>/<slug-localizado>.md` con `translationKey: mi-articulo`.
-3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `hub:guide`, `glossary`, `quiz`, `palette`, `colortest`, `faceshape`, `colorwheel`): la URL se resuelve en el idioma de cada página.
-4. `tags` deben existir en `topics.labels` de los diccionarios. Ejecuta `npm test`: comprueba hreflang recíproco, enlaces, longitudes, sitemap, feeds y redirecciones.
-
-s.js`. Ejecuta `npm test` antes de publicar.
+3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `hub:guide`, `glossary`, `quiz`, `palette`, `colortest`, `faceshape`, `bodyshape`, `contrast`, `colorwheel`, `profile`): la URL se resuelve en el idioma de cada página.
+4. `tags` deben existir en `topics.labels` de los diccionarios. Si es de la guía, añade su clave a un paso (o a `extras`) en `src/_data/guideRoute.js`.
+5. Ejecuta `npm test`: comprueba hreflang recíproco, enlaces, longitudes, sitemap, feeds, redirecciones, diccionarios, imágenes de Pinterest y recorrido de la guía.
 
 ## Cloudflare Pages
 

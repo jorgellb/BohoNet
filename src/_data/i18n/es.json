@@ -677,6 +677,164 @@
         "Burdeos",
         "Coral"
       ]
+    },
+    "bodyshape": {
+      "title": "Calculadora de silueta: descubre tu tipo de cuerpo",
+      "heading": "Calculadora de silueta",
+      "eyebrow": "Tres medidas, cinco siluetas",
+      "description": "Introduce tu contorno de pecho, cintura y cadera y descubre si tu silueta es A, V, H, X u O, con las prendas boho que mejor acompañan a cada una.",
+      "intro": "Necesitas una cinta métrica flexible. Mide de pie, sobre ropa fina o ropa interior, sin apretar la cinta y en centímetros.",
+      "fields": {
+        "bust": {
+          "label": "Pecho",
+          "help": "Contorno a la altura de la parte más prominente del pecho."
+        },
+        "waist": {
+          "label": "Cintura",
+          "help": "Contorno en la parte más estrecha del torso, normalmente sobre el ombligo."
+        },
+        "hips": {
+          "label": "Cadera",
+          "help": "Contorno en la parte más ancha de la cadera y los glúteos."
+        }
+      },
+      "unit": "cm",
+      "calculate": "Calcular mi silueta",
+      "resultEyebrow": "Tu silueta es",
+      "tryOthers": "Las cinco siluetas",
+      "recTops": "Partes de arriba",
+      "recBottoms": "Partes de abajo",
+      "recDresses": "Vestidos",
+      "recLayers": "Capas y kimonos",
+      "recAccessories": "Cinturón y complementos",
+      "readGuide": "Leer la guía de siluetas",
+      "readMore": "Altura y proporciones",
+      "invalid": "Revisa las medidas: deben ser números entre 50 y 200 cm.",
+      "note": "Una silueta es una tendencia, no una etiqueta: si estás entre dos, quédate con lo que más te guste de ambas.",
+      "noscript": "La calculadora necesita JavaScript. Debajo tienes las cinco siluetas con sus recomendaciones.",
+      "shapes": {
+        "A": {
+          "name": "Triángulo (A)",
+          "summary": "La cadera es más ancha que el pecho. Funciona llevar la mirada a hombros y escote y dejar que la parte de abajo fluya.",
+          "tops": "Blusas campesinas, escote barco u hombros al aire, bordados arriba",
+          "bottoms": "Faldas midi en A y palazzos fluidos en tonos lisos",
+          "dresses": "Vestidos con cuerpo bordado y falda que cae suelta",
+          "layers": "Kimonos cortos a la cadera o largos y abiertos",
+          "accessories": "Collares llamativos, pendientes grandes, cinturón en la cintura natural"
+        },
+        "V": {
+          "name": "Triángulo invertido (V)",
+          "summary": "Hombros o pecho más anchos que la cadera. Puedes dar volumen abajo y suavizar la línea de los hombros.",
+          "tops": "Escote en pico o halter, tejidos fluidos y lisos arriba",
+          "bottoms": "Faldas con vuelo, estampados y flecos abajo, palazzos",
+          "dresses": "Vestidos con falda amplia o escalonada",
+          "layers": "Kimonos largos y abiertos que dibujan una línea vertical",
+          "accessories": "Cinturón a la cadera, bolso con flecos a esa altura, collares largos"
+        },
+        "H": {
+          "name": "Rectángulo (H)",
+          "summary": "Pecho, cintura y cadera parecidos. Puedes crear curvas con capas y cinturones o lucir tu línea recta.",
+          "tops": "Blusas fruncidas, crochet con textura, cuellos con volante",
+          "bottoms": "Faldas escalonadas, pantalones de tiro alto con pinzas",
+          "dresses": "Vestidos camiseros con cinturón y vestidos de volantes",
+          "layers": "Chalecos de flecos y kimonos con cinturón",
+          "accessories": "Cinturones anchos de cuero y collares en capas"
+        },
+        "X": {
+          "name": "Reloj de arena (X)",
+          "summary": "Pecho y cadera parecidos, con la cintura marcada. Te van las prendas que siguen tu línea y marcan la cintura.",
+          "tops": "Blusas cruzadas o anudadas, escote corazón o cuadrado",
+          "bottoms": "Faldas midi de tiro alto, pantalones acampanados",
+          "dresses": "Vestidos cruzados o fruncidos en la cintura",
+          "layers": "Kimonos con cinturón, chaquetas a la cintura",
+          "accessories": "Cinturón en la cintura natural, collares a la altura del escote"
+        },
+        "O": {
+          "name": "Óvalo (O)",
+          "summary": "El volumen se concentra en la zona central. Funcionan las líneas verticales, los escotes abiertos y los tejidos que caen.",
+          "tops": "Escote en pico, túnicas fluidas, blusas de corte imperio",
+          "bottoms": "Pantalones rectos o palazzo, faldas largas con caída",
+          "dresses": "Vestidos imperio y maxivestidos fluidos",
+          "layers": "Kimonos largos y abiertos, chalecos largos",
+          "accessories": "Collares largos en V, pendientes protagonistas, cinturón bajo el pecho si te apetece"
+        }
+      }
+    },
+    "contrast": {
+      "title": "Calculadora de contraste: piel, pelo y ojos",
+      "heading": "Calculadora de contraste",
+      "eyebrow": "Piel, pelo y ojos",
+      "description": "Elige el tono de tu piel, de tu pelo y de tus ojos y descubre si tu contraste personal es bajo, medio o alto, y cómo aplicarlo a tus looks boho.",
+      "intro": "Mírate con luz natural y sin maquillaje. Elige el tono que más se acerque a tu piel, a tu pelo tal como lo llevas ahora y a tus ojos.",
+      "skinLabel": "Tu piel",
+      "hairLabel": "Tu pelo",
+      "eyesLabel": "Tus ojos",
+      "skins": [
+        "Muy clara",
+        "Clara",
+        "Media",
+        "Morena",
+        "Oscura",
+        "Profunda"
+      ],
+      "hairs": [
+        "Rubio platino",
+        "Rubio",
+        "Castaño claro",
+        "Pelirrojo",
+        "Castaño",
+        "Castaño oscuro",
+        "Negro",
+        "Canas"
+      ],
+      "eyes": [
+        "Azul",
+        "Verde",
+        "Avellana",
+        "Marrón claro",
+        "Marrón oscuro",
+        "Gris"
+      ],
+      "calculate": "Ver mi contraste",
+      "pickAll": "Elige un tono de piel, de pelo y de ojos.",
+      "resultEyebrow": "Tu contraste es",
+      "meterLow": "Bajo",
+      "meterHigh": "Alto",
+      "tryOthers": "Los tres niveles de contraste",
+      "recColors": "Combinaciones de color",
+      "recPrints": "Estampados",
+      "recJewelry": "Joyas",
+      "recMakeup": "Maquillaje",
+      "readGuide": "Leer sobre colorimetría y contraste",
+      "readHair": "Color de pelo según tu colorimetría",
+      "note": "El contraste cambia si te tiñes o con las canas: repite la prueba cuando cambies de color de pelo.",
+      "noscript": "La calculadora necesita JavaScript. Debajo tienes los tres niveles de contraste con sus recomendaciones.",
+      "levels": {
+        "low": {
+          "name": "Bajo",
+          "summary": "Piel, pelo y ojos tienen una claridad parecida. Te favorecen las combinaciones suaves, tono sobre tono.",
+          "colors": "Monocromos y colores vecinos; contrastes suaves como arena con terracota claro",
+          "prints": "Estampados difuminados, paisley pequeño, tie-dye suave",
+          "jewelry": "Oro mate, latón cepillado, piezas delicadas",
+          "makeup": "Tonos cercanos a tu piel y labios naturales"
+        },
+        "medium": {
+          "name": "Medio",
+          "summary": "Hay diferencia, pero sin extremos. Puedes combinar un color claro con uno medio sin perder armonía.",
+          "colors": "Un claro con un medio: crudo y óxido, salvia y camel",
+          "prints": "Estampados medianos, rayas de manta, florales",
+          "jewelry": "Mezcla de metales y piedras en capas medias",
+          "makeup": "Un punto de definición en ojos o en labios"
+        },
+        "high": {
+          "name": "Alto",
+          "summary": "Hay mucha diferencia de claridad, por ejemplo piel clara y pelo muy oscuro. Te sientan los contrastes marcados y los colores intensos.",
+          "colors": "Claro con oscuro: blanco roto y burdeos, crudo y negro",
+          "prints": "Estampados grandes y nítidos, geométricos, ikat",
+          "jewelry": "Piezas grandes, plata pulida u oro brillante, turquesa intensa",
+          "makeup": "Labios u ojos intensos"
+        }
+      }
     }
   },
   "diagrams": {
@@ -974,6 +1132,76 @@
       "lips": "Labios",
       "blush": "Colorete",
       "eyes": "Sombras"
+    },
+    "pin": "Guardar en Pinterest",
+    "hairDye": {
+      "caption": "Tonos de tinte que suelen favorecer a cada estación de color.",
+      "spring": "Rubio miel, caramelo, cobrizo claro",
+      "summer": "Rubio ceniza, castaño frío, visón",
+      "autumn": "Cobrizo, caoba, castaño chocolate",
+      "winter": "Negro azulado, café, plata"
     }
+  },
+  "profile": {
+    "title": "Mi perfil de estilo: tus resultados en una ficha",
+    "heading": "Mi perfil de estilo",
+    "eyebrow": "Tu ficha boho",
+    "description": "Reúne en una ficha tu estación de color, tu forma de cara, tu silueta y tu contraste, y descarga tu paleta boho como fondo de pantalla para el móvil.",
+    "intro": "Cada herramienta de la guía guarda aquí su resultado. Se queda en tu navegador: no hay registro y no se envía a ningún sitio.",
+    "fields": {
+      "season": {
+        "label": "Estación de color",
+        "cta": "Hacer el test de colorimetría"
+      },
+      "face": {
+        "label": "Forma de cara",
+        "cta": "Usar la calculadora de cara"
+      },
+      "body": {
+        "label": "Silueta",
+        "cta": "Usar la calculadora de silueta"
+      },
+      "contrast": {
+        "label": "Contraste",
+        "cta": "Usar la calculadora de contraste"
+      }
+    },
+    "empty": "Aún no has hecho ninguna prueba. Empieza por la que quieras: es cosa de un minuto.",
+    "pending": "Pendiente",
+    "progress": "{n} de 4 pruebas hechas",
+    "paletteTitle": "Tu paleta",
+    "download": "Descargar mi paleta (fondo de pantalla)",
+    "share": "Compartir",
+    "clear": "Borrar mi perfil",
+    "cleared": "Perfil borrado.",
+    "wallTitle": "Mi paleta boho",
+    "saved": "Guardado en tu perfil de estilo.",
+    "view": "Ver mi perfil",
+    "mine": "Tú",
+    "readFor": "Lecturas para ti",
+    "redo": "Repetir",
+    "privacy": "Los datos se guardan solo en este navegador. Puedes borrarlos cuando quieras.",
+    "noscript": "Tu perfil de estilo necesita JavaScript. Mientras tanto, puedes usar las herramientas de la guía."
+  },
+  "route": {
+    "title": "Tu recorrido por la guía",
+    "lead": "Siete pasos, en orden: cada uno se apoya en el anterior. Las guías que ya has leído quedan marcadas.",
+    "stepOf": "Paso {n} de {total}",
+    "start": "Empieza aquí",
+    "pillar": "La guía completa",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "read": "Has leído {n} de {total} guías",
+    "done": "Leída",
+    "steps": [
+      "Tu subtono",
+      "Tu estación y tu contraste",
+      "Tu cara, tu silueta y tus proporciones",
+      "Tu paleta boho",
+      "Tus prendas ancla",
+      "Complementos con criterio",
+      "Pelo y maquillaje"
+    ],
+    "extras": "Más guías para ti"
   }
 }

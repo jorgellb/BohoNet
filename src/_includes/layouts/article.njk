@@ -24,6 +24,25 @@ layout: base.njk
     <div class="article-art" style="{{ motif | motifBg }}" data-tilt>{% motif motif, "", t.article.illustration + ": " + title %}</div>
   </header>
 
+  {%- set ri = translationKey | routeInfo(lang) if category == "guide" else null %}
+  {%- if ri %}
+  {%- set rt = t.route %}
+  <nav class="route-bar wrap" aria-label="{{ rt.title }}" data-route-key="{{ translationKey }}">
+    <a class="rb-map" href="{{ lang | route('hub', 'guide') }}#recorrido">{{ rt.title }}</a>
+    <ol class="rb-steps">
+      {%- for s in guideRoute.steps %}
+      <li{% if loop.index == ri.step %} class="is-here"{% endif %} data-step-keys="{{ s.keys | join(' ') }}"><a href="{{ s.keys[0] | linkTo(lang) }}"{% if loop.index == ri.step %} aria-current="step"{% endif %}><span class="rb-n">{{ loop.index }}</span><span class="visually-hidden"> {{ rt.steps[loop.index0] }}</span></a></li>
+      {%- endfor %}
+    </ol>
+    <p class="rb-label">{% if ri.step %}<strong>{{ rt.stepOf | fmt({ n: ri.step, total: ri.total }) }}</strong> · {{ rt.steps[ri.step - 1] }}{% elif ri.pillar %}<strong>{{ rt.start }}</strong>{% else %}<a href="{{ guideRoute.pillar | linkTo(lang) }}">{{ rt.pillar }}</a>{% endif %}</p>
+  </nav>
+  {%- endif %}
+  {%- if category == "guide" %}
+  <aside class="my-profile wrap" data-profile-strip hidden aria-label="{{ t.profile.heading }}" data-names="{{ lang | profileNames | json }}">
+    <a href="{{ lang | route('profile') }}"><span class="mp-title">{{ t.profile.heading }}</span><span class="mp-values"></span><span class="mp-go">{{ t.profile.view }} →</span></a>
+  </aside>
+  {%- endif %}
+
   <div class="article-layout wrap">
     {%- if toc.length > 2 %}
     <aside class="toc" aria-labelledby="toc-title">
@@ -49,6 +68,23 @@ layout: base.njk
         </details>
         {%- endfor %}
       </section>
+      {%- endif %}
+      {%- if ri %}
+      <nav class="route-next" aria-label="{{ t.route.title }}">
+        {%- if ri.prev %}<a class="rn-prev" href="{{ ri.prev.url }}" rel="prev"><small>← {{ t.route.prev }}</small><span>{{ ri.prev.title }}</span></a>{% endif %}
+        {%- if ri.next %}<a class="rn-next" href="{{ ri.next.url }}" rel="next"><small>{{ t.route.next }} →</small><span>{{ ri.next.title }}</span></a>{% endif %}
+      </nav>
+      {%- endif %}
+      {%- if category == "guide" %}
+      {%- set pinUrl = "/pins/" + lang + "/" + page.fileSlug + ".png" %}
+      <aside class="pin-box">
+        <img src="{{ pinUrl }}" alt="{{ title }}" width="500" height="750" loading="lazy" decoding="async">
+        <div>
+          <p class="tag-hand">{{ t.diagrams.pin }}</p>
+          <p>{{ description }}</p>
+          <a class="btn btn-line pin-btn" href="{{ page.url | pinterestUrl(pinUrl, title) }}" target="_blank" rel="noopener">{{ t.diagrams.pin }}</a>
+        </div>
+      </aside>
       {%- endif %}
     </div>
   </div>

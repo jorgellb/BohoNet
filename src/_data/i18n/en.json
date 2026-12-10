@@ -677,6 +677,164 @@
         "Burgundy",
         "Coral"
       ]
+    },
+    "bodyshape": {
+      "title": "Body shape calculator: find out your body type",
+      "heading": "Body shape calculator",
+      "eyebrow": "Three measurements, five shapes",
+      "description": "Enter your bust, waist and hip measurements to find out if your body shape is A, V, H, X or O, and which boho pieces work best with each one.",
+      "intro": "You need a flexible tape measure. Measure standing up, over thin clothing or underwear, without pulling the tape tight, in centimeters (1 in = 2.54 cm).",
+      "fields": {
+        "bust": {
+          "label": "Bust",
+          "help": "Around the fullest part of your bust."
+        },
+        "waist": {
+          "label": "Waist",
+          "help": "Around the narrowest part of your torso, usually above the navel."
+        },
+        "hips": {
+          "label": "Hips",
+          "help": "Around the widest part of your hips and seat."
+        }
+      },
+      "unit": "cm",
+      "calculate": "Calculate my body shape",
+      "resultEyebrow": "Your body shape is",
+      "tryOthers": "The five body shapes",
+      "recTops": "Tops",
+      "recBottoms": "Bottoms",
+      "recDresses": "Dresses",
+      "recLayers": "Layers and kimonos",
+      "recAccessories": "Belts and accessories",
+      "readGuide": "Read the body shape guide",
+      "readMore": "Height and proportions",
+      "invalid": "Check your measurements: they must be numbers between 50 and 200 cm (about 20 to 79 in).",
+      "note": "A body shape is a tendency, not a label: if you are between two, keep what you like most from both.",
+      "noscript": "The calculator needs JavaScript. Below you will find all five body shapes with their recommendations.",
+      "shapes": {
+        "A": {
+          "name": "Triangle (A)",
+          "summary": "Your hips are wider than your bust. Drawing the eye to your shoulders and neckline and letting the lower half flow works well.",
+          "tops": "Peasant blouses, boat or off-the-shoulder necklines, embroidery on top",
+          "bottoms": "A-line midi skirts and flowing palazzo pants in solid colors",
+          "dresses": "Dresses with an embroidered bodice and a loose, flowing skirt",
+          "layers": "Short hip-length kimonos or long open ones",
+          "accessories": "Statement necklaces, large earrings, a belt at the natural waist"
+        },
+        "V": {
+          "name": "Inverted triangle (V)",
+          "summary": "Your shoulders or bust are wider than your hips. You can add volume below and soften the line of your shoulders.",
+          "tops": "V-neck or halter necklines, flowing plain fabrics on top",
+          "bottoms": "Flared skirts, prints and fringe below, palazzo pants",
+          "dresses": "Dresses with a full or tiered skirt",
+          "layers": "Long open kimonos that draw a vertical line",
+          "accessories": "A belt at the hips, a fringed bag at that height, long necklaces"
+        },
+        "H": {
+          "name": "Rectangle (H)",
+          "summary": "Your bust, waist and hips are similar. You can create curves with layers and belts or show off your straight line.",
+          "tops": "Gathered blouses, textured crochet, ruffled collars",
+          "bottoms": "Tiered skirts, high-rise pleated pants",
+          "dresses": "Belted shirtdresses and ruffled dresses",
+          "layers": "Fringed vests and belted kimonos",
+          "accessories": "Wide leather belts and layered necklaces"
+        },
+        "X": {
+          "name": "Hourglass (X)",
+          "summary": "Your bust and hips are similar, with a defined waist. Pieces that follow your lines and mark the waist work for you.",
+          "tops": "Wrap or tie-front blouses, sweetheart or square necklines",
+          "bottoms": "High-rise midi skirts, flared pants",
+          "dresses": "Wrap dresses or dresses gathered at the waist",
+          "layers": "Belted kimonos, waist-length jackets",
+          "accessories": "A belt at the natural waist, necklaces at neckline height"
+        },
+        "O": {
+          "name": "Oval (O)",
+          "summary": "Volume is concentrated around the midsection. Vertical lines, open necklines and fabrics with drape work well.",
+          "tops": "V-necks, flowing tunics, empire-waist blouses",
+          "bottoms": "Straight or palazzo pants, long skirts with drape",
+          "dresses": "Empire-waist dresses and flowing maxi dresses",
+          "layers": "Long open kimonos, long vests",
+          "accessories": "Long V-shaped necklaces, statement earrings, a belt under the bust if you like"
+        }
+      }
+    },
+    "contrast": {
+      "title": "Contrast calculator: your skin, hair and eyes",
+      "heading": "Contrast calculator",
+      "eyebrow": "Skin, hair and eyes",
+      "description": "Choose the shade of your skin, hair and eyes to find out whether your personal contrast is low, medium or high, and how to apply it to your boho looks.",
+      "intro": "Look at yourself in natural light, without makeup. Choose the shade closest to your skin, to your hair as you wear it now and to your eyes.",
+      "skinLabel": "Your skin",
+      "hairLabel": "Your hair",
+      "eyesLabel": "Your eyes",
+      "skins": [
+        "Very fair",
+        "Fair",
+        "Medium",
+        "Tan",
+        "Dark",
+        "Deep"
+      ],
+      "hairs": [
+        "Platinum blonde",
+        "Blonde",
+        "Light brown",
+        "Red",
+        "Brown",
+        "Dark brown",
+        "Black",
+        "Gray"
+      ],
+      "eyes": [
+        "Blue",
+        "Green",
+        "Hazel",
+        "Light brown",
+        "Dark brown",
+        "Gray"
+      ],
+      "calculate": "See my contrast",
+      "pickAll": "Choose a skin, hair and eye shade.",
+      "resultEyebrow": "Your contrast is",
+      "meterLow": "Low",
+      "meterHigh": "High",
+      "tryOthers": "The three contrast levels",
+      "recColors": "Color combinations",
+      "recPrints": "Prints",
+      "recJewelry": "Jewelry",
+      "recMakeup": "Makeup",
+      "readGuide": "Read about color analysis and contrast",
+      "readHair": "Hair color for your season",
+      "note": "Contrast changes when you dye your hair or go gray: repeat the test whenever your hair color changes.",
+      "noscript": "The calculator needs JavaScript. Below you will find the three contrast levels with their recommendations.",
+      "levels": {
+        "low": {
+          "name": "Low",
+          "summary": "Your skin, hair and eyes have a similar lightness. Soft, tone-on-tone combinations suit you.",
+          "colors": "Monochrome looks and neighboring colors; soft contrasts like sand with light terracotta",
+          "prints": "Blurred prints, small paisley, soft tie-dye",
+          "jewelry": "Matte gold, brushed brass, delicate pieces",
+          "makeup": "Shades close to your skin and natural lips"
+        },
+        "medium": {
+          "name": "Medium",
+          "summary": "There is a difference, but no extremes. You can pair a light color with a medium one without losing harmony.",
+          "colors": "One light, one medium: ecru and rust, sage and camel",
+          "prints": "Medium-size prints, blanket stripes, florals",
+          "jewelry": "Mixed metals and stones in mid-length layers",
+          "makeup": "A touch of definition on your eyes or lips"
+        },
+        "high": {
+          "name": "High",
+          "summary": "There is a big difference in lightness, for example light skin and very dark hair. Strong contrasts and intense colors suit you.",
+          "colors": "Light with dark: off-white and burgundy, ecru and black",
+          "prints": "Large, crisp prints, geometrics, ikat",
+          "jewelry": "Large pieces, polished silver or shiny gold, vivid turquoise",
+          "makeup": "Intense lips or eyes"
+        }
+      }
     }
   },
   "diagrams": {
@@ -974,6 +1132,76 @@
       "lips": "Lips",
       "blush": "Blush",
       "eyes": "Eyeshadow"
+    },
+    "pin": "Save to Pinterest",
+    "hairDye": {
+      "caption": "Dye shades that tend to suit each color season.",
+      "spring": "Honey blonde, caramel, light copper",
+      "summer": "Ash blonde, cool brown, mink",
+      "autumn": "Copper, mahogany, chocolate brown",
+      "winter": "Blue-black, espresso, silver"
     }
+  },
+  "profile": {
+    "title": "My style profile: all your results on one card",
+    "heading": "My style profile",
+    "eyebrow": "Your boho profile card",
+    "description": "Gather your color season, face shape, body shape and contrast on one card, and download your boho palette as a wallpaper for your phone.",
+    "intro": "Each tool in the guide saves its result here. It stays in your browser: there is no sign-up and nothing is sent anywhere.",
+    "fields": {
+      "season": {
+        "label": "Color season",
+        "cta": "Take the color analysis quiz"
+      },
+      "face": {
+        "label": "Face shape",
+        "cta": "Use the face shape calculator"
+      },
+      "body": {
+        "label": "Body shape",
+        "cta": "Use the body shape calculator"
+      },
+      "contrast": {
+        "label": "Contrast",
+        "cta": "Use the contrast calculator"
+      }
+    },
+    "empty": "You haven't taken any tests yet. Start with whichever you like: it only takes a minute.",
+    "pending": "Pending",
+    "progress": "{n} of 4 tests done",
+    "paletteTitle": "Your palette",
+    "download": "Download my palette (wallpaper)",
+    "share": "Share",
+    "clear": "Delete my profile",
+    "cleared": "Profile deleted.",
+    "wallTitle": "My boho palette",
+    "saved": "Saved to your style profile.",
+    "view": "View my profile",
+    "mine": "You",
+    "readFor": "Reading picked for you",
+    "redo": "Retake",
+    "privacy": "Your data is saved only in this browser. You can delete it whenever you like.",
+    "noscript": "Your style profile needs JavaScript. In the meantime, you can use the guide's tools."
+  },
+  "route": {
+    "title": "Your path through the guide",
+    "lead": "Seven steps, in order: each one builds on the one before. The guides you have already read are checked off.",
+    "stepOf": "Step {n} of {total}",
+    "start": "Start here",
+    "pillar": "The complete guide",
+    "prev": "Previous",
+    "next": "Next",
+    "read": "You have read {n} of {total} guides",
+    "done": "Read",
+    "steps": [
+      "Your undertone",
+      "Your season and contrast",
+      "Your face, body shape and proportions",
+      "Your boho palette",
+      "Your anchor pieces",
+      "Accessories with intention",
+      "Hair and makeup"
+    ],
+    "extras": "More guides for you"
   }
 }

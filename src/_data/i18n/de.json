@@ -677,6 +677,164 @@
         "Bordeaux",
         "Koralle"
       ]
+    },
+    "bodyshape": {
+      "title": "Figurtyp-Rechner: Finde deinen Figurtyp heraus",
+      "heading": "Figurtyp-Rechner",
+      "eyebrow": "Drei Maße, fünf Figurtypen",
+      "description": "Gib Brust-, Taillen- und Hüftumfang ein und finde heraus, ob dein Figurtyp A, V, H, X oder O ist, mit den Boho-Teilen, die am besten zu jedem passen.",
+      "intro": "Du brauchst ein flexibles Maßband. Miss im Stehen, über dünner Kleidung oder Unterwäsche, ohne das Band festzuziehen, und in Zentimetern.",
+      "fields": {
+        "bust": {
+          "label": "Brust",
+          "help": "Umfang an der vollsten Stelle der Brust."
+        },
+        "waist": {
+          "label": "Taille",
+          "help": "Umfang an der schmalsten Stelle des Oberkörpers, meist über dem Bauchnabel."
+        },
+        "hips": {
+          "label": "Hüfte",
+          "help": "Umfang an der breitesten Stelle von Hüfte und Po."
+        }
+      },
+      "unit": "cm",
+      "calculate": "Meinen Figurtyp berechnen",
+      "resultEyebrow": "Dein Figurtyp ist",
+      "tryOthers": "Die fünf Figurtypen",
+      "recTops": "Oberteile",
+      "recBottoms": "Hosen und Röcke",
+      "recDresses": "Kleider",
+      "recLayers": "Lagen und Kimonos",
+      "recAccessories": "Gürtel und Accessoires",
+      "readGuide": "Den Figurtyp-Ratgeber lesen",
+      "readMore": "Körpergröße und Proportionen",
+      "invalid": "Prüfe die Maße: Es müssen Zahlen zwischen 50 und 200 cm sein.",
+      "note": "Ein Figurtyp ist eine Tendenz, kein Etikett: Wenn du zwischen zwei liegst, behalte von beiden, was dir am besten gefällt.",
+      "noscript": "Der Rechner braucht JavaScript. Unten findest du die fünf Figurtypen mit ihren Empfehlungen.",
+      "shapes": {
+        "A": {
+          "name": "Dreieck (A)",
+          "summary": "Die Hüfte ist breiter als die Brust. Es funktioniert, den Blick auf Schultern und Ausschnitt zu lenken und den unteren Teil fließen zu lassen.",
+          "tops": "Carmenblusen, U-Boot-Ausschnitt oder freie Schultern, Stickereien oben",
+          "bottoms": "Midiröcke in A-Linie und fließende Palazzo-Hosen in Uni-Tönen",
+          "dresses": "Kleider mit besticktem Oberteil und locker fallendem Rock",
+          "layers": "Kurze Kimonos bis zur Hüfte oder lange, offene",
+          "accessories": "Auffällige Ketten, große Ohrringe, Gürtel an der natürlichen Taille"
+        },
+        "V": {
+          "name": "Umgekehrtes Dreieck (V)",
+          "summary": "Schultern oder Brust sind breiter als die Hüfte. Du kannst unten Volumen geben und die Schulterlinie weicher wirken lassen.",
+          "tops": "V-Ausschnitt oder Neckholder, fließende Uni-Stoffe oben",
+          "bottoms": "Ausgestellte Röcke, Muster und Fransen unten, Palazzo-Hosen",
+          "dresses": "Kleider mit weitem oder gestuftem Rock",
+          "layers": "Lange, offene Kimonos, die eine vertikale Linie zeichnen",
+          "accessories": "Gürtel auf der Hüfte, Fransentasche auf dieser Höhe, lange Ketten"
+        },
+        "H": {
+          "name": "Rechteck (H)",
+          "summary": "Brust, Taille und Hüfte sind ähnlich. Du kannst mit Lagen und Gürteln Kurven schaffen oder deine gerade Linie zeigen.",
+          "tops": "Geraffte Blusen, Häkelstücke mit Struktur, Kragen mit Volant",
+          "bottoms": "Stufenröcke, Bundfaltenhosen mit hoher Taille",
+          "dresses": "Hemdblusenkleider mit Gürtel und Volantkleider",
+          "layers": "Fransenwesten und Kimonos mit Gürtel",
+          "accessories": "Breite Ledergürtel und gelayerte Ketten"
+        },
+        "X": {
+          "name": "Sanduhr (X)",
+          "summary": "Brust und Hüfte sind ähnlich, die Taille ist betont. Dir stehen Teile, die deiner Linie folgen und die Taille betonen.",
+          "tops": "Wickel- oder Knotenblusen, Herz- oder eckiger Ausschnitt",
+          "bottoms": "Midiröcke mit hoher Taille, Schlaghosen",
+          "dresses": "Wickelkleider oder in der Taille geraffte Kleider",
+          "layers": "Kimonos mit Gürtel, taillenlange Jacken",
+          "accessories": "Gürtel an der natürlichen Taille, Ketten auf Höhe des Ausschnitts"
+        },
+        "O": {
+          "name": "Oval (O)",
+          "summary": "Das Volumen sitzt in der Körpermitte. Vertikale Linien, offene Ausschnitte und fallende Stoffe funktionieren gut.",
+          "tops": "V-Ausschnitt, fließende Tuniken, Blusen im Empire-Schnitt",
+          "bottoms": "Gerade Hosen oder Palazzo, lange Röcke mit Fall",
+          "dresses": "Empire-Kleider und fließende Maxikleider",
+          "layers": "Lange, offene Kimonos, lange Westen",
+          "accessories": "Lange Ketten in V-Form, auffällige Ohrringe, Gürtel unter der Brust, wenn du magst"
+        }
+      }
+    },
+    "contrast": {
+      "title": "Kontrast-Rechner: Haut, Haare und Augen",
+      "heading": "Kontrast-Rechner",
+      "eyebrow": "Haut, Haare und Augen",
+      "description": "Wähle den Ton von Haut, Haaren und Augen und finde heraus, ob dein persönlicher Kontrast niedrig, mittel oder hoch ist und wie du ihn für Boho-Looks nutzt.",
+      "intro": "Sieh dich bei Tageslicht und ungeschminkt an. Wähle den Ton, der deiner Haut, deinen Haaren so, wie du sie jetzt trägst, und deinen Augen am nächsten kommt.",
+      "skinLabel": "Deine Haut",
+      "hairLabel": "Deine Haare",
+      "eyesLabel": "Deine Augen",
+      "skins": [
+        "Sehr hell",
+        "Hell",
+        "Mittel",
+        "Mitteldunkel",
+        "Dunkel",
+        "Sehr dunkel"
+      ],
+      "hairs": [
+        "Platinblond",
+        "Blond",
+        "Hellbraun",
+        "Rot",
+        "Braun",
+        "Dunkelbraun",
+        "Schwarz",
+        "Grau"
+      ],
+      "eyes": [
+        "Blau",
+        "Grün",
+        "Haselnuss",
+        "Hellbraun",
+        "Dunkelbraun",
+        "Grau"
+      ],
+      "calculate": "Meinen Kontrast ansehen",
+      "pickAll": "Wähle einen Ton für Haut, Haare und Augen.",
+      "resultEyebrow": "Dein Kontrast ist",
+      "meterLow": "Niedrig",
+      "meterHigh": "Hoch",
+      "tryOthers": "Die drei Kontraststufen",
+      "recColors": "Farbkombinationen",
+      "recPrints": "Muster",
+      "recJewelry": "Schmuck",
+      "recMakeup": "Make-up",
+      "readGuide": "Mehr über Farbtyp und Kontrast lesen",
+      "readHair": "Haarfarbe nach deinem Farbtyp",
+      "note": "Der Kontrast ändert sich, wenn du dir die Haare färbst oder sie grau werden: Wiederhole den Test, wenn du deine Haarfarbe änderst.",
+      "noscript": "Der Rechner braucht JavaScript. Unten findest du die drei Kontraststufen mit ihren Empfehlungen.",
+      "levels": {
+        "low": {
+          "name": "Niedrig",
+          "summary": "Haut, Haare und Augen sind ähnlich hell. Dir stehen sanfte Kombinationen, Ton in Ton.",
+          "colors": "Monochrom und benachbarte Farben; sanfte Kontraste wie Sand mit hellem Terrakotta",
+          "prints": "Verwaschene Muster, kleines Paisley, sanftes Tie-Dye",
+          "jewelry": "Mattes Gold, gebürstetes Messing, zarte Stücke",
+          "makeup": "Töne nah an deiner Haut und natürliche Lippen"
+        },
+        "medium": {
+          "name": "Mittel",
+          "summary": "Es gibt einen Unterschied, aber ohne Extreme. Du kannst eine helle mit einer mittleren Farbe kombinieren, ohne an Harmonie zu verlieren.",
+          "colors": "Eine helle mit einer mittleren Farbe: Ecru und Rost, Salbei und Camel",
+          "prints": "Mittelgroße Muster, Streifen im Deckenstil, Blumenmuster",
+          "jewelry": "Mix aus Metallen und Steinen in mittleren Lagen",
+          "makeup": "Etwas Definition an Augen oder Lippen"
+        },
+        "high": {
+          "name": "Hoch",
+          "summary": "Der Helligkeitsunterschied ist groß, zum Beispiel helle Haut und sehr dunkle Haare. Dir stehen markante Kontraste und intensive Farben.",
+          "colors": "Hell mit Dunkel: gebrochenes Weiß und Bordeaux, Ecru und Schwarz",
+          "prints": "Große, klare Muster, Geometrisches, Ikat",
+          "jewelry": "Große Stücke, poliertes Silber oder glänzendes Gold, intensives Türkis",
+          "makeup": "Intensive Lippen oder Augen"
+        }
+      }
     }
   },
   "diagrams": {
@@ -975,6 +1133,76 @@
       "lips": "Lippen",
       "blush": "Rouge",
       "eyes": "Lidschatten"
+    },
+    "pin": "Auf Pinterest merken",
+    "hairDye": {
+      "caption": "Haarfarben, die den einzelnen Farbtypen meist gut stehen.",
+      "spring": "Honigblond, Karamell, helles Kupfer",
+      "summer": "Aschblond, kühles Braun, Nerz",
+      "autumn": "Kupfer, Mahagoni, Schokobraun",
+      "winter": "Blauschwarz, Kaffeebraun, Silber"
     }
+  },
+  "profile": {
+    "title": "Mein Stilprofil: deine Ergebnisse auf einen Blick",
+    "heading": "Mein Stilprofil",
+    "eyebrow": "Dein Boho-Steckbrief",
+    "description": "Bündle Farbtyp, Gesichtsform, Figurtyp und Kontrast in einer Übersicht und lade deine Boho-Palette als Hintergrundbild für dein Handy herunter.",
+    "intro": "Jedes Tool des Ratgebers speichert hier sein Ergebnis. Es bleibt in deinem Browser: Es gibt keine Registrierung, und nichts wird irgendwohin gesendet.",
+    "fields": {
+      "season": {
+        "label": "Farbtyp",
+        "cta": "Den Farbtyp-Test machen"
+      },
+      "face": {
+        "label": "Gesichtsform",
+        "cta": "Den Gesichtsform-Rechner nutzen"
+      },
+      "body": {
+        "label": "Figurtyp",
+        "cta": "Den Figurtyp-Rechner nutzen"
+      },
+      "contrast": {
+        "label": "Kontrast",
+        "cta": "Den Kontrast-Rechner nutzen"
+      }
+    },
+    "empty": "Du hast noch keinen Test gemacht. Fang mit einem beliebigen an: Es dauert nur eine Minute.",
+    "pending": "Offen",
+    "progress": "{n} von 4 Tests gemacht",
+    "paletteTitle": "Deine Palette",
+    "download": "Meine Palette herunterladen (Hintergrundbild)",
+    "share": "Teilen",
+    "clear": "Mein Profil löschen",
+    "cleared": "Profil gelöscht.",
+    "wallTitle": "Meine Boho-Palette",
+    "saved": "In deinem Stilprofil gespeichert.",
+    "view": "Mein Profil ansehen",
+    "mine": "Du",
+    "readFor": "Lesetipps für dich",
+    "redo": "Wiederholen",
+    "privacy": "Die Daten werden nur in diesem Browser gespeichert. Du kannst sie jederzeit löschen.",
+    "noscript": "Dein Stilprofil braucht JavaScript. In der Zwischenzeit kannst du die Tools des Ratgebers nutzen."
+  },
+  "route": {
+    "title": "Dein Weg durch den Ratgeber",
+    "lead": "Sieben Schritte in fester Reihenfolge: Jeder baut auf dem vorherigen auf. Ratgeber, die du schon gelesen hast, werden markiert.",
+    "stepOf": "Schritt {n} von {total}",
+    "start": "Hier beginnen",
+    "pillar": "Der komplette Ratgeber",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "read": "Du hast {n} von {total} Ratgebern gelesen",
+    "done": "Gelesen",
+    "steps": [
+      "Dein Unterton",
+      "Dein Farbtyp und dein Kontrast",
+      "Gesicht, Figur und Proportionen",
+      "Deine Boho-Palette",
+      "Deine Basisteile",
+      "Accessoires mit Bedacht",
+      "Haare und Make-up"
+    ],
+    "extras": "Weitere Ratgeber für dich"
   }
 }

@@ -677,6 +677,164 @@
         "Bordeaux",
         "Corallo"
       ]
+    },
+    "bodyshape": {
+      "title": "Calcolatore di silhouette: scopri la forma del tuo corpo",
+      "heading": "Calcolatore della silhouette",
+      "eyebrow": "Tre misure, cinque silhouette",
+      "description": "Inserisci le misure di seno, vita e fianchi e scopri se la tua silhouette è A, V, H, X od O, con i capi boho che accompagnano meglio ciascuna.",
+      "intro": "Ti serve un metro da sarta flessibile. Misura in piedi, sopra abiti leggeri o biancheria intima, senza stringere il metro e in centimetri.",
+      "fields": {
+        "bust": {
+          "label": "Seno",
+          "help": "Circonferenza all'altezza del punto più pieno del seno."
+        },
+        "waist": {
+          "label": "Vita",
+          "help": "Circonferenza nel punto più stretto del busto, di solito sopra l'ombelico."
+        },
+        "hips": {
+          "label": "Fianchi",
+          "help": "Circonferenza nel punto più largo di fianchi e glutei."
+        }
+      },
+      "unit": "cm",
+      "calculate": "Calcola la mia silhouette",
+      "resultEyebrow": "La tua silhouette è",
+      "tryOthers": "Le cinque silhouette",
+      "recTops": "Parte superiore",
+      "recBottoms": "Parte inferiore",
+      "recDresses": "Abiti",
+      "recLayers": "Strati e kimono",
+      "recAccessories": "Cintura e accessori",
+      "readGuide": "Leggi la guida alle silhouette",
+      "readMore": "Altezza e proporzioni",
+      "invalid": "Controlla le misure: devono essere numeri tra 50 e 200 cm.",
+      "note": "Una silhouette è una tendenza, non un'etichetta: se sei a metà tra due, tieni ciò che ti piace di più di entrambe.",
+      "noscript": "Il calcolatore ha bisogno di JavaScript. Qui sotto trovi le cinque silhouette con i relativi consigli.",
+      "shapes": {
+        "A": {
+          "name": "Triangolo (A)",
+          "summary": "I fianchi sono più larghi del seno. Funziona portare lo sguardo su spalle e scollatura e lasciare che la parte inferiore scenda morbida.",
+          "tops": "Bluse contadine, scollo a barca o spalle scoperte, ricami in alto",
+          "bottoms": "Gonne midi ad A e palazzo fluidi in tinta unita",
+          "dresses": "Abiti con corpino ricamato e gonna che cade libera",
+          "layers": "Kimono corti fino ai fianchi o lunghi e aperti",
+          "accessories": "Collane vistose, orecchini grandi, cintura in vita naturale"
+        },
+        "V": {
+          "name": "Triangolo inverso (V)",
+          "summary": "Spalle o seno più larghi dei fianchi. Puoi dare volume in basso e ammorbidire la linea delle spalle.",
+          "tops": "Scollo a V o all'americana, tessuti fluidi e in tinta unita in alto",
+          "bottoms": "Gonne ampie, stampe e frange in basso, pantaloni palazzo",
+          "dresses": "Abiti con gonna ampia o a balze",
+          "layers": "Kimono lunghi e aperti che disegnano una linea verticale",
+          "accessories": "Cintura sui fianchi, borsa con frange a quell'altezza, collane lunghe"
+        },
+        "H": {
+          "name": "Rettangolo (H)",
+          "summary": "Seno, vita e fianchi simili. Puoi creare curve con strati e cinture oppure mettere in risalto la tua linea dritta.",
+          "tops": "Bluse arricciate, uncinetto materico, colli con volant",
+          "bottoms": "Gonne a balze, pantaloni a vita alta con pinces",
+          "dresses": "Chemisier con cintura e abiti con volant",
+          "layers": "Gilet con frange e kimono con cintura",
+          "accessories": "Cinture larghe di cuoio e collane a strati"
+        },
+        "X": {
+          "name": "Clessidra (X)",
+          "summary": "Seno e fianchi simili, con la vita segnata. Ti stanno bene i capi che seguono la tua linea e segnano la vita.",
+          "tops": "Bluse a portafoglio o annodate, scollo a cuore o quadrato",
+          "bottoms": "Gonne midi a vita alta, pantaloni a zampa",
+          "dresses": "Abiti a portafoglio o arricciati in vita",
+          "layers": "Kimono con cintura, giacche corte in vita",
+          "accessories": "Cintura in vita naturale, collane all'altezza della scollatura"
+        },
+        "O": {
+          "name": "Ovale (O)",
+          "summary": "Il volume si concentra nella zona centrale. Funzionano le linee verticali, le scollature aperte e i tessuti che cadono morbidi.",
+          "tops": "Scollo a V, tuniche fluide, bluse taglio impero",
+          "bottoms": "Pantaloni dritti o palazzo, gonne lunghe morbide",
+          "dresses": "Abiti impero e maxi dress fluidi",
+          "layers": "Kimono lunghi e aperti, gilet lunghi",
+          "accessories": "Collane lunghe a V, orecchini protagonisti, cintura sotto il seno se ti va"
+        }
+      }
+    },
+    "contrast": {
+      "title": "Calcolatore del contrasto: pelle, capelli e occhi",
+      "heading": "Calcolatore del contrasto",
+      "eyebrow": "Pelle, capelli e occhi",
+      "description": "Scegli il tono della tua pelle, dei capelli e degli occhi e scopri se il tuo contrasto personale è basso, medio o alto, e come applicarlo ai look boho.",
+      "intro": "Guardati con luce naturale e senza trucco. Scegli il tono più vicino alla tua pelle, ai tuoi capelli così come li porti ora e ai tuoi occhi.",
+      "skinLabel": "La tua pelle",
+      "hairLabel": "I tuoi capelli",
+      "eyesLabel": "I tuoi occhi",
+      "skins": [
+        "Molto chiara",
+        "Chiara",
+        "Media",
+        "Ambrata",
+        "Scura",
+        "Molto scura"
+      ],
+      "hairs": [
+        "Biondo platino",
+        "Biondo",
+        "Castano chiaro",
+        "Rosso",
+        "Castano",
+        "Castano scuro",
+        "Nero",
+        "Bianchi o grigi"
+      ],
+      "eyes": [
+        "Azzurri",
+        "Verdi",
+        "Nocciola",
+        "Marrone chiaro",
+        "Marrone scuro",
+        "Grigi"
+      ],
+      "calculate": "Scopri il mio contrasto",
+      "pickAll": "Scegli un tono di pelle, di capelli e di occhi.",
+      "resultEyebrow": "Il tuo contrasto è",
+      "meterLow": "Basso",
+      "meterHigh": "Alto",
+      "tryOthers": "I tre livelli di contrasto",
+      "recColors": "Abbinamenti di colore",
+      "recPrints": "Fantasie",
+      "recJewelry": "Gioielli",
+      "recMakeup": "Trucco",
+      "readGuide": "Approfondisci armocromia e contrasto",
+      "readHair": "Colore dei capelli secondo la tua armocromia",
+      "note": "Il contrasto cambia se ti tingi i capelli o con i capelli bianchi: ripeti la prova quando cambi colore di capelli.",
+      "noscript": "Il calcolatore ha bisogno di JavaScript. Qui sotto trovi i tre livelli di contrasto con i relativi consigli.",
+      "levels": {
+        "low": {
+          "name": "Basso",
+          "summary": "Pelle, capelli e occhi hanno una chiarezza simile. Ti donano gli abbinamenti morbidi, tono su tono.",
+          "colors": "Monocromie e colori vicini; contrasti morbidi come sabbia con terracotta chiaro",
+          "prints": "Fantasie sfumate, paisley piccolo, tie-dye delicato",
+          "jewelry": "Oro opaco, ottone spazzolato, pezzi delicati",
+          "makeup": "Toni vicini alla tua pelle e labbra naturali"
+        },
+        "medium": {
+          "name": "Medio",
+          "summary": "C'è differenza, ma senza estremi. Puoi abbinare un colore chiaro a uno medio senza perdere armonia.",
+          "colors": "Un chiaro con un medio: écru e ruggine, salvia e cammello",
+          "prints": "Fantasie medie, righe da coperta, floreali",
+          "jewelry": "Mix di metalli e pietre a strati medi",
+          "makeup": "Un tocco di definizione su occhi o labbra"
+        },
+        "high": {
+          "name": "Alto",
+          "summary": "C'è molta differenza di chiarezza, per esempio pelle chiara e capelli molto scuri. Ti stanno bene i contrasti netti e i colori intensi.",
+          "colors": "Chiaro con scuro: bianco sporco e bordeaux, écru e nero",
+          "prints": "Fantasie grandi e nitide, geometriche, ikat",
+          "jewelry": "Pezzi grandi, argento lucido o oro brillante, turchese intenso",
+          "makeup": "Labbra o occhi intensi"
+        }
+      }
     }
   },
   "diagrams": {
@@ -974,6 +1132,76 @@
       "lips": "Labbra",
       "blush": "Blush",
       "eyes": "Ombretti"
+    },
+    "pin": "Salva su Pinterest",
+    "hairDye": {
+      "caption": "Tonalità di tinta che spesso donano a ogni stagione di colore.",
+      "spring": "Biondo miele, caramello, ramato chiaro",
+      "summer": "Biondo cenere, castano freddo, visone",
+      "autumn": "Ramato, mogano, castano cioccolato",
+      "winter": "Nero blu, caffè, argento"
     }
+  },
+  "profile": {
+    "title": "Il mio profilo di stile: i tuoi risultati in una scheda",
+    "heading": "Il mio profilo di stile",
+    "eyebrow": "La tua scheda boho",
+    "description": "Raccogli in una scheda la tua stagione di colore, la forma del viso, la silhouette e il contrasto, e scarica la tua palette boho come sfondo per il telefono.",
+    "intro": "Ogni strumento della guida salva qui il suo risultato. Resta nel tuo browser: nessuna registrazione e nessun invio altrove.",
+    "fields": {
+      "season": {
+        "label": "Stagione di colore",
+        "cta": "Fai il test di armocromia"
+      },
+      "face": {
+        "label": "Forma del viso",
+        "cta": "Usa il calcolatore del viso"
+      },
+      "body": {
+        "label": "Silhouette",
+        "cta": "Usa il calcolatore della silhouette"
+      },
+      "contrast": {
+        "label": "Contrasto",
+        "cta": "Usa il calcolatore del contrasto"
+      }
+    },
+    "empty": "Non hai ancora fatto nessuna prova. Comincia da quella che vuoi: ci vuole un minuto.",
+    "pending": "Da fare",
+    "progress": "{n} prove su 4 completate",
+    "paletteTitle": "La tua palette",
+    "download": "Scarica la mia palette (sfondo)",
+    "share": "Condividi",
+    "clear": "Cancella il mio profilo",
+    "cleared": "Profilo cancellato.",
+    "wallTitle": "La mia palette boho",
+    "saved": "Salvato nel tuo profilo di stile.",
+    "view": "Vedi il mio profilo",
+    "mine": "Tu",
+    "readFor": "Letture per te",
+    "redo": "Ripeti",
+    "privacy": "I dati restano solo in questo browser. Puoi cancellarli quando vuoi.",
+    "noscript": "Il tuo profilo di stile ha bisogno di JavaScript. Nel frattempo puoi usare gli strumenti della guida."
+  },
+  "route": {
+    "title": "Il tuo percorso nella guida",
+    "lead": "Sette passi, in ordine: ognuno si basa sul precedente. Le guide che hai già letto restano segnate.",
+    "stepOf": "Passo {n} di {total}",
+    "start": "Comincia da qui",
+    "pillar": "La guida completa",
+    "prev": "Precedente",
+    "next": "Successivo",
+    "read": "Guide lette: {n} su {total}",
+    "done": "Letta",
+    "steps": [
+      "Il tuo sottotono",
+      "La tua stagione e il tuo contrasto",
+      "Viso, silhouette e proporzioni",
+      "La tua palette boho",
+      "I tuoi capi chiave",
+      "Accessori con criterio",
+      "Capelli e trucco"
+    ],
+    "extras": "Altre guide per te"
   }
 }

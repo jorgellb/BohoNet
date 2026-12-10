@@ -8,10 +8,12 @@ import { minify as minifyHtml } from "html-minifier-terser";
 import { transform as transformCss } from "lightningcss";
 import { motifSvg, motifBackground, feather, pampasPlume, MOTIF_NAMES } from "./lib/motifs.js";
 import { renderOgImages, renderIcons } from "./lib/og.js";
+import { diagramPinSvg, articlePinSvg, renderPins } from "./lib/pins.js";
 import { schemaGraph } from "./lib/schema.js";
 import { LANGS, CATEGORIES, DEFAULT_LANG, X_DEFAULT_LANG, HREFLANG, route, langFromInput, langFromUrl, fmt, setTopicSlugs } from "./lib/i18n.js";
 import { PALETTES, QUIZ_STYLES } from "./lib/palettes.js";
-import { diagram, DIAGRAM_NAMES, SEASON_COLORS, WHEEL, HARMONIES, FACE, facePath } from "./lib/diagrams.js";
+import guideRoute from "./src/_data/guideRoute.js";
+import { diagram, DIAGRAM_NAMES, SEASON_COLORS, WHEEL, HARMONIES, FACE, facePath, BODY, bodyPath } from "./lib/diagrams.js";
 import site from "./src/_data/site.js";
 
 const require = createRequire(import.meta.url);
@@ -26,9 +28,19 @@ const fonts = {
 };
 
 // Diccionarios de interfaz (src/_data/i18n/<lang>.json); si falta uno se usa el español.
+// En desarrollo, las claves que aún falten en un idioma se rellenan con las del español para poder
+// compilar mientras se traduce; en producción no (y un test exige las mismas claves en los 6 idiomas).
+const fillMissing = (dst, src) => {
+  for (const [k, v] of Object.entries(src)) {
+    if (!(k in dst)) dst[k] = v;
+    else if (v && typeof v === "object" && !Array.isArray(v) && dst[k] && typeof dst[k] === "object") fillMissing(dst[k], v);
+  }
+  return dst;
+};
 const dict = (lang) => {
   const file = `src/_data/i18n/${lang}.json`;
-  return JSON.parse(readFileSync(existsSync(file) ? file : `src/_data/i18n/${DEFAULT_LANG}.json`, "utf8"));
+  const d = JSON.parse(readFileSync(existsSync(file) ? file : `src/_data/i18n/${DEFAULT_LANG}.json`, "utf8"));
+  return process.env.ELEVENTY_ENV === "production" || lang === DEFAULT_LANG ? d : fillMissing(d, JSON.parse(readFileSync(`src/_data/i18n/${DEFAULT_LANG}.json`, "utf8")));
 };
 
 const ogSlug = (url) => (url === "/" ? "home" : url.replace(/^\/|\/$/g, "").replace(/\//g, "-"));
@@ -38,10 +50,15 @@ const byDateDesc = (a, b) => b.date - a.date || a.url.localeCompare(b.url);
 let TMAP = {}; // translationKey -> { lang: { url, title } }
 let TOPICS = new Set(); // "lang:slug" de las páginas de tema existentes
 let ogCards = [];
+let pinDiagrams = new Map(); // "lang/dg-nombre[-arg]" -> { lang, name, arg }
+let pinArticles = []; // artículos de la guía (un pin vertical cada uno)
+
+const pinterestUrl = (pageUrl, media, text) =>
+  `https://www.pinterest.com/pin/create/button/?url=${encodeURIComponent(new URL(pageUrl, site.url).href)}&media=${encodeURIComponent(new URL(media, site.url).href)}&description=${encodeURIComponent(text)}`;
 
 function resolveKey(key, lang) {
   if (key.startsWith("hub:")) return route("hub", lang, key.slice(4));
-  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel"].includes(key)) return route(key, lang);
+  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel", "bodyshape", "contrast", "profile"].includes(key)) return route(key, lang);
   const entry = TMAP[key];
   if (!entry) throw new Error(`[boho] {% link "${key}" %}: no existe ningún artículo con esa clave`);
   return (entry[lang] || entry[DEFAULT_LANG]).url;
@@ -118,6 +135,7 @@ export default function (eleventyConfig) {
       if (TMAP[key][item.data.lang]) throw new Error(`[boho] clave duplicada ${key} en ${item.data.lang}`);
       TMAP[key][item.data.lang] = { url: item.url, title: item.data.title };
     }
+    pinArticles = all.filter((i) => i.data.category === "guide").map((i) => ({ lang: i.data.lang, slug: i.page.fileSlug, title: i.data.title, motif: i.data.motif }));
     return all;
   });
   eleventyConfig.addCollection("topicPages", (api) => {
@@ -160,6 +178,49 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("inLang", (items, lang) => (items || []).filter((i) => i.data.lang === lang));
   eleventyConfig.addFilter("inCategory", (items, cat) => (items || []).filter((i) => i.data.category === cat));
   eleventyConfig.addFilter("byKey", (items, key) => (items || []).find((i) => i.data.translationKey === key));
+  // Nombres de los resultados del perfil de estilo en un idioma (para pintarlos en el navegador).
+  eleventyConfig.addFilter("profileNames", (lang) => {
+    const d = dict(lang);
+    const pick = (obj, f) => Object.fromEntries(Object.entries(obj || {}).map(([k, v]) => [k, f(v)]));
+    return {
+      season: pick(d.tools.colortest.seasons, (v) => v.name),
+      face: pick(d.tools.faceshape.shapes, (v) => v.name),
+      body: pick(d.tools.bodyshape?.shapes, (v) => v.name),
+      contrast: pick(d.tools.contrast?.levels, (v) => v.name),
+      labels: pick(d.profile?.fields, (v) => v.label),
+    };
+  });
+  // Datos de la página «Mi perfil de estilo»: nombres, paletas y lecturas recomendadas por resultado.
+  const PROFILE_READS = {
+    season: ["colores-boho-colorimetria", "colorimetria-estaciones", "tinte-pelo-colorimetria", "maquillaje-boho-natural"],
+    face: ["complementos-forma-de-cara", "formas-de-cara", "peinados-boho-tipo-de-pelo"],
+    body: ["siluetas-tipos-de-cuerpo", "altura-y-proporciones", "escotes-y-cuellos"],
+    contrast: ["combinar-colores-ropa", "mezclar-estampados-texturas", "joyas-en-capas"],
+  };
+  eleventyConfig.addFilter("profileData", (lang) => {
+    const d = dict(lang);
+    const read = (k) => (TMAP[k] ? { url: resolveKey(k, lang), title: (TMAP[k][lang] || TMAP[k][DEFAULT_LANG]).title } : null);
+    return {
+      palettes: Object.fromEntries(Object.entries(SEASON_COLORS).map(([k, v]) => [k, v.wear])),
+      reads: Object.fromEntries(Object.entries(PROFILE_READS).map(([f, keys]) => [f, keys.map(read).filter(Boolean)])),
+      labels: Object.fromEntries(Object.entries(d.profile.fields).map(([k, v]) => [k, v.label])),
+      wallTitle: d.profile.wallTitle,
+      site: site.url.replace(/^https?:\/\//, ""),
+    };
+  });
+  // Enlace «Guardar en Pinterest» (sin script de terceros): página, imagen vertical y texto.
+  eleventyConfig.addFilter("pinterestUrl", (pageUrl, media, text) => pinterestUrl(pageUrl, media, text));
+  // Título de un artículo por su clave, en el idioma pedido (o en español si falta).
+  eleventyConfig.addFilter("keyTitle", (key, lang) => (TMAP[key]?.[lang] || TMAP[key]?.[DEFAULT_LANG])?.title || "");
+  // Posición de una guía en el recorrido: paso (1-7, 0 si no es de un paso) y guías anterior y siguiente.
+  eleventyConfig.addFilter("routeInfo", (key, lang) => {
+    const order = [guideRoute.pillar, ...guideRoute.steps.flatMap((s) => s.keys), ...guideRoute.extras].filter((k) => TMAP[k]);
+    const i = order.indexOf(key);
+    if (i < 0) return null;
+    const at = (k) => (k ? { key: k, url: resolveKey(k, lang), title: (TMAP[k][lang] || TMAP[k][DEFAULT_LANG]).title } : null);
+    const step = guideRoute.steps.findIndex((s) => s.keys.includes(key)) + 1;
+    return { step, total: guideRoute.steps.length, pillar: key === guideRoute.pillar, prev: at(order[i - 1]), next: at(order[i + 1]) };
+  });
   eleventyConfig.addFilter("findTopic", (pages, lang, slug) => (pages || []).find((p) => p.lang === lang && p.slug === slug) || { items: [] });
   eleventyConfig.addFilter("topicsFor", (pages, lang, cat) =>
     (pages || []).filter((p) => p.lang === lang && p.items.some((i) => i.data.category === cat)).map((p) => ({ ...p, items: p.items.filter((i) => i.data.category === cat) })).filter((p) => p.items.length > 1),
@@ -230,12 +291,23 @@ export default function (eleventyConfig) {
     return resolveKey(key, lang);
   });
   // Diagrama explicativo de la Guía de estilo, con los textos del idioma de la página.
+  // Cada lámina lleva su botón «Guardar en Pinterest» con una imagen vertical generada al compilar.
   eleventyConfig.addShortcode("diagram", function (name, arg) {
     const lang = this.page?.inputPath?.includes("/content/") ? langFromInput(this.page.inputPath) : langFromUrl(this.page?.url);
-    return `\n\n${diagram(name, arg, dict(lang).diagrams)}\n\n`;
+    const d = dict(lang);
+    const html = diagram(name, arg, d.diagrams);
+    const key = `${lang}/dg-${name}${arg ? `-${arg}` : ""}`;
+    pinDiagrams.set(key, { lang, name, arg });
+    const caption = (html.match(/<figcaption[^>]*>([\s\S]*?)<\/figcaption>/) || [])[1] || "";
+    const text = caption.replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+    const href = pinterestUrl(this.page.url, `/pins/${key}.png`, text);
+    const btn = `<a class="dg-pin" href="${href.replace(/&/g, "&amp;")}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6l-1 5 3 4H7l3-4zM12 12v9"/></svg>${d.diagrams.pin}</a>`;
+    const i = html.lastIndexOf("</figure>");
+    return `\n\n${html.slice(0, i)}${btn}</figure>\n\n`;
   });
   eleventyConfig.addGlobalData("diagramNames", DIAGRAM_NAMES);
   eleventyConfig.addFilter("diagram", (name, arg, lang) => diagram(name, arg, dict(lang).diagrams));
+  eleventyConfig.addFilter("bodyPath", (k, x = 0, y = 0) => bodyPath(BODY[k], x, y));
   eleventyConfig.addFilter("facePath", (shape, cx = 0, cy = 0, sc = 1) => facePath(FACE[shape], cx, cy, sc));
   eleventyConfig.addGlobalData("styleData", { seasons: SEASON_COLORS, wheel: WHEEL, harmonies: HARMONIES, faces: Object.fromEntries(Object.entries(FACE).map(([k, f]) => [k, facePath(f, 0, 0, 1)])) });
   let motifCounter = 0;
@@ -277,6 +349,16 @@ export default function (eleventyConfig) {
 
   // ---------- Imágenes OG e iconos tras el build ----------
   eleventyConfig.on("eleventy.after", async ({ dir }) => {
+    const host = site.url.replace(/^https?:\/\//, "");
+    const pins = [
+      ...[...pinDiagrams].map(([key, { lang, name, arg }]) => ({
+        file: `pins/${key}.png`,
+        svg: diagramPinSvg(diagram(name, arg, dict(lang).diagrams), { eyebrow: `${dict(lang).categories.guide.label} · Boho Chic`, site: host }),
+      })),
+      ...pinArticles.map((a) => ({ file: `pins/${a.lang}/${a.slug}.png`, svg: articlePinSvg({ title: a.title, eyebrow: dict(a.lang).categories.guide.label, motif: a.motif, site: host }, site.palette) })),
+    ];
+    const np = await renderPins(pins, dir.output);
+    console.log(`[boho] ${pins.length} imágenes para Pinterest (${np} nuevas renderizadas)`);
     const n = await renderOgImages(ogCards, site.palette, dir.output);
     await renderIcons(readFileSync("src/static/favicon.svg", "utf8"), dir.output);
     console.log(`[boho] ${ogCards.length} tarjetas OG (${n} nuevas renderizadas)`);

@@ -1,0 +1,52 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('profile') }}"
+pageId: profile
+motif: abanico
+pageClass: page-tool page-profile
+noindex: true
+eleventyComputed:
+  title: "{{ i18n[lang].profile.title }}"
+  heading: "{{ i18n[lang].profile.heading }}"
+  navLabel: "{{ i18n[lang].profile.heading }}"
+  eyebrow: "{{ i18n[lang].profile.eyebrow }}"
+  description: "{{ i18n[lang].profile.description }}"
+  lead: "{{ i18n[lang].profile.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set pf = t.profile -%}
+{%- set fields = [["season", "colortest", "abanico"], ["face", "faceshape", "rostro"], ["body", "bodyshape", "maniqui"], ["contrast", "contrast", "espejo"]] -%}
+<div class="pf" data-profile hidden data-progress="{{ pf.progress }}" data-pending="{{ pf.pending }}" data-names="{{ lang | profileNames | json }}">
+  <div class="pf-head">
+    <p class="pf-progress" aria-live="polite"></p>
+    <ol class="pf-dots" aria-hidden="true">{% for f in fields %}<li data-dot="{{ f[0] }}"></li>{% endfor %}</ol>
+  </div>
+  <p class="pf-empty" hidden>{{ pf.empty }}</p>
+  <ul class="pf-cards">
+    {%- for f in fields %}
+    <li class="pf-card" data-field="{{ f[0] }}">
+      <span class="pf-art" style="{{ f[2] | motifBg }}">{% motif f[2] %}</span>
+      <span class="pf-label">{{ pf.fields[f[0]].label }}</span>
+      <strong class="pf-value">{{ pf.pending }}</strong>
+      <a class="pf-cta" href="{{ lang | route(f[1]) }}" data-cta="{{ pf.fields[f[0]].cta }}" data-redo="{{ pf.redo }}">{{ pf.fields[f[0]].cta }}</a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <section class="pf-palette" hidden aria-labelledby="pf-pal">
+    <h2 id="pf-pal">{{ pf.paletteTitle }}</h2>
+    <ul class="pf-swatches"></ul>
+    <p class="ctas"><button type="button" class="btn btn-sun" data-pf-download>{{ pf.download }}</button> <button type="button" class="btn btn-line" data-pf-share hidden>{{ pf.share }}</button></p>
+  </section>
+  <section class="pf-reads" hidden aria-labelledby="pf-reads-h">
+    <h2 id="pf-reads-h">{{ pf.readFor }}</h2>
+    <ul class="pf-read-list"></ul>
+  </section>
+  <p class="pg-tip">{{ pf.privacy }}</p>
+  <p><button type="button" class="btn btn-line" data-pf-clear data-done="{{ pf.cleared }}">{{ pf.clear }}</button></p>
+</div>
+<script type="application/json" data-pf-data>{{ lang | profileData | json | safe }}</script>
+<noscript><p>{{ pf.noscript }}</p></noscript>
+<ul class="pf-tools tool-static">
+  {%- for f in fields %}<li><a href="{{ lang | route(f[1]) }}">{{ t.tools[f[1]].heading }}</a></li>{% endfor %}
+</ul>

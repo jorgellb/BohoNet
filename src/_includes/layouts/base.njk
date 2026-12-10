@@ -74,7 +74,7 @@
 <script type="application/ld+json">{{ ld | schema | safe }}</script>
 <script src="/assets/js/main.js?v={{ assetV.main }}" defer></script>
 </head>
-<body class="{{ bodyClass or '' }}">
+<body class="{{ bodyClass or '' }}" data-mine-label="{{ i18n[lang].profile.mine if i18n[lang].profile else '' }}">
 <a class="skip" href="#contenido">{{ t.a11y.skip }}</a>
 {% include "partials/header.njk" %}
 <main id="contenido" tabindex="-1">
