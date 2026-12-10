@@ -73,6 +73,9 @@
 } %}
 <script type="application/ld+json">{{ ld | schema | safe }}</script>
 <script src="/assets/js/main.js?v={{ assetV.main }}" defer></script>
+{%- if site.env == "production" and site.webAnalyticsToken %}
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ site.webAnalyticsToken }}"}'></script>
+{%- endif %}
 </head>
 <body class="{{ bodyClass or '' }}" data-mine-label="{{ i18n[lang].profile.mine if i18n[lang].profile else '' }}">
 <a class="skip" href="#contenido">{{ t.a11y.skip }}</a>

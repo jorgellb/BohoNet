@@ -37,7 +37,7 @@ La web no instala cookies ni carga servicios de terceros. Todo lo que guarda va 
 | `boho-theme` | Necesaria: modo día/noche elegido | No |
 | `boho-profile`, `boho-read` | Personalización | Sí: sin permiso no se leen ni se escriben, y al retirarlo se borran |
 
-Rechazar y Aceptar tienen el mismo estilo (lo comprueba `npm test`), y «Configurar» abre la ventana con el interruptor de Personalización, apagado por defecto. Se puede cambiar la elección desde «Configurar cookies» en el pie de página o desde la política de cookies (`src/pages/cookies.njk`, textos en `consent` de los diccionarios). Sin permiso, las calculadoras dan el resultado y ofrecen «Guardar en mi perfil»: pulsarlo cuenta como dar permiso. Si añades un servicio o una categoría, sube `CONSENT_V` en `main.js` para volver a preguntar, y actualiza la tabla de la política.
+Rechazar y Aceptar tienen el mismo estilo (lo comprueba `npm test`), y «Configurar» abre la ventana con el interruptor de Personalización, apagado por defecto. Se puede cambiar la elección desde «Configurar cookies» en el pie de página o desde la política de cookies (`src/pages/cookies.njk`, textos en `consent` de los diccionarios). Sin permiso, las calculadoras dan el resultado y ofrecen «Guardar en mi perfil»: pulsarlo cuenta como dar permiso. Cloudflare Web Analytics (sin cookies, no necesita permiso) se carga solo en el build de producción con el token de `src/_data/site.js`; la inyección automática de Cloudflare está desactivada para que no se cargue dos veces. Si añades un servicio o una categoría, sube `CONSENT_V` en `main.js` para volver a preguntar, y actualiza la tabla de la política.
 
 ## Perfil de estilo
 

@@ -3,6 +3,8 @@ export default {
   url: "https://boho-chic.net",
   themeColor: "#2B1E3F",
   env: process.env.ELEVENTY_ENV || "development",
+  // Cloudflare Web Analytics (sin cookies). El token es público: va en el HTML de cada página.
+  webAnalyticsToken: "4de401f133114cfea46edf7631a1064c",
   // Motivo ilustrado de cada sección.
   categoryMotifs: { fashion: "vestido", home: "sillon", styles: "flor", guide: "maniqui" },
   // Paleta compartida por CSS (variables), ilustraciones y tarjetas OG.

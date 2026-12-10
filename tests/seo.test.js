@@ -355,5 +355,7 @@ test("cookies: cada página lleva la cajita (Rechazar y Aceptar con el mismo pes
     assert.match(html, /<dialog class="cookie-dialog"[\s\S]*?data-consent-personal[\s\S]*?<\/dialog>/, `${rel}: falta la ventana de configuración`);
     assert.ok(!/<input[^>]*data-consent-personal[^>]*checked/.test(html), `${rel}: Personalización no puede venir marcada`);
     assert.ok(html.includes(`<p class="footer-legal"><a href="${policy[lang]}">`), `${rel}: el pie no enlaza la política`);
+    // La política dice que se usa Cloudflare Web Analytics: el script debe estar, una sola vez.
+    assert.equal((html.match(/static\.cloudflareinsights\.com\/beacon\.min\.js/g) || []).length, 1, `${rel}: falta (o se repite) Cloudflare Web Analytics`);
   }
 });
