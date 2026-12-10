@@ -16,7 +16,8 @@
     "palette": "Paletten",
     "menu": "Menü",
     "language": "Sprache",
-    "themeToggle": "Zwischen Sonnenuntergang und Sternennacht wechseln"
+    "themeToggle": "Zwischen Sonnenuntergang und Sternennacht wechseln",
+    "guide": "Stilratgeber"
   },
   "a11y": {
     "skip": "Zum Inhalt springen",
@@ -60,6 +61,18 @@
         "Boho ist kein einzelner Stil, sondern eine ganze Familie. Es gibt Boho-Wohnungen, die fast leer sind, und andere voller Samt; Kleiderschränke aus weißem Leinen und andere voller senfgelbem Cord.",
         "Jeder Ratgeber erklärt die Merkmale einer Variante, ihre Palette, wie du sie in dein Zuhause und deinen Kleiderschrank holst und worin sie sich von den Nachbarn unterscheidet. Wenn du nicht weißt, wo du anfangen sollst, mach das Quiz."
       ]
+    },
+    "guide": {
+      "label": "Stilratgeber",
+      "eyebrow": "Anziehen, stylen, kombinieren",
+      "heading": "Boho-Stilratgeber",
+      "title": "Boho-Stilratgeber: Farbtyp, Gesicht, Figur und mehr",
+      "description": "So setzt du dich im Boho-Stil in Szene: Farbtypberatung, Unterton, Gesichtsform, Figurtyp, Größe, Haare, Make-up, Farbkombinationen, Muster und Schmuck.",
+      "intro": [
+        "Gut angezogen zu sein bedeutet nicht, Regeln zu befolgen, sondern sich selbst zu kennen: welche Farben dein Gesicht strahlen lassen, welche Ausschnitte und Längen deine Figur ins Gleichgewicht bringen, welche Ohrringe zu deinen Zügen passen und welche Frisur zu deinem echten Haar funktioniert.",
+        "Dieser Ratgeber bündelt alles, was du dafür im Boho-Geist brauchst: Farbtypberatung, Unterton, Gesichtsform, Figurtyp und Proportionen, Haare, Make-up, Farb- und Mustermixe sowie die Wahl von Schmuck und Accessoires. Dazu gibt es drei interaktive Tools, mit denen du es in wenigen Minuten herausfindest."
+      ],
+      "toolsTitle": "In einer Minute herausfinden"
     }
   },
   "home": {
@@ -121,7 +134,10 @@
       }
     ],
     "sceneTitle": "Wüstensonnenuntergang durch einen Bogen gesehen, mit Dünen, Pampasgras und einer gestreiften Sonne im Stil der Siebziger",
-    "sceneHintNight": "Tippe auf den Mond, damit es wieder Tag wird"
+    "sceneHintNight": "Tippe auf den Mond, damit es wieder Tag wird",
+    "guideEyebrow": "Dich in Szene setzen",
+    "guideTitle": "Boho-Stilratgeber",
+    "guideLead": "Farbtyp, Gesichtsform, Figur, Haare, Make-up und die Kunst des Kombinierens: alles, was du brauchst, um dich im Boho-Stil zu kleiden und ganz du selbst zu sein."
   },
   "article": {
     "by": "Von",
@@ -180,7 +196,12 @@
       "pequenos-espacios": "Kleine Räume",
       "hombre": "Herren",
       "crochet": "Häkeln",
-      "inspiracion": "Inspiration"
+      "inspiracion": "Inspiration",
+      "colorimetria": "Farbtypberatung",
+      "rostro": "Gesichtsform",
+      "pelo": "Haare",
+      "maquillaje": "Make-up",
+      "siluetas": "Figurtypen"
     }
   },
   "search": {
@@ -381,5 +402,481 @@
     "allTopics": "Alle Themen",
     "rss": "Per RSS abonnieren",
     "tools": "Werkzeuge"
+  },
+  "tools": {
+    "colortest": {
+      "title": "Farbtyp-Test: Finde deinen Farbtyp heraus",
+      "heading": "Farbtyp-Test",
+      "eyebrow": "Frühling, Sommer, Herbst oder Winter?",
+      "description": "Beantworte sieben Fragen zu Haut, Haaren und Augen und finde deinen Farbtyp, deine Boho-Palette, die Metalle, die dir stehen, und Farben zum Meiden.",
+      "intro": "Mach den Test bei Tageslicht, ungeschminkt und mit aus dem Gesicht gestrichenen Haaren. Wenn du bei einer Antwort unsicher bist, wähle die, die am ehesten passt.",
+      "start": "Test starten",
+      "back": "Zurück",
+      "restart": "Test wiederholen",
+      "progress": "Frage {i} von {n}",
+      "resultEyebrow": "Dein Farbtyp ist",
+      "paletteLabel": "Deine Palette",
+      "avoidLabel": "Besser nicht am Gesicht",
+      "metalsLabel": "Metalle",
+      "neutralsLabel": "Deine Boho-Neutraltöne",
+      "readGuide": "Den Farbtyp-Ratgeber lesen",
+      "readColors": "Boho-Farben für deinen Farbtyp",
+      "note": "Das Ergebnis ist eine Orientierung: Licht, Bräune oder gefärbte Haare verändern die Wahrnehmung. Halte Stoffe aus deiner Palette vor dem Spiegel ans Gesicht, um es zu bestätigen.",
+      "noscript": "Der Test braucht JavaScript. In der Zwischenzeit kannst du den Farbtyp-Ratgeber lesen.",
+      "questions": [
+        {
+          "q": "Sieh dir die Venen an deinem Handgelenk bei Tageslicht an. Welche Farbe haben sie?",
+          "a": [
+            "Bläulich oder violett",
+            "Grünlich oder olivfarben",
+            "Eine Mischung, ich bin mir nicht sicher"
+          ]
+        },
+        {
+          "q": "Welches Metall bringt dein Gesicht mehr zum Strahlen?",
+          "a": [
+            "Silber",
+            "Gold",
+            "Beide gleich gut"
+          ]
+        },
+        {
+          "q": "Wie reagiert deine Haut auf die Sonne?",
+          "a": [
+            "Ich bekomme leicht einen Sonnenbrand und werde kaum braun",
+            "Ich bekomme einen leichten Sonnenbrand und werde dann braun",
+            "Ich werde leicht braun, mit einem goldenen Ton",
+            "Ich bekomme fast nie einen Sonnenbrand; meine Haut ist dunkel und wird noch intensiver"
+          ]
+        },
+        {
+          "q": "Welche natürliche Haarfarbe hast du?",
+          "a": [
+            "Hellblond oder aschblond",
+            "Goldblond oder helles Rot",
+            "Mittelbraun",
+            "Intensives Rot oder Kupfer",
+            "Dunkelbraun oder schwarz",
+            "Grau oder silbern"
+          ]
+        },
+        {
+          "q": "Welche Farbe haben deine Augen?",
+          "a": [
+            "Blau oder hellgrau",
+            "Grün, haselnussbraun oder türkis",
+            "Hellbraun oder honigfarben",
+            "Dunkelbraun oder schwarz"
+          ]
+        },
+        {
+          "q": "Was steht dir direkt am Gesicht besser?",
+          "a": [
+            "Reinweiß",
+            "Gebrochenes Weiß, Ecru oder Elfenbein",
+            "Das ist mir egal"
+          ]
+        },
+        {
+          "q": "Wie groß ist der Kontrast zwischen Haut, Haaren und Augen?",
+          "a": [
+            "Gering: alles verschmilzt, ähnliche Töne",
+            "Mittel",
+            "Hoch: sehr dunkle Haare oder Augen bei heller Haut, oder sehr markante Züge"
+          ]
+        }
+      ],
+      "seasons": {
+        "spring": {
+          "name": "Frühlingstyp",
+          "summary": "Warm und leuchtend. Dir stehen helle, lebendige Farben mit goldener Basis: Koralle, Pfirsich, Türkis, Apfelgrün, helles Camel.",
+          "neutrals": "Camel, Elfenbein, goldenes Beige, helles Marineblau",
+          "metals": "Gelbgold, Roségold, polierte Bronze",
+          "boho": "Chiffon in Koralle, elfenbeinfarbene Häkelstücke, Türkis und honigfarbenes Leder."
+        },
+        "summer": {
+          "name": "Sommertyp",
+          "summary": "Kühl und sanft. Dir schmeicheln gedämpfte, frische Töne: Altrosa, Lavendel, Graublau, Malve, Salbeigrün.",
+          "neutrals": "Steingrau, Graublau, Taupe-Rosé, weiches Weiß",
+          "metals": "Silber, Weißgold, mattes Roségold",
+          "boho": "Gewaschenes Leinen in Staubblau, zartweiße Spitze, Perlmutt und antikes Silber."
+        },
+        "autumn": {
+          "name": "Herbsttyp",
+          "summary": "Warm und tief. Der Boho-Typ schlechthin: Terrakotta, Senf, Rost, Olivgrün, Schokolade und Ziegelrot.",
+          "neutrals": "Camel, Schokoladenbraun, Khaki, Ecru",
+          "metals": "Antikgold, Bronze, Kupfer, Messing",
+          "boho": "Wildleder, Senf-Cord, Paisley in Ziegelrot, Bernstein und grünliches Türkis."
+        },
+        "winter": {
+          "name": "Wintertyp",
+          "summary": "Kühl und intensiv. Du strahlst in reinen, kontrastreichen Farben: Juwelentöne, Bordeaux, Smaragd, Tintenblau, klares Weiß und Schwarz.",
+          "neutrals": "Schwarz, Reinweiß, Anthrazit, Tintenblau",
+          "metals": "Silber, Platin, Weißgold",
+          "boho": "Samt in Juwelentönen, reinweiß mit schwarzer Stickerei, Silber und intensive Steine."
+        }
+      }
+    },
+    "faceshape": {
+      "title": "Gesichtsform-Rechner: Finde deine Gesichtsform",
+      "heading": "Gesichtsform-Rechner",
+      "eyebrow": "Messen, vergleichen, herausfinden",
+      "description": "Gib vier Gesichtsmaße ein und finde heraus, ob es oval, rund, quadratisch, länglich, herz-, diamant- oder dreiecksförmig ist, und welche Ohrringe passen.",
+      "intro": "Du brauchst ein flexibles Maßband und einen Spiegel (oder ein Frontalfoto). Miss in Zentimetern und mit zurückgebundenen Haaren.",
+      "measureTitle": "So misst du",
+      "fields": {
+        "forehead": {
+          "label": "Stirn",
+          "help": "Von Schläfe zu Schläfe, an der breitesten Stelle."
+        },
+        "cheekbones": {
+          "label": "Wangenknochen",
+          "help": "Von Wangenknochen zu Wangenknochen, direkt unter den Augen."
+        },
+        "jaw": {
+          "label": "Kiefer",
+          "help": "Von einem Kieferwinkel zum anderen, direkt unter den Ohren."
+        },
+        "length": {
+          "label": "Länge",
+          "help": "Vom Haaransatz bis zur Kinnspitze."
+        }
+      },
+      "jawLabel": "Dein Kiefer ist …",
+      "jawSoft": "Abgerundet",
+      "jawSharp": "Markant, mit Winkel",
+      "unit": "cm",
+      "calculate": "Meine Gesichtsform berechnen",
+      "resultEyebrow": "Deine Gesichtsform ist",
+      "tryOthers": "Mit den anderen Formen vergleichen",
+      "recEarrings": "Ohrringe",
+      "recGlasses": "Sonnenbrillen",
+      "recHats": "Hüte",
+      "recNecklines": "Ausschnitte",
+      "recHair": "Frisuren",
+      "readGuide": "Den Gesichtsform-Ratgeber lesen",
+      "readAccessories": "Ohrringe, Brillen und Hüte passend zu deinem Gesicht",
+      "invalid": "Prüfe die Maße: Es müssen Zahlen zwischen 5 und 40 cm sein.",
+      "note": "Viele Gesichter sind Mischformen: Passen zwei Formen zu dir, behalte die Empfehlungen aus beiden, die dir am besten gefallen.",
+      "noscript": "Der Rechner braucht JavaScript. Unten findest du die sieben Formen mit ihren Empfehlungen.",
+      "shapes": {
+        "oval": {
+          "name": "Oval",
+          "summary": "Etwas länger als breit, mit einer Stirn, die ein wenig breiter ist als der Kiefer, und weichen Konturen. Fast alles steht dir.",
+          "earrings": "Fast alle: Chandeliers, Creolen, Federn",
+          "glasses": "Pilotenbrille, Cat-Eye, rund: alle",
+          "hats": "Fedora, Pamela, Baskenmütze",
+          "necklines": "Alle; V- und U-Boot-Ausschnitt kommen besonders gut zur Geltung",
+          "hair": "Lockere Wellen, Zopfkranz, Mittelscheitel"
+        },
+        "round": {
+          "name": "Rund",
+          "summary": "Breite und Länge sind ähnlich, die Wangen voll und der Kiefer weich. Vertikale Linien schaffen Balance.",
+          "earrings": "Lang und vertikal, längliche Tropfen, Federn",
+          "glasses": "Rechteckig, eckig, Cat-Eye",
+          "hats": "Fedora mit hoher Krone, asymmetrischer Hut",
+          "necklines": "Tiefer V-Ausschnitt, lange Y-Ketten",
+          "hair": "Volumen am Oberkopf, Seitenscheitel, Wellen unterhalb des Kinns"
+        },
+        "square": {
+          "name": "Quadratisch",
+          "summary": "Stirn, Wangenknochen und Kiefer sind ähnlich breit, der Kiefer ist markant. Rundungen mildern die Kanten.",
+          "earrings": "Creolen, runde Stücke, Quasten",
+          "glasses": "Runde und ovale Brillen im 70er-Stil",
+          "hats": "Pamela mit breiter, flexibler Krempe, Baskenmütze",
+          "necklines": "Rund, Herzausschnitt, Carmen-Ausschnitt",
+          "hair": "Weiche Wellen, Stufen, die den Kiefer streifen, Vorhang-Pony"
+        },
+        "oblong": {
+          "name": "Länglich",
+          "summary": "Deutlich länger als breit, mit geraden Seiten. Breite schafft Balance.",
+          "earrings": "Große Stecker, breite Creolen, Cluster",
+          "glasses": "Oversize, große eckige Modelle",
+          "hats": "Breite Krempe und niedrige Krone: Pamela, Canotier",
+          "necklines": "U-Boot-Ausschnitt, eckig, Rollkragen",
+          "hair": "Volumen an den Seiten, Pony, Wellen auf Kinnhöhe"
+        },
+        "heart": {
+          "name": "Herzform",
+          "summary": "Breite Stirn und schmales oder spitzes Kinn. Mehr Gewicht im unteren Bereich schafft Balance.",
+          "earrings": "Chandeliers und Tropfen, unten breiter",
+          "glasses": "Pilotenbrille, rund, unten randlos",
+          "hats": "Mittlere Krempe, schräg getragener Fedora",
+          "necklines": "V-Ausschnitt, eckig, Herzausschnitt",
+          "hair": "Volumen auf Kinnhöhe, seitlicher Pony"
+        },
+        "diamond": {
+          "name": "Diamantform",
+          "summary": "Breite, markante Wangenknochen bei schmaler Stirn und schmalem Kinn. Betone die Wangenknochen und gib dem Gesicht weiche Linien.",
+          "earrings": "Tropfen, Ear Cuffs, Stecker",
+          "glasses": "Cat-Eye, oval, ohne Kanten",
+          "hats": "Fedora, Strickmütze, zurückgeschobene Baskenmütze",
+          "necklines": "U-Boot-Ausschnitt, rund, Rollkragen",
+          "hair": "Pony, Volumen an Stirn und Nacken, seitliche Zöpfe"
+        },
+        "triangle": {
+          "name": "Dreiecksform",
+          "summary": "Der Kiefer ist breiter als die Stirn. Volumen im oberen Bereich schafft Balance.",
+          "earrings": "Stecker, Ear Cuffs, kleine Stücke weiter oben",
+          "glasses": "Cat-Eye, oben betonter Rahmen",
+          "hats": "Breite Krempe, Pamela",
+          "necklines": "U-Boot-Ausschnitt, schulterfrei, weiter V-Ausschnitt",
+          "hair": "Volumen am Scheitel, Pony, hohe Hochsteckfrisuren"
+        }
+      }
+    },
+    "colorwheel": {
+      "title": "Farbkombinierer für deine Boho-Looks",
+      "heading": "Farbkombinierer",
+      "eyebrow": "Harmonien im Farbkreis",
+      "description": "Wähle eine Farbe im Farbkreis und eine Harmonie und sieh, wie ein Boho-Look aussehen könnte: komplementär, analog, Triade und monochrom, mit Farbcodes.",
+      "intro": "Tippe auf eine Farbe im Kreis, um sie als Basis zu nutzen, und wähle eine Harmonie. Die Grafik zeigt die 60-30-10-Verteilung: Basis, Zweitfarbe und Akzent.",
+      "baseLabel": "Basisfarbe",
+      "harmonyLabel": "Harmonie",
+      "previewLabel": "Vorschau eines Looks mit diesen Farben",
+      "outfitBase": "Kleid (60 %)",
+      "outfitSecond": "Kimono (30 %)",
+      "outfitAccent": "Accessoires (10 %)",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "readGuide": "Den Ratgeber zum Farbenkombinieren lesen",
+      "noscript": "Der Farbkombinierer braucht JavaScript. Du kannst den Ratgeber zum Farbenkombinieren lesen.",
+      "harmonies": {
+        "complementary": {
+          "name": "Komplementär",
+          "tip": "Zwei gegenüberliegende Farben: maximaler Kontrast. Nutze eine als Basis und die andere nur als Akzent."
+        },
+        "analogous": {
+          "name": "Analog",
+          "tip": "Drei benachbarte Farben: ruhige, sehr boho-typische Harmonie, perfekt für Erdtöne."
+        },
+        "triadic": {
+          "name": "Triade",
+          "tip": "Drei gleichmäßig verteilte Farben: fröhlich und ausgewogen. Nimm bei zweien davon die Intensität zurück."
+        },
+        "split": {
+          "name": "Split-Komplementär",
+          "tip": "Die Basis und die beiden Nachbarn ihrer Gegenfarbe: Kontrast mit weniger Spannung."
+        },
+        "monochrome": {
+          "name": "Monochrom",
+          "tip": "Eine einzige Farbe in verschiedenen Intensitäten: elegant und schlicht. Spiele mit Texturen."
+        }
+      },
+      "hues": [
+        "Terrakotta",
+        "Ocker",
+        "Senf",
+        "Oliv",
+        "Salbei",
+        "Smaragd",
+        "Türkis",
+        "Indigo",
+        "Lavendel",
+        "Pflaume",
+        "Bordeaux",
+        "Koralle"
+      ]
+    }
+  },
+  "diagrams": {
+    "styleFormula": {
+      "caption": "Die Formel für einen Boho-Look: eine Basis, eine Schicht, ein Accessoire und die Schuhe.",
+      "base": "Basis",
+      "layer": "Schicht",
+      "accessory": "Accessoire",
+      "shoes": "Schuhe",
+      "look": "Dein Look"
+    },
+    "seasons": {
+      "caption": "Die vier Farbtypen nach Temperatur (kühl oder warm) und Tiefe (hell oder tief).",
+      "warm": "Warm",
+      "cool": "Kühl",
+      "light": "Hell",
+      "deep": "Tief",
+      "spring": "Frühling",
+      "summer": "Sommer",
+      "autumn": "Herbst",
+      "winter": "Winter"
+    },
+    "seasonPalette": {
+      "caption": "Farbpalette {season}: Farben, die dir schmeicheln, und Farben, die du besser nicht am Gesicht trägst.",
+      "wear": "Steht dir",
+      "avoid": "Nicht am Gesicht",
+      "lowercase": false
+    },
+    "undertone": {
+      "caption": "Vier einfache Tests für zu Hause, um deinen Hautunterton herauszufinden.",
+      "veins": "Venen",
+      "metals": "Metalle",
+      "white": "Weiß",
+      "sun": "Sonne",
+      "cool": "Kühl",
+      "warm": "Warm",
+      "neutral": "Neutral",
+      "silver": "Silber",
+      "gold": "Gold",
+      "pureWhite": "Reinweiß",
+      "cream": "Creme",
+      "burns": "Sonnenbrand",
+      "tans": "Bräunt"
+    },
+    "metals": {
+      "caption": "Welches Metall zu welchem Hautunterton passt.",
+      "gold": "Gold",
+      "silver": "Silber",
+      "rose": "Roségold",
+      "brass": "Bronze, Messing",
+      "cool": "Kühler Unterton",
+      "warm": "Warmer Unterton",
+      "neutral": "Neutral: alle",
+      "olive": "Oliv"
+    },
+    "contrast": {
+      "caption": "Persönlicher Kontrast: der Helligkeitsunterschied zwischen Haut, Haaren und Augen.",
+      "low": "Gering",
+      "medium": "Mittel",
+      "high": "Hoch",
+      "tip": "Je mehr Kontrast, desto intensiver dürfen deine Looks sein."
+    },
+    "faceMeasure": {
+      "caption": "So misst du dein Gesicht: Stirn, Wangenknochen, Kiefer und Länge.",
+      "forehead": "Stirn",
+      "cheekbones": "Jochbein",
+      "jaw": "Kiefer",
+      "length": "Länge"
+    },
+    "faces": {
+      "caption": "Die sieben häufigsten Gesichtsformen.",
+      "oval": "Oval",
+      "round": "Rund",
+      "square": "Quadratisch",
+      "oblong": "Länglich",
+      "heart": "Herzform",
+      "diamond": "Diamantform",
+      "triangle": "Dreiecksform"
+    },
+    "faceAccessories": {
+      "earringsCaption": "Welche Ohrringe zu welcher Gesichtsform Balance bringen.",
+      "glassesCaption": "Welche Sonnenbrillenformen zu welcher Gesichtsform Balance bringen.",
+      "hatsCaption": "Welche Hüte zu welcher Gesichtsform Balance bringen.",
+      "earrings": {
+        "oval": "Chandelier",
+        "round": "Langtropfen",
+        "square": "Creolen",
+        "oblong": "Cluster",
+        "heart": "Tropfen",
+        "diamond": "Ear Cuff",
+        "triangle": "Stecker"
+      },
+      "glasses": {
+        "oval": "Aviator",
+        "round": "Rechteckig",
+        "square": "Rund",
+        "oblong": "Oversize",
+        "heart": "Unten offen",
+        "diamond": "Cat-Eye",
+        "triangle": "Cat-Eye"
+      },
+      "hats": {
+        "oval": "Fedora",
+        "round": "Hohe Krone",
+        "square": "Pamela",
+        "oblong": "Canotier",
+        "heart": "Mittelkrempe",
+        "diamond": "Baskenmütze",
+        "triangle": "Breitkrempe"
+      }
+    },
+    "body": {
+      "caption": "Fünf Figurtypen nach dem Verhältnis von Schultern, Taille und Hüfte.",
+      "A": "Dreieck",
+      "V": "Umgekehrtes Dreieck",
+      "H": "Rechteck",
+      "X": "Sanduhr",
+      "O": "Oval",
+      "shoulders": "Schultern",
+      "waist": "Taille",
+      "hips": "Hüfte"
+    },
+    "proportions": {
+      "caption": "Die Drittelregel: Teilst du den Look in 1/3 und 2/3, streckst du die Figur und bringst Balance hinein.",
+      "third": "1/3",
+      "twoThirds": "2/3",
+      "half": "1/2",
+      "balanced": "Ausgewogen",
+      "flat": "In der Mitte geteilt"
+    },
+    "necklines": {
+      "caption": "Acht gängige Ausschnitte und Kragenformen in der Boho-Mode.",
+      "v": "V-Form",
+      "round": "Rund",
+      "boat": "U-Boot",
+      "square": "Eckig",
+      "sweetheart": "Herzform",
+      "halter": "Neckholder",
+      "offShoulder": "Carmen",
+      "turtleneck": "Rollkragen"
+    },
+    "necklaces": {
+      "caption": "Kettenlängen: wo jede endet.",
+      "choker": "Choker",
+      "princess": "Princess",
+      "matinee": "Matinee",
+      "opera": "Opera",
+      "rope": "Lariat"
+    },
+    "hair": {
+      "caption": "Die vier Haartypen nach ihrer natürlichen Form.",
+      "t1": "Glatt",
+      "t2": "Wellig",
+      "t3": "Lockig",
+      "t4": "Sehr lockig/Afro"
+    },
+    "braids": {
+      "caption": "Fünf Boho-Zöpfe, die zu fast jeder Haarlänge passen.",
+      "crown": "Kranz",
+      "fishtail": "Fischgrät",
+      "dutch": "Holländisch",
+      "halfUp": "Halboffen",
+      "thin": "Dünne Zöpfchen"
+    },
+    "makeup": {
+      "caption": "Karte für das Boho-Make-up „Sun-kissed“: wo welches Produkt hingehört.",
+      "bronzer": "Bronzer",
+      "blush": "Rouge",
+      "highlighter": "Highlighter",
+      "lips": "Lippen",
+      "brows": "Natürliche Brauen"
+    },
+    "wheel": {
+      "caption": "Farbharmonie im Farbkreis: {harmony}.",
+      "complementary": "komplementär",
+      "analogous": "analog",
+      "triadic": "Triade",
+      "split": "Split-Komplementär",
+      "monochrome": "monochrom"
+    },
+    "rule": {
+      "caption": "Die 60-30-10-Regel an einem Boho-Look.",
+      "main": "Basis",
+      "second": "Zweitfarbe",
+      "accent": "Akzent"
+    },
+    "prints": {
+      "caption": "Muster mixen: Variiere die Größe und wiederhole eine gemeinsame Farbe.",
+      "small": "Klein",
+      "medium": "Mittel",
+      "large": "Groß",
+      "thread": "Leitfarbe"
+    },
+    "capsule": {
+      "caption": "Eine Capsule Wardrobe: wenige Teile, die alle miteinander kombinierbar sind.",
+      "tops": "Oberteile",
+      "bottoms": "Unterteile",
+      "layers": "Lagen",
+      "shoes": "Schuhe",
+      "looks": "+30 Looks"
+    }
   }
 }

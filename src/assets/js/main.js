@@ -96,6 +96,18 @@
     });
   }
 
+  // 5b. Diagramas de la guía: sus animaciones esperan a que la lámina entre en pantalla.
+  if (!reduceMotion && "IntersectionObserver" in window) {
+    const dio = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.style.removeProperty("--dg-play"); dio.unobserve(e.target); }
+    }, { rootMargin: "0px 0px -15% 0px" });
+    $$(".dg").forEach((el) => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+      el.style.setProperty("--dg-play", "paused");
+      dio.observe(el);
+    });
+  }
+
   // 6. Artículo: índice activo y pluma de progreso de lectura.
   const tocLinks = $$(".toc a[href^='#']");
   if (tocLinks.length && "IntersectionObserver" in window) {
@@ -281,6 +293,136 @@
       render();
     });
     $("[data-copy-all]", pg).addEventListener("click", (e) => copy(colors.map((c) => `${c.name}: ${c.hex}`).join("\n"), e.currentTarget));
+    render();
+  }
+
+  // 11. Test de colorimetría: puntúa temperatura, claridad y contraste y elige estación.
+  const ct = $("[data-colortest]");
+  if (ct) {
+    ct.hidden = false;
+    // Por pregunta y respuesta: [cálido, frío, claro, profundo, contraste]
+    const W = [
+      [[0, 2, 0, 0, 0], [2, 0, 0, 0, 0], [0, 0, 0, 0, 0]],
+      [[0, 2, 0, 0, 0], [2, 0, 0, 0, 0], [0, 0, 0, 0, 0]],
+      [[0, 1, 1, 0, 0], [0, 0, 0, 0, 0], [1, 0, 0, 1, 0], [0, 0, 0, 2, 0]],
+      [[0, 1, 2, 0, 0], [1, 0, 2, 0, 0], [0, 0, 0, 0, 0], [2, 0, 0, 1, 0], [0, 0, 0, 2, 1], [0, 1, 1, 0, 0]],
+      [[0, 1, 1, 0, 0], [1, 0, 0, 0, 0], [1, 0, 0, 0, 0], [0, 0, 0, 2, 0]],
+      [[0, 1, 0, 0, 1], [1, 0, 0, 0, 0], [0, 0, 0, 0, 0]],
+      [[0, 0, 0, 0, -2], [0, 0, 0, 0, 0], [0, 0, 0, 0, 2]],
+    ];
+    const qs = $$(".quiz-q", ct);
+    const results = $$(".ct-result", ct);
+    const start = $(".quiz-start", ct);
+    const bar = $(".quiz-progress span", ct);
+    let answers = [];
+    const show = (el) => {
+      [start, ...qs, ...results].forEach((x) => (x.hidden = x !== el));
+      el.classList.remove("is-shown"); void el.offsetWidth; el.classList.add("is-shown");
+      (el.matches(".ct-result") ? el : $("button", el))?.focus({ preventScroll: true });
+    };
+    const step = (i) => { bar.style.width = `${(i / qs.length) * 100}%`; show(qs[i]); };
+    const finish = () => {
+      const s = [0, 0, 0, 0, 0];
+      answers.forEach((a, i) => W[i][a]?.forEach((v, k) => (s[k] += v)));
+      const [warm, cool, light, deep, contrast] = s;
+      const temp = warm - cool, L = light - deep;
+      let season;
+      if (temp > 0) season = L + contrast > 0 ? "spring" : "autumn";
+      else if (temp < 0) season = contrast - L > 0 ? "winter" : "summer";
+      else season = L > 0 ? (contrast > 0 ? "spring" : "summer") : (contrast > 0 ? "winter" : "autumn");
+      bar.style.width = "100%";
+      show(results.find((r) => r.dataset.season === season));
+    };
+    $("[data-ct-start]", ct).addEventListener("click", () => { answers = []; step(0); });
+    qs.forEach((q, i) => {
+      $$(".quiz-a", q).forEach((btn) => btn.addEventListener("click", () => {
+        answers[i] = Number(btn.dataset.a);
+        answers.length = i + 1;
+        if (i + 1 < qs.length) step(i + 1); else finish();
+      }));
+      $("[data-ct-back]", q)?.addEventListener("click", () => step(i - 1));
+    });
+    $$("[data-ct-restart]", ct).forEach((b) => b.addEventListener("click", () => { answers = []; step(0); }));
+  }
+
+  // 12. Calculadora de forma de cara: proporciones respecto a los pómulos.
+  const fs = $("[data-faceshape]");
+  if (fs) {
+    fs.hidden = false;
+    const form = $("form", fs);
+    const err = $(".fs-error", fs);
+    const results = $$(".fs-result", fs);
+    const classify = ({ forehead: f, cheekbones: c, jaw: j, length: len }, sharp) => {
+      const fr = f / c, jr = j / c, R = len / Math.max(f, c, j);
+      if (jr > fr + 0.05 && jr >= 0.9) return "triangle";
+      if (fr < 0.82 && jr < 0.8) return "diamond";
+      if (fr >= 0.9 && fr - jr >= 0.18) return "heart";
+      if (R >= 1.5) return "oblong";
+      if (sharp && jr >= 0.88) return R >= 1.4 ? "oblong" : "square";
+      if (!sharp && R < 1.3) return "round";
+      return "oval";
+    };
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = {};
+      for (const k of ["forehead", "cheekbones", "jaw", "length"]) v[k] = parseFloat(String(form.elements[`fs-${k}`].value).replace(",", "."));
+      if (Object.values(v).some((n) => !(n >= 5 && n <= 40))) { err.textContent = fs.dataset.invalid; err.hidden = false; return; }
+      err.hidden = true;
+      const shape = classify(v, form.elements["jaw-type"].value === "sharp");
+      results.forEach((r) => (r.hidden = r.dataset.shape !== shape));
+      const el = results.find((r) => !r.hidden);
+      el.classList.remove("is-shown"); void el.offsetWidth; el.classList.add("is-shown");
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+    });
+  }
+
+  // 13. Combinador de colores: círculo cromático, armonías y vista previa de un look.
+  const cw = $("[data-colorwheel]");
+  if (cw) {
+    cw.hidden = false;
+    const data = JSON.parse($("[data-cw-data]", cw).textContent);
+    const segs = $$(".cw-seg", cw), hueBtns = $$("[data-hue]", cw), hBtns = $$("[data-harmony]", cw);
+    const R = 120, r = 62, rad = (d) => (d * Math.PI) / 180, pt = (rr, a) => `${(rr * Math.cos(a)).toFixed(1)} ${(rr * Math.sin(a)).toFixed(1)}`;
+    segs.forEach((p, i) => {
+      const a0 = rad(i * 30 - 105), a1 = rad((i + 1) * 30 - 105);
+      p.setAttribute("d", `M${pt(r, a0)} L${pt(R, a0)} A${R} ${R} 0 0 1 ${pt(R, a1)} L${pt(r, a1)} A${r} ${r} 0 0 0 ${pt(r, a0)}Z`);
+      p.addEventListener("click", () => { base = i; render(); });
+    });
+    const mix = (hex, t) => { // t>0 aclara hacia crudo, t<0 oscurece
+      const n = parseInt(hex.slice(1), 16), c = [n >> 16, (n >> 8) & 255, n & 255];
+      const to = t > 0 ? [246, 233, 225] : [43, 30, 63];
+      return "#" + c.map((v, k) => Math.round(v + (to[k] - v) * Math.abs(t)).toString(16).padStart(2, "0")).join("").toUpperCase();
+    };
+    let base = 0, harmony = "complementary";
+    const colors = () => {
+      if (harmony === "monochrome") { const h = data.wheel[base]; return [mix(h, 0.55), h, mix(h, -0.45)]; }
+      return data.harmonies[harmony].map((k) => data.wheel[(k + base) % 12]);
+    };
+    const render = () => {
+      const idx = harmony === "monochrome" ? [base] : data.harmonies[harmony].map((k) => (k + base) % 12);
+      segs.forEach((p, i) => p.classList.toggle("is-on", idx.includes(i)));
+      const mid = (i) => { const a = rad(i * 30 - 90); return [(R - 29) * Math.cos(a), (R - 29) * Math.sin(a)]; };
+      const pts = idx.map(mid);
+      $(".cw-shape", cw).setAttribute("d", pts.length > 1 ? `M${pts.map((p) => p.map((v) => v.toFixed(1)).join(" ")).join(" L")}${pts.length > 2 ? "Z" : ""}` : `M0 0 L${pts[0].map((v) => v.toFixed(1)).join(" ")}`);
+      $(".cw-dots", cw).innerHTML = pts.map(([x, y]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7"/>`).join("");
+      const [c0, c1, c2 = c1] = colors();
+      const look = $(".cw-look", cw);
+      // 60 % base, 30 % secundario, 10 % acento (en complementaria el acento es el opuesto).
+      look.style.setProperty("--c0", c0); look.style.setProperty("--c1", harmony === "complementary" ? mix(c0, 0.5) : c1); look.style.setProperty("--c2", harmony === "complementary" ? c1 : c2);
+      hueBtns.forEach((b) => b.setAttribute("aria-checked", String(Number(b.dataset.hue) === base)));
+      hBtns.forEach((b) => b.setAttribute("aria-checked", String(b.dataset.harmony === harmony)));
+      $(".cw-tip", cw).textContent = data.tips[harmony].tip;
+      const shown = [c0, harmony === "complementary" ? mix(c0, 0.5) : c1, harmony === "complementary" ? c1 : c2];
+      $(".cw-chips", cw).innerHTML = shown.map((h) => `<li style="--sw:${h}"><span class="sw"></span><code>${h}</code><button type="button" class="pg-copy" data-hex="${h}">${esc(cw.dataset.copy)}</button></li>`).join("");
+    };
+    cw.addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-hex]");
+      if (!b) return;
+      try { await navigator.clipboard.writeText(b.dataset.hex); b.textContent = cw.dataset.copied; setTimeout(() => (b.textContent = cw.dataset.copy), 1400); } catch {}
+    });
+    hueBtns.forEach((b) => b.addEventListener("click", () => { base = Number(b.dataset.hue); render(); }));
+    hBtns.forEach((b) => b.addEventListener("click", () => { harmony = b.dataset.harmony; render(); }));
     render();
   }
 })();

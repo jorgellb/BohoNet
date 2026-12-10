@@ -63,7 +63,7 @@
 {%- set ld = {
   page: page, lang: lang, title: title, seoTitle: seoTitle, description: description, ogImageUrl: ogImageUrl,
   breadcrumbs: breadcrumbs, isArticle: isArticle, category: category, updated: updated,
-  keyword: keyword, tags: tags, faq: faq, wordCount: wordCount, schemaType: schemaType,
+  keyword: keyword, tags: tags, faq: faq, wordCount: wordCount, schemaType: schemaType, webApp: webApp, heading: heading,
   translationKey: translationKey, pageId: pageId, pageParam: pageParam,
   aboutUrl: (lang | route('about')),
   itemList: (collections.articles | inLang(lang) | inCategory(pageParam)) if pageId == "hub"

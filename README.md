@@ -18,15 +18,16 @@ Portal multilingüe (es, en, fr, de, it, pt) de moda, hogar y estilos boho chic 
 - `src/pages/` — páginas paginadas por idioma: portada, secciones, temas, glosario, test de estilo, generador de paletas, búsqueda, 404, feeds e índices de búsqueda.
 - `lib/motifs.js` — ilustraciones SVG animadas (pluma, atrapasueños, macramé, pampa, sol, luna, sillón, planta, alfombra, arco, sombrero, joyas, vestido, farol, concha, flor).
 - `lib/palettes.js` — colores del generador de paletas y orden de estilos del test.
+- `lib/diagrams.js` — láminas SVG de la Guía de estilo (estaciones de color, formas de cara, siluetas, escotes, collares, trenzas, círculo cromático…). Se insertan en Markdown con `{% diagram "nombre" %}` o `{% diagram "nombre", "arg" %}`; los textos salen de `diagrams` en `src/_data/i18n/<idioma>.json`.
 - `lib/og.js` — imágenes Open Graph 1200×630 por página e idioma.
 - `lib/schema.js` — grafo JSON-LD con `inLanguage` y `workTranslation` entre versiones.
-- `src/assets/js/theme.js` (día/noche sin parpadeo) y `main.js` (paralaje, test, paletas, filtro del glosario, buscador, progreso de lectura, menú móvil).
+- `src/assets/js/theme.js` (día/noche sin parpadeo) y `main.js` (paralaje, test, paletas, filtro del glosario, buscador, progreso de lectura, menú móvil, test de colorimetría, calculadora de forma de cara y combinador de colores).
 
 ## Añadir un artículo
 
-1. Crea `src/content/es/<sección>/mi-articulo.md` con el front matter de los existentes (`title`, `seoTitle`, `description`, `date`, `tags`, `motif`, `keyword`, `faq`).
+1. Crea `src/content/es/<sección>/mi-articulo.md` (sección: `fashion`, `home`, `styles` o `guide`) con el front matter de los existentes (`title`, `seoTitle`, `description`, `date`, `tags`, `motif`, `keyword`, `faq`).
 2. Crea sus traducciones en `src/content/<lang>/<sección>/<slug-localizado>.md` con `translationKey: mi-articulo`.
-3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `glossary`, `quiz`, `palette`): la URL se resuelve en el idioma de cada página.
+3. Enlaza otros artículos con `{% link "clave" %}` (también `hub:fashion`, `hub:home`, `hub:styles`, `hub:guide`, `glossary`, `quiz`, `palette`, `colortest`, `faceshape`, `colorwheel`): la URL se resuelve en el idioma de cada página.
 4. `tags` deben existir en `topics.labels` de los diccionarios. Ejecuta `npm test`: comprueba hreflang recíproco, enlaces, longitudes, sitemap, feeds y redirecciones.
 
 s.js`. Ejecuta `npm test` antes de publicar.

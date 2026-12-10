@@ -90,6 +90,33 @@ eleventyComputed:
   </div>
 </section>
 
+{%- set guideItems = mine | inCategory("guide") -%}
+{%- set pillar = guideItems | byKey("guia-estilo-boho") -%}
+<section class="guide-band" aria-labelledby="guide-h">
+  <div class="wrap">
+    <header class="section-head section-head-row">
+      <div><p class="tag-hand">{{ t.home.guideEyebrow }}</p><h2 id="guide-h">{{ t.home.guideTitle }}</h2><p class="section-lead">{{ t.home.guideLead }}</p></div>
+      <a class="more" href="{{ lang | route('hub', 'guide') }}">{{ t.home.seeAll }} <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="guide-grid">
+      {%- if pillar %}
+      <a class="guide-pillar" href="{{ pillar.url }}" data-tilt>
+        <span class="guide-pillar-art" aria-hidden="true">{% motif "abanico" %}</span>
+        <span class="guide-pillar-body"><span class="tag-hand">{{ t.categories.guide.label }}</span><strong>{{ pillar.data.title }}</strong><span>{{ pillar.data.description }}</span></span>
+      </a>
+      {%- endif %}
+      <ul class="guide-tools">
+        {%- for tool in [["colortest", "abanico"], ["faceshape", "rostro"], ["colorwheel", "flor"]] %}
+        <li><a class="tool-card" href="{{ lang | route(tool[0]) }}"><span class="tool-art" style="{{ tool[1] | motifBg }}">{% motif tool[1] %}</span><span class="tool-body"><strong>{{ t.tools[tool[0]].heading }}</strong><span>{{ t.tools[tool[0]].eyebrow }}</span></span></a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <ul class="chips guide-chips" aria-label="{{ t.categories.guide.label }}">
+      {%- for item in guideItems %}{% if item.data.translationKey != "guia-estilo-boho" %}<li><a href="{{ item.url }}">{{ item.data.title | truncate(52) }}</a></li>{% endif %}{% endfor %}
+    </ul>
+  </div>
+</section>
+
 <section class="palette-band" aria-labelledby="palette-h">
   <div class="wrap">
     <header class="section-head">

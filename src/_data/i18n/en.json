@@ -16,7 +16,8 @@
     "palette": "Palettes",
     "menu": "Menu",
     "language": "Language",
-    "themeToggle": "Switch between sunset and starry night"
+    "themeToggle": "Switch between sunset and starry night",
+    "guide": "Style guide"
   },
   "a11y": {
     "skip": "Skip to content",
@@ -60,6 +61,18 @@
         "Boho is not a single style but a family. There are bohemian homes that are almost bare and others full of velvet; wardrobes of white linen and others of mustard corduroy.",
         "Each guide explains the key features of one variation, its palette, how to bring it into your home and your wardrobe, and how it differs from its neighbors. If you don't know where to start, take the quiz."
       ]
+    },
+    "guide": {
+      "label": "Style guide",
+      "eyebrow": "Dress, style, put it together",
+      "heading": "Boho style guide",
+      "title": "Boho style guide: color analysis, face, body and more",
+      "description": "Learn to dress in your best boho style: seasonal color analysis, undertone, face shape, body shape, height, hair, makeup, color pairing, prints and jewelry.",
+      "intro": [
+        "Dressing well is not about following rules. It is about knowing yourself: which colors light up your face, which necklines and lengths balance your figure, which earrings suit your features and which hairstyle works with the hair you actually have.",
+        "This guide brings together everything you need to do it with a boho spirit: seasonal color analysis, undertone, face shape, body shape and proportions, hair, makeup, how to combine colors and prints, and how to choose jewelry and accessories. Plus three interactive tools to find out in minutes."
+      ],
+      "toolsTitle": "Find out in a minute"
     }
   },
   "home": {
@@ -121,7 +134,10 @@
       }
     ],
     "sceneTitle": "Desert sunset seen through an arch, with dunes, pampas grass and a striped seventies-style sun",
-    "sceneHintNight": "Tap the moon to bring back the dawn"
+    "sceneHintNight": "Tap the moon to bring back the dawn",
+    "guideEyebrow": "Your best look",
+    "guideTitle": "Boho style guide",
+    "guideLead": "Color analysis, face shape, body shape, hair, makeup and the art of putting it all together: everything you need to dress boho and feel like yourself."
   },
   "article": {
     "by": "By",
@@ -180,7 +196,12 @@
       "pequenos-espacios": "Small spaces",
       "hombre": "Menswear",
       "crochet": "Crochet",
-      "inspiracion": "Inspiration"
+      "inspiracion": "Inspiration",
+      "colorimetria": "Seasonal color analysis",
+      "rostro": "Face shape",
+      "pelo": "Hair",
+      "maquillaje": "Makeup",
+      "siluetas": "Body shapes"
     }
   },
   "search": {
@@ -381,5 +402,480 @@
     "allTopics": "All topics",
     "rss": "Subscribe via RSS",
     "tools": "Tools"
+  },
+  "tools": {
+    "colortest": {
+      "title": "Color analysis quiz: find your color season",
+      "heading": "Color analysis quiz",
+      "eyebrow": "Spring, summer, autumn or winter?",
+      "description": "Answer seven questions about your skin, hair and eyes to find your color season, your boho palette, your best metals and the colors to keep away from your face.",
+      "intro": "Take it in natural light, without makeup and with your hair pulled back from your face. If you are torn on an answer, pick the closest one.",
+      "start": "Start the quiz",
+      "back": "Back",
+      "restart": "Retake the quiz",
+      "progress": "Question {i} of {n}",
+      "resultEyebrow": "Your color season is",
+      "paletteLabel": "Your palette",
+      "avoidLabel": "Better away from your face",
+      "metalsLabel": "Metals",
+      "neutralsLabel": "Your boho neutrals",
+      "readGuide": "Read the color analysis guide",
+      "readColors": "Boho colors for your season",
+      "note": "This is a guide, not a verdict: light, a tan or hair dye can change how colors look. Drape fabrics from your palette near your face in the mirror to confirm.",
+      "noscript": "The quiz needs JavaScript. In the meantime, you can read the color analysis guide.",
+      "questions": [
+        {
+          "q": "Look at the veins on your wrist in natural light. What color do they look?",
+          "a": [
+            "Bluish or purple",
+            "Greenish or olive",
+            "A mix, I can't tell"
+          ]
+        },
+        {
+          "q": "Which metal brightens your face the most?",
+          "a": [
+            "Silver",
+            "Gold",
+            "Both equally"
+          ]
+        },
+        {
+          "q": "How does your skin react to the sun?",
+          "a": [
+            "I burn easily and barely tan",
+            "I burn a little, then tan",
+            "I tan easily, with a golden tone",
+            "I almost never burn; my skin is deep and gets richer in color"
+          ]
+        },
+        {
+          "q": "What is your natural hair color?",
+          "a": [
+            "Light or ash blonde",
+            "Golden blonde or light red",
+            "Medium brown",
+            "Deep red or copper",
+            "Dark brown or black",
+            "Gray or silver"
+          ]
+        },
+        {
+          "q": "What color are your eyes?",
+          "a": [
+            "Blue or light gray",
+            "Green, hazel or turquoise",
+            "Light brown or amber",
+            "Dark brown or black"
+          ]
+        },
+        {
+          "q": "Next to your face, which looks better?",
+          "a": [
+            "Pure white",
+            "Off-white, ecru or ivory",
+            "No difference to me"
+          ]
+        },
+        {
+          "q": "How much contrast is there between your skin, hair and eyes?",
+          "a": [
+            "Low: everything blends, similar tones",
+            "Medium",
+            "High: very dark hair or eyes with light skin, or very defined features"
+          ]
+        }
+      ],
+      "seasons": {
+        "spring": {
+          "name": "Spring",
+          "summary": "Warm and bright. Light, lively colors with a golden base suit you: coral, peach, turquoise, apple green, light camel.",
+          "neutrals": "Camel, ivory, golden beige, light navy",
+          "metals": "Yellow gold, rose gold, polished brass",
+          "boho": "Coral gauze, ivory crochet, turquoise and honey leather."
+        },
+        "summer": {
+          "name": "Summer",
+          "summary": "Cool and soft. Dusty, fresh tones flatter you: blush pink, lavender, gray-blue, mauve, sage green.",
+          "neutrals": "Stone gray, gray-blue, taupe pink, soft white",
+          "metals": "Silver, white gold, matte rose gold",
+          "boho": "Washed linen in dusty blue, soft white lace, mother-of-pearl and aged silver."
+        },
+        "autumn": {
+          "name": "Autumn",
+          "summary": "Warm and deep. The most boho season of all: terracotta, mustard, rust, olive green, chocolate and brick.",
+          "neutrals": "Camel, chocolate, khaki, ecru",
+          "metals": "Aged gold, bronze, copper, brass",
+          "boho": "Suede, mustard corduroy, brick paisley, amber and green-leaning turquoise."
+        },
+        "winter": {
+          "name": "Winter",
+          "summary": "Cool and intense. You shine in pure, high-contrast colors: jewel tones, burgundy, emerald, ink blue, crisp white and black.",
+          "neutrals": "Black, pure white, charcoal, ink blue",
+          "metals": "Silver, platinum, white gold",
+          "boho": "Velvet in jewel tones, pure white with black embroidery, silver and intense stones."
+        }
+      }
+    },
+    "faceshape": {
+      "title": "Face shape calculator: find out what shape yours is",
+      "heading": "Face shape calculator",
+      "eyebrow": "Measure, compare, discover",
+      "description": "Enter four measurements of your face to find out if it is oval, round, square, oblong, heart, diamond or triangle, and which earrings and glasses suit you.",
+      "intro": "You need a flexible tape measure and a mirror (or a front-facing photo). Measure in centimeters with your hair pulled back.",
+      "measureTitle": "How to measure",
+      "fields": {
+        "forehead": {
+          "label": "Forehead",
+          "help": "Temple to temple, at the widest point."
+        },
+        "cheekbones": {
+          "label": "Cheekbones",
+          "help": "Cheekbone to cheekbone, just below the eyes."
+        },
+        "jaw": {
+          "label": "Jaw",
+          "help": "From one jaw angle to the other, just below the ears."
+        },
+        "length": {
+          "label": "Length",
+          "help": "From the hairline to the tip of the chin."
+        }
+      },
+      "jawLabel": "Your jaw is…",
+      "jawSoft": "Rounded",
+      "jawSharp": "Defined, with an angle",
+      "unit": "cm",
+      "calculate": "Calculate my face shape",
+      "resultEyebrow": "Your face shape is",
+      "tryOthers": "Compare with the other shapes",
+      "recEarrings": "Earrings",
+      "recGlasses": "Sunglasses",
+      "recHats": "Hats",
+      "recNecklines": "Necklines",
+      "recHair": "Hairstyles",
+      "readGuide": "Read the face shape guide",
+      "readAccessories": "Earrings, glasses and hats for your face",
+      "invalid": "Check your measurements: they must be numbers between 5 and 40 cm.",
+      "note": "Many faces are a mix: if two shapes fit you, keep the recommendations you like most from both.",
+      "noscript": "The calculator needs JavaScript. Below you will find all seven shapes with their recommendations.",
+      "shapes": {
+        "oval": {
+          "name": "Oval",
+          "summary": "A little longer than wide, with a forehead slightly wider than the jaw and soft contours. Suits almost everything.",
+          "earrings": "Almost any: chandeliers, hoops, feathers",
+          "glasses": "Aviator, cat-eye, round: all of them",
+          "hats": "Fedora, floppy sun hat, beret",
+          "necklines": "Any; V-neck and boat neck look especially good",
+          "hair": "Loose waves, crown braids, center part"
+        },
+        "round": {
+          "name": "Round",
+          "summary": "Similar width and length, full cheeks and a soft jaw. Vertical lines add balance.",
+          "earrings": "Long, vertical styles, elongated drops, feathers",
+          "glasses": "Rectangular, angular, cat-eye",
+          "hats": "High-crown fedora, asymmetric hat",
+          "necklines": "Deep V, long Y necklaces",
+          "hair": "Volume on top, side part, waves below the chin"
+        },
+        "square": {
+          "name": "Square",
+          "summary": "Forehead, cheekbones and jaw of similar width, with a defined jaw. Curves soften the angles.",
+          "earrings": "Hoops, round pieces, tassels",
+          "glasses": "Round and oval 70s frames",
+          "hats": "Flexible wide-brim sun hat, beret",
+          "necklines": "Round, sweetheart, off-the-shoulder",
+          "hair": "Soft waves, layers grazing the jaw, curtain bangs"
+        },
+        "oblong": {
+          "name": "Oblong",
+          "summary": "Clearly longer than wide, with straight sides. Added width brings balance.",
+          "earrings": "Large studs, wide hoops, clusters",
+          "glasses": "Oversized, large square frames",
+          "hats": "Wide brim and low crown: floppy sun hat, boater",
+          "necklines": "Boat, square, turtleneck",
+          "hair": "Volume at the sides, bangs, waves at chin level"
+        },
+        "heart": {
+          "name": "Heart",
+          "summary": "Wide forehead and a narrow or pointed chin. Giving weight to the lower half brings balance.",
+          "earrings": "Chandeliers and teardrops, wider at the bottom",
+          "glasses": "Aviator, round, rimless on the bottom",
+          "hats": "Medium brim, tilted fedora",
+          "necklines": "V-neck, square, sweetheart",
+          "hair": "Volume at chin level, side-swept bangs"
+        },
+        "diamond": {
+          "name": "Diamond",
+          "summary": "Wide, defined cheekbones with a narrow forehead and chin. Highlight the cheekbones and soften the angles.",
+          "earrings": "Teardrops, ear cuffs, studs",
+          "glasses": "Cat-eye, oval, no sharp edges",
+          "hats": "Fedora, knit beanie, beret worn back",
+          "necklines": "Boat, round, turtleneck",
+          "hair": "Bangs, volume at the forehead and nape, side braids"
+        },
+        "triangle": {
+          "name": "Triangle",
+          "summary": "A jaw wider than the forehead. Volume on top brings balance.",
+          "earrings": "Studs, ear cuffs, small pieces high on the ear",
+          "glasses": "Cat-eye, frames with emphasis on top",
+          "hats": "Wide brim, floppy sun hat",
+          "necklines": "Boat, off-the-shoulder, wide V-neck",
+          "hair": "Volume at the crown, bangs, high updos"
+        }
+      }
+    },
+    "colorwheel": {
+      "title": "Color combiner for your boho outfits",
+      "heading": "Color combiner",
+      "eyebrow": "Harmonies on the color wheel",
+      "description": "Pick a color on the color wheel and a harmony, then see how a boho outfit would look: complementary, analogous, triadic and monochrome, with their color codes.",
+      "intro": "Tap a color on the wheel to use it as your base, then choose a harmony. The figure shows the 60-30-10 split: base, secondary and accent.",
+      "baseLabel": "Base color",
+      "harmonyLabel": "Harmony",
+      "previewLabel": "Preview of an outfit in these colors",
+      "outfitBase": "Dress (60%)",
+      "outfitSecond": "Kimono (30%)",
+      "outfitAccent": "Accessories (10%)",
+      "copy": "Copy",
+      "copied": "Copied",
+      "readGuide": "Read the guide to combining colors",
+      "noscript": "The color combiner needs JavaScript. You can read the guide to combining colors.",
+      "harmonies": {
+        "complementary": {
+          "name": "Complementary",
+          "tip": "Two opposite colors: maximum contrast. Use one as the base and the other only as an accent."
+        },
+        "analogous": {
+          "name": "Analogous",
+          "tip": "Three neighboring colors: a calm, very boho harmony, perfect for earth tones."
+        },
+        "triadic": {
+          "name": "Triadic",
+          "tip": "Three evenly spaced colors: cheerful and balanced. Tone down two of them."
+        },
+        "split": {
+          "name": "Split-complementary",
+          "tip": "The base plus the two neighbors of its opposite: contrast with less tension."
+        },
+        "monochrome": {
+          "name": "Monochrome",
+          "tip": "One color in several intensities: elegant and simple. Play with textures."
+        }
+      },
+      "hues": [
+        "Terracotta",
+        "Ochre",
+        "Mustard",
+        "Olive",
+        "Sage",
+        "Emerald",
+        "Turquoise",
+        "Indigo",
+        "Lavender",
+        "Plum",
+        "Burgundy",
+        "Coral"
+      ]
+    }
+  },
+  "diagrams": {
+    "styleFormula": {
+      "caption": "The formula for a boho look: a base, a layer, an accessory and shoes.",
+      "base": "Base",
+      "layer": "Layer",
+      "accessory": "Accessory",
+      "shoes": "Shoes",
+      "look": "Your look"
+    },
+    "seasons": {
+      "caption": "The four color seasons by temperature (cool or warm) and depth (light or deep).",
+      "warm": "Warm",
+      "cool": "Cool",
+      "light": "Light",
+      "deep": "Deep",
+      "spring": "Spring",
+      "summer": "Summer",
+      "autumn": "Autumn",
+      "winter": "Winter"
+    },
+    "seasonPalette": {
+      "caption": "{season} palette: colors that flatter you and colors better kept away from your face.",
+      "wear": "Flatters you",
+      "avoid": "Away from face"
+    },
+    "undertone": {
+      "caption": "Four at-home tests to find your skin undertone.",
+      "veins": "Veins",
+      "metals": "Metals",
+      "white": "White",
+      "sun": "Sun",
+      "cool": "Cool",
+      "warm": "Warm",
+      "neutral": "Neutral",
+      "silver": "Silver",
+      "gold": "Gold",
+      "pureWhite": "Pure white",
+      "cream": "Ecru",
+      "burns": "Burns",
+      "tans": "Tans"
+    },
+    "metals": {
+      "caption": "Which metal brightens each skin undertone.",
+      "gold": "Gold",
+      "silver": "Silver",
+      "rose": "Rose gold",
+      "brass": "Bronze, brass",
+      "cool": "Cool undertone",
+      "warm": "Warm undertone",
+      "neutral": "Neutral: all",
+      "olive": "Olive"
+    },
+    "contrast": {
+      "caption": "Personal contrast: the difference in lightness between skin, hair and eyes.",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "tip": "The more contrast you have, the more intensity your looks can take."
+    },
+    "faceMeasure": {
+      "caption": "How to measure your face: forehead, cheekbones, jaw and length.",
+      "forehead": "Forehead",
+      "cheekbones": "Cheekbones",
+      "jaw": "Jaw",
+      "length": "Length"
+    },
+    "faces": {
+      "caption": "The seven most common face shapes.",
+      "oval": "Oval",
+      "round": "Round",
+      "square": "Square",
+      "oblong": "Oblong",
+      "heart": "Heart",
+      "diamond": "Diamond",
+      "triangle": "Triangle"
+    },
+    "faceAccessories": {
+      "earringsCaption": "Which earrings balance each face shape.",
+      "glassesCaption": "Which sunglasses frames balance each face shape.",
+      "hatsCaption": "Which hats balance each face shape.",
+      "earrings": {
+        "oval": "Chandelier",
+        "round": "Long drop",
+        "square": "Hoops",
+        "oblong": "Cluster",
+        "heart": "Teardrop",
+        "diamond": "Ear cuff",
+        "triangle": "Stud"
+      },
+      "glasses": {
+        "oval": "Aviator",
+        "round": "Rectangular",
+        "square": "Round",
+        "oblong": "Oversized",
+        "heart": "Rimless",
+        "diamond": "Cat-eye",
+        "triangle": "Cat-eye"
+      },
+      "hats": {
+        "oval": "Fedora",
+        "round": "High crown",
+        "square": "Sun hat",
+        "oblong": "Boater",
+        "heart": "Mid brim",
+        "diamond": "Beret",
+        "triangle": "Wide brim"
+      }
+    },
+    "body": {
+      "caption": "Five body shapes based on the relationship between shoulders, waist and hips.",
+      "A": "Triangle",
+      "V": "Inverted triangle",
+      "H": "Rectangle",
+      "X": "Hourglass",
+      "O": "Oval",
+      "shoulders": "Shoulders",
+      "waist": "Waist",
+      "hips": "Hips"
+    },
+    "proportions": {
+      "caption": "The rule of thirds: dividing a look into 1/3 and 2/3 lengthens and balances.",
+      "third": "1/3",
+      "twoThirds": "2/3",
+      "half": "1/2",
+      "balanced": "Balanced",
+      "flat": "Split in half"
+    },
+    "necklines": {
+      "caption": "Eight common necklines and collars in boho fashion.",
+      "v": "V-neck",
+      "round": "Round",
+      "boat": "Boat",
+      "square": "Square",
+      "sweetheart": "Sweetheart",
+      "halter": "Halter",
+      "offShoulder": "Off-shoulder",
+      "turtleneck": "Turtleneck"
+    },
+    "necklaces": {
+      "caption": "Necklace lengths: where each one falls.",
+      "choker": "Choker",
+      "princess": "Princess",
+      "matinee": "Matinee",
+      "opera": "Opera",
+      "rope": "Lariat"
+    },
+    "hair": {
+      "caption": "The four hair types by natural shape.",
+      "t1": "Straight",
+      "t2": "Wavy",
+      "t3": "Curly",
+      "t4": "Coily or afro"
+    },
+    "braids": {
+      "caption": "Five boho braids that work with almost any length.",
+      "crown": "Crown",
+      "fishtail": "Fishtail",
+      "dutch": "Dutch",
+      "halfUp": "Half-up",
+      "thin": "Thin braids"
+    },
+    "makeup": {
+      "caption": "Map of a sun-kissed boho makeup look: where each product goes.",
+      "bronzer": "Bronzer",
+      "blush": "Blush",
+      "highlighter": "Highlighter",
+      "lips": "Lips",
+      "brows": "Natural brows"
+    },
+    "wheel": {
+      "caption": "Color wheel harmony: {harmony}.",
+      "complementary": "complementary",
+      "analogous": "analogous",
+      "triadic": "triadic",
+      "split": "split-complementary",
+      "monochrome": "monochromatic"
+    },
+    "rule": {
+      "caption": "The 60-30-10 rule applied to a boho look.",
+      "main": "Base",
+      "second": "Secondary",
+      "accent": "Accent"
+    },
+    "prints": {
+      "caption": "Mixing prints: vary the scale and repeat a shared color.",
+      "small": "Small",
+      "medium": "Medium",
+      "large": "Large",
+      "thread": "Shared color"
+    },
+    "capsule": {
+      "caption": "A capsule wardrobe: a few pieces that all go together.",
+      "tops": "Tops",
+      "bottoms": "Bottoms",
+      "layers": "Layers",
+      "shoes": "Shoes",
+      "looks": "30+ looks"
+    }
   }
 }

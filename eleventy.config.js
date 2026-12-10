@@ -11,6 +11,7 @@ import { renderOgImages, renderIcons } from "./lib/og.js";
 import { schemaGraph } from "./lib/schema.js";
 import { LANGS, CATEGORIES, DEFAULT_LANG, X_DEFAULT_LANG, HREFLANG, route, langFromInput, langFromUrl, fmt, setTopicSlugs } from "./lib/i18n.js";
 import { PALETTES, QUIZ_STYLES } from "./lib/palettes.js";
+import { diagram, DIAGRAM_NAMES, SEASON_COLORS, WHEEL, HARMONIES, FACE, facePath } from "./lib/diagrams.js";
 import site from "./src/_data/site.js";
 
 const require = createRequire(import.meta.url);
@@ -40,7 +41,7 @@ let ogCards = [];
 
 function resolveKey(key, lang) {
   if (key.startsWith("hub:")) return route("hub", lang, key.slice(4));
-  if (["glossary", "quiz", "palette", "topics", "about", "search", "home"].includes(key)) return route(key, lang);
+  if (["glossary", "quiz", "palette", "topics", "about", "search", "home", "colortest", "faceshape", "colorwheel"].includes(key)) return route(key, lang);
   const entry = TMAP[key];
   if (!entry) throw new Error(`[boho] {% link "${key}" %}: no existe ningún artículo con esa clave`);
   return (entry[lang] || entry[DEFAULT_LANG]).url;
@@ -228,6 +229,15 @@ export default function (eleventyConfig) {
     const lang = this.page?.inputPath?.includes("/content/") ? langFromInput(this.page.inputPath) : langFromUrl(this.page?.url);
     return resolveKey(key, lang);
   });
+  // Diagrama explicativo de la Guía de estilo, con los textos del idioma de la página.
+  eleventyConfig.addShortcode("diagram", function (name, arg) {
+    const lang = this.page?.inputPath?.includes("/content/") ? langFromInput(this.page.inputPath) : langFromUrl(this.page?.url);
+    return `\n\n${diagram(name, arg, dict(lang).diagrams)}\n\n`;
+  });
+  eleventyConfig.addGlobalData("diagramNames", DIAGRAM_NAMES);
+  eleventyConfig.addFilter("diagram", (name, arg, lang) => diagram(name, arg, dict(lang).diagrams));
+  eleventyConfig.addFilter("facePath", (shape, cx = 0, cy = 0, sc = 1) => facePath(FACE[shape], cx, cy, sc));
+  eleventyConfig.addGlobalData("styleData", { seasons: SEASON_COLORS, wheel: WHEEL, harmonies: HARMONIES, faces: Object.fromEntries(Object.entries(FACE).map(([k, f]) => [k, facePath(f, 0, 0, 1)])) });
   let motifCounter = 0;
   eleventyConfig.addShortcode("motif", (name, cls = "", title = "") => {
     motifCounter += 1;

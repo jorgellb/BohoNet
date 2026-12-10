@@ -1,0 +1,67 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('colortest') }}"
+pageId: colortest
+motif: abanico
+pageClass: page-tool page-colortest
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.colortest.title }}"
+  heading: "{{ i18n[lang].tools.colortest.heading }}"
+  navLabel: "{{ i18n[lang].tools.colortest.heading }}"
+  eyebrow: "{{ i18n[lang].tools.colortest.eyebrow }}"
+  description: "{{ i18n[lang].tools.colortest.description }}"
+  lead: "{{ i18n[lang].tools.colortest.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set ct = t.tools.colortest -%}
+<div class="quiz ct" data-colortest hidden>
+  <div class="quiz-stage" aria-live="polite">
+    <div class="quiz-start">
+      <div class="quiz-orb" aria-hidden="true">{% motif "abanico" %}</div>
+      <button class="btn btn-sun" type="button" data-ct-start>{{ ct.start }}</button>
+    </div>
+    {%- for q in ct.questions %}
+    <fieldset class="quiz-q" data-q="{{ loop.index0 }}" hidden>
+      <legend><span class="quiz-count">{{ ct.progress | fmt({ i: loop.index, n: ct.questions.length }) }}</span>{{ q.q }}</legend>
+      <div class="quiz-answers">
+        {%- for a in q.a %}<button type="button" class="quiz-a" data-a="{{ loop.index0 }}">{{ a }}</button>{%- endfor %}
+      </div>
+      {%- if not loop.first %}<button type="button" class="quiz-back" data-ct-back>← {{ ct.back }}</button>{% endif %}
+    </fieldset>
+    {%- endfor %}
+    {%- for key in ["spring", "summer", "autumn", "winter"] %}
+    {%- set se = ct.seasons[key] %}
+    <section class="ct-result" data-season="{{ key }}" hidden tabindex="-1" aria-labelledby="ct-{{ key }}">
+      <p class="tag-hand">{{ ct.resultEyebrow }}</p>
+      <h2 id="ct-{{ key }}">{{ se.name }}</h2>
+      <p class="ct-summary">{{ se.summary }}</p>
+      {{ "season-palette" | diagram(key, lang) | safe }}
+      <dl class="ct-facts">
+        <div><dt>{{ ct.neutralsLabel }}</dt><dd>{{ se.neutrals }}</dd></div>
+        <div><dt>{{ ct.metalsLabel }}</dt><dd>{{ se.metals }}</dd></div>
+        <div><dt>Boho</dt><dd>{{ se.boho }}</dd></div>
+      </dl>
+      <p class="ctas"><a class="btn btn-sun" href="{{ 'colores-boho-colorimetria' | linkTo(lang) }}">{{ ct.readColors }}</a> <a class="btn btn-ghost" href="{{ 'colorimetria-estaciones' | linkTo(lang) }}">{{ ct.readGuide }}</a> <button type="button" class="btn btn-ghost" data-ct-restart>↺ {{ ct.restart }}</button></p>
+    </section>
+    {%- endfor %}
+  </div>
+  <div class="quiz-progress" aria-hidden="true"><span></span></div>
+  <p class="pg-tip">{{ ct.note }}</p>
+</div>
+<noscript><p>{{ ct.noscript }} <a href="{{ 'colorimetria-estaciones' | linkTo(lang) }}">{{ ct.readGuide }}</a></p></noscript>
+<div class="tool-static">
+  {{ "seasons-wheel" | diagram(undefined, lang) | safe }}
+  <div class="grid grid-2 ct-cards">
+    {%- for key in ["spring", "summer", "autumn", "winter"] %}
+    {%- set se = ct.seasons[key] %}
+    <section class="ct-card" aria-labelledby="cs-{{ key }}">
+      <h2 id="cs-{{ key }}">{{ se.name }}</h2>
+      <ul class="ct-dots" aria-hidden="true">{% for c in styleData.seasons[key].wear %}<li style="--sw:{{ c }}"></li>{% endfor %}</ul>
+      <p>{{ se.summary }}</p>
+      <p><strong>{{ ct.metalsLabel }}:</strong> {{ se.metals }}</p>
+    </section>
+    {%- endfor %}
+  </div>
+</div>

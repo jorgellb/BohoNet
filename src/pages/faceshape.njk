@@ -1,0 +1,67 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('faceshape') }}"
+pageId: faceshape
+motif: rostro
+pageClass: page-tool page-faceshape
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.faceshape.title }}"
+  heading: "{{ i18n[lang].tools.faceshape.heading }}"
+  navLabel: "{{ i18n[lang].tools.faceshape.heading }}"
+  eyebrow: "{{ i18n[lang].tools.faceshape.eyebrow }}"
+  description: "{{ i18n[lang].tools.faceshape.description }}"
+  lead: "{{ i18n[lang].tools.faceshape.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set fs = t.tools.faceshape -%}
+{%- set shapes = ["oval", "round", "square", "oblong", "heart", "diamond", "triangle"] -%}
+<div class="fs" data-faceshape hidden data-invalid="{{ fs.invalid }}">
+  <form class="fs-form" novalidate>
+    <div class="fs-measure">{{ "face-measure" | diagram(undefined, lang) | safe }}</div>
+    <div class="fs-fields">
+      {%- for key in ["forehead", "cheekbones", "jaw", "length"] %}
+      <label class="fs-field"><span class="fs-num">{{ loop.index }}</span><span class="fs-label"><strong>{{ fs.fields[key].label }}</strong><small>{{ fs.fields[key].help }}</small></span>
+        <span class="fs-input"><input type="number" inputmode="decimal" min="5" max="40" step="0.1" name="fs-{{ key }}" required><span>{{ fs.unit }}</span></span></label>
+      {%- endfor %}
+      <fieldset class="fs-jaw"><legend>{{ fs.jawLabel }}</legend>
+        <label><input type="radio" name="jaw-type" value="soft" checked> {{ fs.jawSoft }}</label>
+        <label><input type="radio" name="jaw-type" value="sharp"> {{ fs.jawSharp }}</label>
+      </fieldset>
+      <p class="fs-error" role="alert" hidden></p>
+      <button class="btn btn-sun" type="submit">{{ fs.calculate }}</button>
+    </div>
+  </form>
+  <div class="fs-results" aria-live="polite">
+    {%- for k in shapes %}
+    {%- set sh = fs.shapes[k] %}
+    <section class="fs-result" data-shape="{{ k }}" hidden tabindex="-1" aria-labelledby="fr-{{ k }}">
+      <svg class="fs-face" viewBox="-60 -60 120 120" aria-hidden="true"><path d="{{ k | facePath(0, 0, 1.1) }}"/><g class="fs-eyes"><circle cx="-10" cy="-4" r="2.4"/><circle cx="10" cy="-4" r="2.4"/></g><path class="fs-smile" d="M-7 18 q7 4 14 0"/></svg>
+      <div>
+        <p class="tag-hand">{{ fs.resultEyebrow }}</p>
+        <h2 id="fr-{{ k }}">{{ sh.name }}</h2>
+        <p>{{ sh.summary }}</p>
+        <dl class="ct-facts">
+          <div><dt>{{ fs.recEarrings }}</dt><dd>{{ sh.earrings }}</dd></div>
+          <div><dt>{{ fs.recGlasses }}</dt><dd>{{ sh.glasses }}</dd></div>
+          <div><dt>{{ fs.recHats }}</dt><dd>{{ sh.hats }}</dd></div>
+          <div><dt>{{ fs.recNecklines }}</dt><dd>{{ sh.necklines }}</dd></div>
+          <div><dt>{{ fs.recHair }}</dt><dd>{{ sh.hair }}</dd></div>
+        </dl>
+        <p class="ctas"><a class="btn btn-sun" href="{{ 'complementos-forma-de-cara' | linkTo(lang) }}">{{ fs.readAccessories }}</a> <a class="btn btn-ghost" href="{{ 'formas-de-cara' | linkTo(lang) }}">{{ fs.readGuide }}</a></p>
+      </div>
+    </section>
+    {%- endfor %}
+  </div>
+  <p class="pg-tip">{{ fs.note }}</p>
+</div>
+<noscript><p>{{ fs.noscript }}</p></noscript>
+<div class="tool-static">
+  <h2>{{ fs.tryOthers }}</h2>
+  {{ "face-shapes" | diagram(undefined, lang) | safe }}
+  <div class="table-wrap"><table class="fs-table">
+    <thead><tr><th scope="col"></th><th scope="col">{{ fs.recEarrings }}</th><th scope="col">{{ fs.recGlasses }}</th><th scope="col">{{ fs.recHats }}</th><th scope="col">{{ fs.recNecklines }}</th></tr></thead>
+    <tbody>{% for k in shapes %}{% set sh = fs.shapes[k] %}<tr><th scope="row">{{ sh.name }}</th><td>{{ sh.earrings }}</td><td>{{ sh.glasses }}</td><td>{{ sh.hats }}</td><td>{{ sh.necklines }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</div>

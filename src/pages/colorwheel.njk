@@ -1,0 +1,69 @@
+---
+layout: page.njk
+pagination: { data: langs, size: 1, alias: lang, addAllPagesToCollections: true }
+permalink: "{{ lang | route('colorwheel') }}"
+pageId: colorwheel
+motif: flor
+pageClass: page-tool page-colorwheel
+webApp: true
+eleventyComputed:
+  title: "{{ i18n[lang].tools.colorwheel.title }}"
+  heading: "{{ i18n[lang].tools.colorwheel.heading }}"
+  navLabel: "{{ i18n[lang].tools.colorwheel.heading }}"
+  eyebrow: "{{ i18n[lang].tools.colorwheel.eyebrow }}"
+  description: "{{ i18n[lang].tools.colorwheel.description }}"
+  lead: "{{ i18n[lang].tools.colorwheel.intro }}"
+---
+{%- set t = i18n[lang] -%}
+{%- set cw = t.tools.colorwheel -%}
+{%- set hs = ["complementary", "analogous", "triadic", "split", "monochrome"] -%}
+<div class="cw" data-colorwheel hidden data-copied="{{ cw.copied }}" data-copy="{{ cw.copy }}">
+  <div class="cw-main">
+    <div class="cw-wheel">
+      <svg viewBox="-130 -130 260 260" role="group" aria-label="{{ cw.baseLabel }}">
+        {%- for c in styleData.wheel %}
+        <path class="cw-seg" data-i="{{ loop.index0 }}" fill="{{ c }}" d=""/>
+        {%- endfor %}
+        <path class="cw-shape" d=""/>
+        <g class="cw-dots"></g>
+      </svg>
+    </div>
+    <figure class="cw-look">
+      <svg viewBox="-60 -90 120 180" role="img" aria-label="{{ cw.previewLabel }}">
+        <circle cx="0" cy="-58" r="10" fill="#C68E6B"/>
+        <path d="M-11 -60 q2 -14 11 -14 q12 0 12 16 q0 18 4 28 q-8 -2 -10 -14 q-4 -6 -6 -16 q-6 8 -11 12z" fill="#4A2E22"/>
+        <ellipse class="cw-acc" cx="0" cy="-66" rx="22" ry="5"/><path class="cw-acc" d="M-10 -66 q0 -12 10 -12 q10 0 10 12z"/>
+        <path d="M-4 -48 h8 v6 h-8z" fill="#C68E6B"/><path d="M-9 30 V75 M9 30 V75" stroke="#C68E6B" stroke-width="5"/>
+        <path class="cw-base" d="M-12 -42 h24 l6 26 l14 50 q-32 8 -64 0 l14 -50z"/>
+        <path class="cw-second" d="M-14 -42 l-12 6 l-6 40 l8 2 l6 -30 l2 50 h8 l2 -68z M14 -42 l12 6 l6 40 l-8 2 l-6 -30 l-2 50 h-8 l-2 -68z"/>
+        <path class="cw-acc-s" d="M-12 -34 q12 22 24 0" fill="none" stroke-width="2"/><circle class="cw-acc" cx="0" cy="-22" r="3"/>
+        <path class="cw-acc" d="M-14 74 h10 v6 h-12z M4 74 h10 l2 6 h-12z"/>
+      </svg>
+      <figcaption><ul class="cw-legend"><li data-role="0">{{ cw.outfitBase }}</li><li data-role="1">{{ cw.outfitSecond }}</li><li data-role="2">{{ cw.outfitAccent }}</li></ul></figcaption>
+    </figure>
+  </div>
+  <div class="cw-controls">
+    <div class="cw-hues" role="radiogroup" aria-label="{{ cw.baseLabel }}">
+      {%- for c in styleData.wheel %}<button type="button" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-hue="{{ loop.index0 }}" style="--sw:{{ c }}" title="{{ cw.hues[loop.index0] }}"><span class="visually-hidden">{{ cw.hues[loop.index0] }}</span></button>{% endfor %}
+    </div>
+    <div class="pg-moods cw-harmonies" role="radiogroup" aria-label="{{ cw.harmonyLabel }}">
+      {%- for h in hs %}<button type="button" role="radio" aria-checked="{{ 'true' if loop.first else 'false' }}" data-harmony="{{ h }}">{{ cw.harmonies[h].name }}</button>{% endfor %}
+    </div>
+    <p class="cw-tip" aria-live="polite"></p>
+    <ol class="cw-chips"></ol>
+  </div>
+  <script type="application/json" data-cw-data>{{ { wheel: styleData.wheel, harmonies: styleData.harmonies, tips: cw.harmonies, hues: cw.hues } | json | safe }}</script>
+</div>
+<noscript><p>{{ cw.noscript }} <a href="{{ 'combinar-colores-ropa' | linkTo(lang) }}">{{ cw.readGuide }}</a></p></noscript>
+<div class="tool-static">
+  <div class="grid grid-2">
+    {%- for h in hs %}
+    <section aria-labelledby="ch-{{ h }}">
+      {{ "color-wheel" | diagram(h, lang) | safe }}
+      <h2 id="ch-{{ h }}">{{ cw.harmonies[h].name }}</h2>
+      <p>{{ cw.harmonies[h].tip }}</p>
+    </section>
+    {%- endfor %}
+  </div>
+  <p class="ctas"><a class="btn btn-sun" href="{{ 'combinar-colores-ropa' | linkTo(lang) }}">{{ cw.readGuide }}</a></p>
+</div>

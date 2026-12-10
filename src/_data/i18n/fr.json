@@ -16,7 +16,8 @@
     "palette": "Palettes",
     "menu": "Menu",
     "language": "Langue",
-    "themeToggle": "Basculer entre coucher de soleil et nuit étoilée"
+    "themeToggle": "Basculer entre coucher de soleil et nuit étoilée",
+    "guide": "Guide de style"
   },
   "a11y": {
     "skip": "Aller au contenu",
@@ -60,6 +61,18 @@
         "Le style bohème n'est pas un style unique, mais une famille. Il existe des maisons bohèmes presque nues et d'autres pleines de velours ; des garde-robes de lin blanc et d'autres de velours côtelé moutarde.",
         "Chaque guide explique les clés d'une variante, sa palette, comment l'adopter chez vous et dans votre garde-robe, et en quoi elle se distingue de ses voisines. Si vous ne savez pas par où commencer, faites le test."
       ]
+    },
+    "guide": {
+      "label": "Guide de style",
+      "eyebrow": "S'habiller, se coiffer, assortir",
+      "heading": "Guide de style bohème",
+      "title": "Guide de style bohème : colorimétrie, visage, silhouette",
+      "description": "Apprenez à vous mettre en valeur en style bohème : colorimétrie, sous-ton, morphologie du visage, silhouette, cheveux, maquillage, couleurs, imprimés et bijoux.",
+      "intro": [
+        "Bien s'habiller ne consiste pas à suivre des règles, mais à vous connaître : quelles couleurs illuminent votre visage, quels décolletés et quelles longueurs équilibrent votre silhouette, quelles boucles d'oreilles accompagnent vos traits et quelle coiffure fonctionne vraiment avec vos cheveux.",
+        "Ce guide réunit tout ce qu'il faut pour le faire dans l'esprit bohème : colorimétrie, sous-ton, morphologie du visage, silhouette et proportions, cheveux, maquillage, associations de couleurs et d'imprimés, choix des bijoux et des accessoires. Et trois outils interactifs pour tout découvrir en quelques minutes."
+      ],
+      "toolsTitle": "À découvrir en une minute"
     }
   },
   "home": {
@@ -121,7 +134,10 @@
       }
     ],
     "sceneTitle": "Coucher de soleil sur le désert vu à travers une arche, avec des dunes, de l’herbe de la pampa et un soleil rayé style années 70",
-    "sceneHintNight": "Touchez la lune pour faire revenir l’aube"
+    "sceneHintNight": "Touchez la lune pour faire revenir l’aube",
+    "guideEyebrow": "Se mettre en valeur",
+    "guideTitle": "Guide de style bohème",
+    "guideLead": "Colorimétrie, morphologie du visage, silhouette, cheveux, maquillage et art d'assortir : tout pour vous habiller en style bohème et vous sentir vous-même."
   },
   "article": {
     "by": "Par",
@@ -180,7 +196,12 @@
       "pequenos-espacios": "Petits espaces",
       "hombre": "Homme",
       "crochet": "Crochet",
-      "inspiracion": "Inspiration"
+      "inspiracion": "Inspiration",
+      "colorimetria": "Colorimétrie",
+      "rostro": "Morphologie du visage",
+      "pelo": "Cheveux",
+      "maquillaje": "Maquillage",
+      "siluetas": "Silhouettes"
     }
   },
   "search": {
@@ -381,5 +402,480 @@
     "allTopics": "Tous les thèmes",
     "rss": "S'abonner par RSS",
     "tools": "Outils"
+  },
+  "tools": {
+    "colortest": {
+      "title": "Test de colorimétrie : trouvez votre saison de couleur",
+      "heading": "Test de colorimétrie",
+      "eyebrow": "Printemps, été, automne ou hiver ?",
+      "description": "Répondez à sept questions sur votre peau, vos cheveux et vos yeux : saison colorimétrique, palette bohème, métaux qui vous vont bien et couleurs à éviter.",
+      "intro": "Faites-le à la lumière naturelle, sans maquillage et les cheveux dégagés du visage. En cas d'hésitation, choisissez la réponse la plus proche.",
+      "start": "Commencer le test",
+      "back": "Retour",
+      "restart": "Refaire le test",
+      "progress": "Question {i} sur {n}",
+      "resultEyebrow": "Votre saison colorimétrique est",
+      "paletteLabel": "Votre palette",
+      "avoidLabel": "À éloigner du visage",
+      "metalsLabel": "Métaux",
+      "neutralsLabel": "Vos neutres bohème",
+      "readGuide": "Lire le guide de colorimétrie",
+      "readColors": "Couleurs bohème pour votre saison",
+      "note": "C'est une indication : la lumière, le bronzage ou une coloration modifient la perception. Essayez des tissus de votre palette devant le miroir pour confirmer.",
+      "noscript": "Le test nécessite JavaScript. En attendant, vous pouvez lire le guide de colorimétrie.",
+      "questions": [
+        {
+          "q": "Regardez les veines de votre poignet à la lumière naturelle. De quelle couleur sont-elles ?",
+          "a": [
+            "Bleutées ou violacées",
+            "Verdâtres ou olive",
+            "Un mélange, je ne sais pas trop"
+          ]
+        },
+        {
+          "q": "Quel métal illumine le plus votre visage ?",
+          "a": [
+            "L'argent",
+            "L'or",
+            "Les deux de la même façon"
+          ]
+        },
+        {
+          "q": "Comment votre peau réagit-elle au soleil ?",
+          "a": [
+            "Je brûle facilement et je bronze à peine",
+            "Je brûle un peu, puis je bronze",
+            "Je bronze facilement, avec un teint doré",
+            "Je ne brûle presque jamais ; ma peau est foncée et s'intensifie"
+          ]
+        },
+        {
+          "q": "Quelle est votre couleur de cheveux naturelle ?",
+          "a": [
+            "Blond clair ou cendré",
+            "Blond doré ou roux clair",
+            "Châtain moyen",
+            "Roux intense ou cuivré",
+            "Brun foncé ou noir",
+            "Gris ou argenté"
+          ]
+        },
+        {
+          "q": "De quelle couleur sont vos yeux ?",
+          "a": [
+            "Bleu ou gris clair",
+            "Vert, noisette ou turquoise",
+            "Marron clair ou miel",
+            "Marron foncé ou noir"
+          ]
+        },
+        {
+          "q": "Près de votre visage, qu'est-ce qui vous met le plus en valeur ?",
+          "a": [
+            "Le blanc pur",
+            "Le blanc cassé, l'écru ou l'ivoire",
+            "Cela m'est égal"
+          ]
+        },
+        {
+          "q": "Quel contraste y a-t-il entre votre peau, vos cheveux et vos yeux ?",
+          "a": [
+            "Faible : tout se fond, des tons proches",
+            "Moyen",
+            "Fort : cheveux ou yeux très foncés avec une peau claire, ou des traits très marqués"
+          ]
+        }
+      ],
+      "seasons": {
+        "spring": {
+          "name": "Printemps",
+          "summary": "Chaude et lumineuse. Les couleurs claires et vives à base dorée vous vont bien : corail, pêche, turquoise, vert pomme, camel clair.",
+          "neutrals": "Camel, ivoire, beige doré, bleu marine clair",
+          "metals": "Or jaune, or rose, laiton poli",
+          "boho": "Voiles corail, crochet ivoire, turquoises et cuir miel."
+        },
+        "summer": {
+          "name": "Été",
+          "summary": "Froide et douce. Les tons poudrés et frais vous mettent en valeur : rose pâle, lavande, bleu grisé, mauve, vert sauge.",
+          "neutrals": "Gris pierre, bleu grisé, rose taupe, blanc doux",
+          "metals": "Argent, or blanc, or rose mat",
+          "boho": "Lins délavés bleu poudré, dentelle blanc doux, nacre et argent vieilli."
+        },
+        "autumn": {
+          "name": "Automne",
+          "summary": "Chaude et profonde. C'est la saison la plus bohème : terracotta, moutarde, rouille, vert olive, chocolat et brique.",
+          "neutrals": "Camel, chocolat, kaki, écru",
+          "metals": "Or vieilli, bronze, cuivre, laiton",
+          "boho": "Daim, velours côtelé moutarde, paisley brique, ambre et turquoise verdâtre."
+        },
+        "winter": {
+          "name": "Hiver",
+          "summary": "Froide et intense. Vous brillez avec des couleurs pures et contrastées : tons bijou, bordeaux, émeraude, bleu encre, blanc net et noir.",
+          "neutrals": "Noir, blanc pur, gris anthracite, bleu encre",
+          "metals": "Argent, platine, or blanc",
+          "boho": "Velours en tons bijou, blanc pur brodé de noir, argent et pierres intenses."
+        }
+      }
+    },
+    "faceshape": {
+      "title": "Calculateur de morphologie du visage : trouvez la vôtre",
+      "heading": "Calculateur de morphologie du visage",
+      "eyebrow": "Mesurez, comparez, découvrez",
+      "description": "Saisissez quatre mesures de votre visage pour savoir s'il est ovale, rond, carré, allongé, en cœur, diamant ou triangle, et quelles boucles d'oreilles choisir.",
+      "intro": "Il vous faut un mètre ruban souple et un miroir (ou une photo de face). Mesurez en centimètres, les cheveux attachés.",
+      "measureTitle": "Comment mesurer",
+      "fields": {
+        "forehead": {
+          "label": "Front",
+          "help": "D'une tempe à l'autre, à l'endroit le plus large."
+        },
+        "cheekbones": {
+          "label": "Pommettes",
+          "help": "D'une pommette à l'autre, juste sous les yeux."
+        },
+        "jaw": {
+          "label": "Mâchoire",
+          "help": "D'un angle de la mâchoire à l'autre, juste sous les oreilles."
+        },
+        "length": {
+          "label": "Hauteur",
+          "help": "De la naissance des cheveux à la pointe du menton."
+        }
+      },
+      "jawLabel": "Votre mâchoire est…",
+      "jawSoft": "Arrondie",
+      "jawSharp": "Marquée, anguleuse",
+      "unit": "cm",
+      "calculate": "Calculer ma morphologie",
+      "resultEyebrow": "Votre morphologie du visage est",
+      "tryOthers": "Comparer avec les autres formes",
+      "recEarrings": "Boucles d'oreilles",
+      "recGlasses": "Lunettes de soleil",
+      "recHats": "Chapeaux",
+      "recNecklines": "Décolletés",
+      "recHair": "Coiffures",
+      "readGuide": "Lire le guide des morphologies du visage",
+      "readAccessories": "Boucles d'oreilles, lunettes et chapeaux selon votre visage",
+      "invalid": "Vérifiez les mesures : il doit s'agir de nombres entre 5 et 40 cm.",
+      "note": "Beaucoup de visages sont mixtes : si deux formes vous correspondent, gardez les recommandations que vous préférez dans chacune.",
+      "noscript": "Le calculateur nécessite JavaScript. Vous trouverez ci-dessous les sept formes avec leurs recommandations.",
+      "shapes": {
+        "oval": {
+          "name": "Ovale",
+          "summary": "Un peu plus long que large, avec un front légèrement plus large que la mâchoire et des contours doux. Il accepte presque tout.",
+          "earrings": "Presque toutes : chandeliers, créoles, plumes",
+          "glasses": "Aviateur, cat-eye, rondes : toutes",
+          "hats": "Fedora, capeline, béret",
+          "necklines": "Tous ; le V et le bateau sont particulièrement flatteurs",
+          "hair": "Ondulations souples, tresses couronne, raie au milieu"
+        },
+        "round": {
+          "name": "Rond",
+          "summary": "Largeur et hauteur proches, joues pleines et mâchoire douce. Il s'équilibre avec des lignes verticales.",
+          "earrings": "Longues et verticales, goutte allongée, plumes",
+          "glasses": "Rectangulaires, angulaires, cat-eye",
+          "hats": "Fedora à calotte haute, chapeau asymétrique",
+          "necklines": "V profond, sautoirs en Y",
+          "hair": "Volume sur le haut, raie sur le côté, ondulations sous le menton"
+        },
+        "square": {
+          "name": "Carré",
+          "summary": "Front, pommettes et mâchoire de largeur proche, avec une mâchoire marquée. Les courbes l'adoucissent.",
+          "earrings": "Créoles, pièces rondes, pompons",
+          "glasses": "Rondes et ovales façon années 70",
+          "hats": "Capeline souple à large bord, béret",
+          "necklines": "Rond, cœur, bardot",
+          "hair": "Ondulations douces, dégradés qui effleurent la mâchoire, frange rideau"
+        },
+        "oblong": {
+          "name": "Allongé",
+          "summary": "Nettement plus long que large, avec des côtés droits. Il s'équilibre avec de la largeur.",
+          "earrings": "Grosses puces, larges créoles, grappes",
+          "glasses": "Oversize, grandes carrées",
+          "hats": "Large bord et calotte basse : capeline, canotier",
+          "necklines": "Bateau, carré, col montant",
+          "hair": "Volume sur les côtés, frange, ondulations à hauteur du menton"
+        },
+        "heart": {
+          "name": "Cœur",
+          "summary": "Front large et menton étroit ou pointu. Il s'équilibre en donnant du poids à la partie basse.",
+          "earrings": "Chandeliers et gouttes, plus larges en bas",
+          "glasses": "Aviateur, rondes, semi-cerclées",
+          "hats": "Bord moyen, fedora inclinée",
+          "necklines": "V, carré, cœur",
+          "hair": "Volume à hauteur du menton, frange sur le côté"
+        },
+        "diamond": {
+          "name": "Diamant",
+          "summary": "Pommettes larges et marquées, front et menton étroits. Mettez en valeur les pommettes et adoucissez le reste.",
+          "earrings": "Gouttes, ear cuffs, puces",
+          "glasses": "Cat-eye, ovales, sans arêtes",
+          "hats": "Fedora, bonnet en maille, béret porté en arrière",
+          "necklines": "Bateau, rond, col montant",
+          "hair": "Frange, volume sur le front et la nuque, tresses sur les côtés"
+        },
+        "triangle": {
+          "name": "Triangulaire",
+          "summary": "Mâchoire plus large que le front. Il s'équilibre avec du volume en haut.",
+          "earrings": "Puces, ear cuffs, petites pièces en haut",
+          "glasses": "Cat-eye, monture marquée en haut",
+          "hats": "Large bord, capeline",
+          "necklines": "Bateau, épaules nues, large col en V",
+          "hair": "Volume sur le sommet, frange, chignons hauts"
+        }
+      }
+    },
+    "colorwheel": {
+      "title": "Assortiment de couleurs pour vos looks bohème",
+      "heading": "Assortiment de couleurs",
+      "eyebrow": "Harmonies sur le cercle chromatique",
+      "description": "Choisissez une couleur sur le cercle chromatique et une harmonie pour voir un look bohème : complémentaires, analogues, triade ou monochrome, avec les codes.",
+      "intro": "Touchez une couleur du cercle pour en faire votre base et choisissez une harmonie. La figure montre la répartition 60-30-10 : base, secondaire et accent.",
+      "baseLabel": "Couleur de base",
+      "harmonyLabel": "Harmonie",
+      "previewLabel": "Aperçu d'un look avec ces couleurs",
+      "outfitBase": "Robe (60 %)",
+      "outfitSecond": "Kimono (30 %)",
+      "outfitAccent": "Accessoires (10 %)",
+      "copy": "Copier",
+      "copied": "Copié",
+      "readGuide": "Lire le guide pour assortir les couleurs",
+      "noscript": "L'assortiment de couleurs nécessite JavaScript. Vous pouvez lire le guide pour assortir les couleurs.",
+      "harmonies": {
+        "complementary": {
+          "name": "Complémentaire",
+          "tip": "Deux couleurs opposées : contraste maximal. Utilisez l'une en base et l'autre seulement en accent."
+        },
+        "analogous": {
+          "name": "Analogue",
+          "tip": "Trois couleurs voisines : une harmonie paisible et très bohème, parfaite pour les tons terre."
+        },
+        "triadic": {
+          "name": "Triade",
+          "tip": "Trois couleurs équidistantes : joyeuse et équilibrée. Atténuez l'intensité de deux d'entre elles."
+        },
+        "split": {
+          "name": "Complémentaire divisée",
+          "tip": "La base et les deux voisines de sa couleur opposée : du contraste avec moins de tension."
+        },
+        "monochrome": {
+          "name": "Monochrome",
+          "tip": "Une seule couleur à plusieurs intensités : élégant et simple. Jouez avec les textures."
+        }
+      },
+      "hues": [
+        "Terracotta",
+        "Ocre",
+        "Moutarde",
+        "Olive",
+        "Sauge",
+        "Émeraude",
+        "Turquoise",
+        "Indigo",
+        "Lavande",
+        "Prune",
+        "Bordeaux",
+        "Corail"
+      ]
+    }
+  },
+  "diagrams": {
+    "styleFormula": {
+      "caption": "La formule d'un look bohème : une base, une couche, un accessoire et les chaussures.",
+      "base": "Base",
+      "layer": "Couche",
+      "accessory": "Accessoire",
+      "shoes": "Chaussures",
+      "look": "Votre look"
+    },
+    "seasons": {
+      "caption": "Les quatre saisons colorimétriques selon la température (froide ou chaude) et la profondeur (claire ou profonde).",
+      "warm": "Chaud",
+      "cool": "Froid",
+      "light": "Clair",
+      "deep": "Profond",
+      "spring": "Printemps",
+      "summer": "Été",
+      "autumn": "Automne",
+      "winter": "Hiver"
+    },
+    "seasonPalette": {
+      "caption": "Palette {season} : les couleurs qui vous mettent en valeur et celles à éloigner du visage.",
+      "wear": "Vous vont bien",
+      "avoid": "Loin du visage"
+    },
+    "undertone": {
+      "caption": "Quatre tests maison pour découvrir votre sous-ton de peau.",
+      "veins": "Veines",
+      "metals": "Métaux",
+      "white": "Blanc",
+      "sun": "Soleil",
+      "cool": "Froid",
+      "warm": "Chaud",
+      "neutral": "Neutre",
+      "silver": "Argent",
+      "gold": "Or",
+      "pureWhite": "Blanc pur",
+      "cream": "Écru",
+      "burns": "Brûle",
+      "tans": "Bronze"
+    },
+    "metals": {
+      "caption": "Quel métal illumine chaque sous-ton de peau.",
+      "gold": "Or",
+      "silver": "Argent",
+      "rose": "Or rose",
+      "brass": "Bronze, laiton",
+      "cool": "Sous-ton froid",
+      "warm": "Sous-ton chaud",
+      "neutral": "Neutre : tous",
+      "olive": "Olive"
+    },
+    "contrast": {
+      "caption": "Contraste personnel : l'écart de clarté entre la peau, les cheveux et les yeux.",
+      "low": "Faible",
+      "medium": "Moyen",
+      "high": "Fort",
+      "tip": "Plus de contraste, plus d'intensité dans vos looks."
+    },
+    "faceMeasure": {
+      "caption": "Comment mesurer votre visage : front, pommettes, mâchoire et hauteur.",
+      "forehead": "Front",
+      "cheekbones": "Pommettes",
+      "jaw": "Mâchoire",
+      "length": "Hauteur"
+    },
+    "faces": {
+      "caption": "Les sept morphologies de visage les plus courantes.",
+      "oval": "Ovale",
+      "round": "Rond",
+      "square": "Carré",
+      "oblong": "Allongé",
+      "heart": "Cœur",
+      "diamond": "Diamant",
+      "triangle": "Triangle"
+    },
+    "faceAccessories": {
+      "earringsCaption": "Quelles boucles d'oreilles équilibrent chaque morphologie de visage.",
+      "glassesCaption": "Quelles montures de lunettes de soleil équilibrent chaque morphologie de visage.",
+      "hatsCaption": "Quels chapeaux équilibrent chaque morphologie de visage.",
+      "earrings": {
+        "oval": "Chandelier",
+        "round": "Long pendant",
+        "square": "Créoles",
+        "oblong": "Grappe",
+        "heart": "Larme",
+        "diamond": "Ear cuff",
+        "triangle": "Puce"
+      },
+      "glasses": {
+        "oval": "Aviateur",
+        "round": "Rectangle",
+        "square": "Ronde",
+        "oblong": "Oversize",
+        "heart": "Semi-cerclée",
+        "diamond": "Cat-eye",
+        "triangle": "Cat-eye"
+      },
+      "hats": {
+        "oval": "Fedora",
+        "round": "Forme haute",
+        "square": "Capeline",
+        "oblong": "Canotier",
+        "heart": "Bord moyen",
+        "diamond": "Béret",
+        "triangle": "Large bord"
+      }
+    },
+    "body": {
+      "caption": "Cinq silhouettes selon le rapport entre épaules, taille et hanches.",
+      "A": "Triangle",
+      "V": "Triangle inversé",
+      "H": "Rectangle",
+      "X": "Sablier",
+      "O": "Ovale",
+      "shoulders": "Épaules",
+      "waist": "Taille",
+      "hips": "Hanches"
+    },
+    "proportions": {
+      "caption": "La règle des tiers : diviser le look en 1/3 et 2/3 allonge et équilibre.",
+      "third": "1/3",
+      "twoThirds": "2/3",
+      "half": "1/2",
+      "balanced": "Équilibré",
+      "flat": "Coupé en deux"
+    },
+    "necklines": {
+      "caption": "Huit décolletés et cols courants dans la mode bohème.",
+      "v": "En V",
+      "round": "Rond",
+      "boat": "Bateau",
+      "square": "Carré",
+      "sweetheart": "Cœur",
+      "halter": "Halter",
+      "offShoulder": "Bardot",
+      "turtleneck": "Col roulé"
+    },
+    "necklaces": {
+      "caption": "Longueurs de collier : où tombe chacune.",
+      "choker": "Ras-de-cou",
+      "princess": "Princesse",
+      "matinee": "Matinée",
+      "opera": "Opéra",
+      "rope": "Lariat"
+    },
+    "hair": {
+      "caption": "Les quatre types de cheveux selon leur forme naturelle.",
+      "t1": "Lisse",
+      "t2": "Ondulé",
+      "t3": "Bouclé",
+      "t4": "Crépu ou afro"
+    },
+    "braids": {
+      "caption": "Cinq tresses bohème qui conviennent à presque toutes les longueurs.",
+      "crown": "Couronne",
+      "fishtail": "Épi",
+      "dutch": "Hollandaise",
+      "halfUp": "Demi-queue",
+      "thin": "Fines tresses"
+    },
+    "makeup": {
+      "caption": "Carte du maquillage bohème « sun-kissed » : où va chaque produit.",
+      "bronzer": "Bronzer",
+      "blush": "Blush",
+      "highlighter": "Enlumineur",
+      "lips": "Lèvres",
+      "brows": "Sourcils naturels"
+    },
+    "wheel": {
+      "caption": "Harmonie {harmony} sur le cercle chromatique.",
+      "complementary": "complémentaire",
+      "analogous": "analogue",
+      "triadic": "en triade",
+      "split": "complémentaire divisée",
+      "monochrome": "monochrome"
+    },
+    "rule": {
+      "caption": "La règle 60-30-10 appliquée à un look bohème.",
+      "main": "Base",
+      "second": "Secondaire",
+      "accent": "Accent"
+    },
+    "prints": {
+      "caption": "Mixer les imprimés : variez l'échelle et répétez une couleur commune.",
+      "small": "Petit",
+      "medium": "Moyen",
+      "large": "Grand",
+      "thread": "Couleur commune"
+    },
+    "capsule": {
+      "caption": "Une garde-robe capsule : peu de pièces qui se combinent toutes entre elles.",
+      "tops": "Hauts",
+      "bottoms": "Bas",
+      "layers": "Couches",
+      "shoes": "Chaussures",
+      "looks": "+30 looks"
+    }
   }
 }

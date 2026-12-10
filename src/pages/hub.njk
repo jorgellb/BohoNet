@@ -15,4 +15,12 @@ eleventyComputed:
   description: "{{ i18n[hp.lang].categories[hp.cat].description }}"
 ---
 {%- for p in i18n[lang].categories[pageParam].intro %}<p>{{ p }}</p>{% endfor %}
+{%- if pageParam == "guide" %}
+<h2 class="guide-tools-h">{{ i18n[lang].categories.guide.toolsTitle }}</h2>
+<ul class="guide-tools">
+  {%- for tool in [["colortest", "abanico"], ["faceshape", "rostro"], ["colorwheel", "flor"]] %}
+  <li><a class="tool-card" href="{{ lang | route(tool[0]) }}" data-tilt><span class="tool-art" style="{{ tool[1] | motifBg }}">{% motif tool[1] %}</span><span class="tool-body"><strong>{{ i18n[lang].tools[tool[0]].heading }}</strong><span>{{ i18n[lang].tools[tool[0]].eyebrow }}</span></span></a></li>
+  {%- endfor %}
+</ul>
+{%- endif %}
 {%- if pageParam == "styles" %}<p><a class="btn btn-sun" href="{{ lang | route('quiz') }}">{{ i18n[lang].quiz.heading }}</a></p>{% endif %}

@@ -16,7 +16,8 @@
     "palette": "Paletas",
     "menu": "Menú",
     "language": "Idioma",
-    "themeToggle": "Cambiar entre atardecer y noche estrellada"
+    "themeToggle": "Cambiar entre atardecer y noche estrellada",
+    "guide": "Guía de estilo"
   },
   "a11y": {
     "skip": "Saltar al contenido",
@@ -60,6 +61,18 @@
         "El boho no es un único estilo, sino una familia. Hay casas bohemias casi desnudas y otras llenas de terciopelo; armarios de lino blanco y otros de pana mostaza.",
         "Cada guía explica las claves de una variante, su paleta, cómo llevarla a casa y al armario, y en qué se diferencia de sus vecinas. Si no sabes por dónde empezar, haz el test."
       ]
+    },
+    "guide": {
+      "label": "Guía de estilo",
+      "eyebrow": "Vestirte, arreglarte, conjuntar",
+      "heading": "Guía de estilo boho",
+      "title": "Guía de estilo boho: colorimetría, cara, silueta y más",
+      "description": "Aprende a sacarte partido con estilo boho: colorimetría, subtono, forma de cara, silueta, altura, pelo, maquillaje, combinar colores, estampados y joyas.",
+      "intro": [
+        "Vestir bien no va de seguir reglas, sino de conocerte: qué colores encienden tu cara, qué escotes y largos equilibran tu figura, qué pendientes acompañan tus rasgos y qué peinado funciona con tu pelo de verdad.",
+        "Esta guía reúne todo lo que necesitas para hacerlo con espíritu boho: colorimetría, subtono, forma de cara, silueta y proporciones, pelo, maquillaje, cómo combinar colores y estampados y cómo elegir joyas y complementos. Y tres herramientas interactivas para descubrirlo en minutos."
+      ],
+      "toolsTitle": "Descúbrelo en un minuto"
     }
   },
   "home": {
@@ -121,7 +134,10 @@
       }
     ],
     "sceneTitle": "Atardecer en el desierto visto a través de un arco, con dunas, hierba de la pampa y un sol a rayas de estilo setentero",
-    "sceneHintNight": "Toca la luna para que amanezca"
+    "sceneHintNight": "Toca la luna para que amanezca",
+    "guideEyebrow": "Sácate partido",
+    "guideTitle": "Guía de estilo boho",
+    "guideLead": "Colorimetría, forma de cara, silueta, pelo, maquillaje y el arte de conjuntar: todo lo que necesitas para vestirte con estilo boho y sentirte tú."
   },
   "article": {
     "by": "Por",
@@ -180,7 +196,12 @@
       "pequenos-espacios": "Espacios pequeños",
       "hombre": "Hombre",
       "crochet": "Crochet",
-      "inspiracion": "Inspiración"
+      "inspiracion": "Inspiración",
+      "colorimetria": "Colorimetría",
+      "rostro": "Forma de cara",
+      "pelo": "Pelo",
+      "maquillaje": "Maquillaje",
+      "siluetas": "Siluetas"
     }
   },
   "search": {
@@ -381,5 +402,480 @@
     "allTopics": "Todos los temas",
     "rss": "Suscríbete por RSS",
     "tools": "Herramientas"
+  },
+  "tools": {
+    "colortest": {
+      "title": "Test de colorimetría: descubre tu estación de color",
+      "heading": "Test de colorimetría",
+      "eyebrow": "¿Primavera, verano, otoño o invierno?",
+      "description": "Responde siete preguntas sobre tu piel, tu pelo y tus ojos y descubre tu estación de color, tu paleta boho, los metales que te favorecen y qué evitar.",
+      "intro": "Hazlo con luz natural, sin maquillaje y con el pelo apartado de la cara. Si dudas en una respuesta, elige la que más se acerque.",
+      "start": "Empezar el test",
+      "back": "Atrás",
+      "restart": "Repetir el test",
+      "progress": "Pregunta {i} de {n}",
+      "resultEyebrow": "Tu estación de color es",
+      "paletteLabel": "Tu paleta",
+      "avoidLabel": "Mejor lejos de la cara",
+      "metalsLabel": "Metales",
+      "neutralsLabel": "Tus neutros boho",
+      "readGuide": "Leer la guía de colorimetría",
+      "readColors": "Colores boho para tu estación",
+      "note": "Es una orientación: la luz, el bronceado o el tinte cambian la percepción. Pruébate telas de tu paleta frente al espejo para confirmarlo.",
+      "noscript": "El test necesita JavaScript. Mientras tanto, puedes leer la guía de colorimetría.",
+      "questions": [
+        {
+          "q": "Mira las venas de tu muñeca con luz natural. ¿De qué color se ven?",
+          "a": [
+            "Azuladas o violetas",
+            "Verdosas u oliva",
+            "Una mezcla, no lo tengo claro"
+          ]
+        },
+        {
+          "q": "¿Qué metal te ilumina más la cara?",
+          "a": [
+            "La plata",
+            "El oro",
+            "Los dos por igual"
+          ]
+        },
+        {
+          "q": "¿Cómo reacciona tu piel al sol?",
+          "a": [
+            "Me quemo con facilidad y apenas me bronceo",
+            "Me quemo un poco y luego me bronceo",
+            "Me bronceo con facilidad, con un tono dorado",
+            "Casi nunca me quemo; mi piel es oscura y se intensifica"
+          ]
+        },
+        {
+          "q": "¿Cuál es tu color de pelo natural?",
+          "a": [
+            "Rubio claro o ceniza",
+            "Rubio dorado o pelirrojo claro",
+            "Castaño medio",
+            "Pelirrojo intenso o cobrizo",
+            "Castaño oscuro o negro",
+            "Canoso o plateado"
+          ]
+        },
+        {
+          "q": "¿De qué color son tus ojos?",
+          "a": [
+            "Azul o gris claro",
+            "Verde, avellana o turquesa",
+            "Castaño claro o miel",
+            "Castaño oscuro o negro"
+          ]
+        },
+        {
+          "q": "Junto a tu cara, ¿qué te favorece más?",
+          "a": [
+            "Blanco puro",
+            "Blanco roto, crudo o marfil",
+            "Me dan igual"
+          ]
+        },
+        {
+          "q": "¿Cuánto contraste hay entre tu piel, tu pelo y tus ojos?",
+          "a": [
+            "Poco: todo se funde, tonos parecidos",
+            "Medio",
+            "Mucho: pelo u ojos muy oscuros con piel clara, o rasgos muy marcados"
+          ]
+        }
+      ],
+      "seasons": {
+        "spring": {
+          "name": "Primavera",
+          "summary": "Cálida y luminosa. Te sientan los colores claros y vivos con base dorada: coral, melocotón, turquesa, verde manzana, camel claro.",
+          "neutrals": "Camel, marfil, beige dorado, azul marino claro",
+          "metals": "Oro amarillo, oro rosa, latón pulido",
+          "boho": "Gasas color coral, crochet marfil, turquesas y cuero miel."
+        },
+        "summer": {
+          "name": "Verano",
+          "summary": "Fría y suave. Te favorecen los tonos empolvados y frescos: rosa palo, lavanda, azul grisáceo, malva, verde salvia.",
+          "neutrals": "Gris piedra, azul grisáceo, rosa topo, blanco suave",
+          "metals": "Plata, oro blanco, oro rosa mate",
+          "boho": "Linos lavados en azul polvo, encaje blanco suave, nácar y plata envejecida."
+        },
+        "autumn": {
+          "name": "Otoño",
+          "summary": "Cálida y profunda. Es la estación más boho: terracota, mostaza, óxido, verde oliva, chocolate y teja.",
+          "neutrals": "Camel, chocolate, caqui, crudo",
+          "metals": "Oro envejecido, bronce, cobre, latón",
+          "boho": "Ante, pana mostaza, paisley teja, ámbar y turquesa verdosa."
+        },
+        "winter": {
+          "name": "Invierno",
+          "summary": "Fría e intensa. Brillas con colores puros y contrastados: tonos joya, burdeos, esmeralda, azul tinta, blanco nítido y negro.",
+          "neutrals": "Negro, blanco puro, gris carbón, azul tinta",
+          "metals": "Plata, platino, oro blanco",
+          "boho": "Terciopelos en tonos joya, blanco puro con bordado negro, plata y piedras intensas."
+        }
+      }
+    },
+    "faceshape": {
+      "title": "Calculadora de forma de cara: descubre la tuya",
+      "heading": "Calculadora de forma de cara",
+      "eyebrow": "Mide, compara, descubre",
+      "description": "Introduce cuatro medidas de tu cara y descubre si es ovalada, redonda, cuadrada, alargada, corazón, diamante o triangular, y qué pendientes y gafas te van.",
+      "intro": "Necesitas una cinta métrica flexible y un espejo (o una foto de frente). Mide en centímetros y con el pelo recogido.",
+      "measureTitle": "Cómo medir",
+      "fields": {
+        "forehead": {
+          "label": "Frente",
+          "help": "De sien a sien, en la parte más ancha."
+        },
+        "cheekbones": {
+          "label": "Pómulos",
+          "help": "De pómulo a pómulo, justo debajo de los ojos."
+        },
+        "jaw": {
+          "label": "Mandíbula",
+          "help": "De un ángulo de la mandíbula al otro, justo debajo de las orejas."
+        },
+        "length": {
+          "label": "Largo",
+          "help": "Desde el nacimiento del pelo hasta la punta de la barbilla."
+        }
+      },
+      "jawLabel": "Tu mandíbula es…",
+      "jawSoft": "Redondeada",
+      "jawSharp": "Marcada, con ángulo",
+      "unit": "cm",
+      "calculate": "Calcular mi forma de cara",
+      "resultEyebrow": "Tu forma de cara es",
+      "tryOthers": "Compara con las demás formas",
+      "recEarrings": "Pendientes",
+      "recGlasses": "Gafas de sol",
+      "recHats": "Sombreros",
+      "recNecklines": "Escotes",
+      "recHair": "Peinados",
+      "readGuide": "Leer la guía de formas de cara",
+      "readAccessories": "Pendientes, gafas y sombreros según tu cara",
+      "invalid": "Revisa las medidas: deben ser números entre 5 y 40 cm.",
+      "note": "Muchas caras son mixtas: si dos formas te encajan, quédate con las recomendaciones que más te gusten de ambas.",
+      "noscript": "La calculadora necesita JavaScript. Debajo tienes las siete formas con sus recomendaciones.",
+      "shapes": {
+        "oval": {
+          "name": "Ovalada",
+          "summary": "Algo más larga que ancha, con la frente un poco más ancha que la mandíbula y contornos suaves. Admite casi todo.",
+          "earrings": "Casi todos: chandelier, aros, plumas",
+          "glasses": "Aviador, cat-eye, redondas: todas",
+          "hats": "Fedora, pamela, boina",
+          "necklines": "Cualquiera; el pico y el barco lucen especialmente",
+          "hair": "Ondas sueltas, trenzas corona, raya al medio"
+        },
+        "round": {
+          "name": "Redonda",
+          "summary": "Ancho y largo parecidos, mejillas llenas y mandíbula suave. Se equilibra con líneas verticales.",
+          "earrings": "Largos y verticales, gota alargada, plumas",
+          "glasses": "Rectangulares, angulares, cat-eye",
+          "hats": "Fedora de copa alta, sombrero asimétrico",
+          "necklines": "Pico profundo, collares largos en Y",
+          "hair": "Volumen arriba, raya lateral, ondas por debajo del mentón"
+        },
+        "square": {
+          "name": "Cuadrada",
+          "summary": "Frente, pómulos y mandíbula de anchura parecida, con la mandíbula marcada. Las curvas la suavizan.",
+          "earrings": "Aros, piezas redondas, borlas",
+          "glasses": "Redondas y ovaladas setenteras",
+          "hats": "Pamela de ala ancha flexible, boina",
+          "necklines": "Redondo, corazón, campesino",
+          "hair": "Ondas suaves, capas que rozan la mandíbula, flequillo cortina"
+        },
+        "oblong": {
+          "name": "Alargada",
+          "summary": "Claramente más larga que ancha, con laterales rectos. Se equilibra con anchura.",
+          "earrings": "Botones grandes, aros anchos, racimos",
+          "glasses": "Oversize, cuadradas grandes",
+          "hats": "Ala ancha y copa baja: pamela, canotier",
+          "necklines": "Barco, cuadrado, cuello alto",
+          "hair": "Volumen a los lados, flequillo, ondas a la altura del mentón"
+        },
+        "heart": {
+          "name": "Corazón",
+          "summary": "Frente ancha y barbilla estrecha o en punta. Se equilibra dando peso a la parte baja.",
+          "earrings": "Chandelier y lágrima, más anchos abajo",
+          "glasses": "Aviador, redondas, al aire por abajo",
+          "hats": "Ala media, fedora inclinada",
+          "necklines": "Pico, cuadrado, corazón",
+          "hair": "Volumen a la altura del mentón, flequillo lateral"
+        },
+        "diamond": {
+          "name": "Diamante",
+          "summary": "Pómulos anchos y marcados con frente y barbilla estrechas. Destaca los pómulos y suaviza.",
+          "earrings": "Lágrima, ear cuffs, botones",
+          "glasses": "Cat-eye, ovaladas, sin aristas",
+          "hats": "Fedora, gorro de punto, boina hacia atrás",
+          "necklines": "Barco, redondo, cuello alto",
+          "hair": "Flequillo, volumen en frente y nuca, trenzas laterales"
+        },
+        "triangle": {
+          "name": "Triangular",
+          "summary": "Mandíbula más ancha que la frente. Se equilibra con volumen arriba.",
+          "earrings": "Botones, ear cuffs, piezas pequeñas arriba",
+          "glasses": "Cat-eye, montura marcada arriba",
+          "hats": "Ala ancha, pamela",
+          "necklines": "Barco, hombros al aire, cuello en V ancho",
+          "hair": "Volumen en coronilla, flequillo, recogidos altos"
+        }
+      }
+    },
+    "colorwheel": {
+      "title": "Combinador de colores para tus looks boho",
+      "heading": "Combinador de colores",
+      "eyebrow": "Armonías con el círculo cromático",
+      "description": "Elige un color en el círculo cromático y una armonía, y mira cómo quedaría un look boho: complementarios, análogos, tríada y monocromo, con sus códigos.",
+      "intro": "Toca un color del círculo para usarlo como base y elige una armonía. La figura muestra el reparto 60-30-10: base, secundario y acento.",
+      "baseLabel": "Color base",
+      "harmonyLabel": "Armonía",
+      "previewLabel": "Vista previa de un look con estos colores",
+      "outfitBase": "Vestido (60 %)",
+      "outfitSecond": "Kimono (30 %)",
+      "outfitAccent": "Complementos (10 %)",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "readGuide": "Leer la guía para combinar colores",
+      "noscript": "El combinador necesita JavaScript. Puedes leer la guía para combinar colores.",
+      "harmonies": {
+        "complementary": {
+          "name": "Complementaria",
+          "tip": "Dos colores opuestos: máximo contraste. Usa uno como base y el otro solo de acento."
+        },
+        "analogous": {
+          "name": "Análoga",
+          "tip": "Tres colores vecinos: armonía tranquila y muy boho, perfecta para tonos tierra."
+        },
+        "triadic": {
+          "name": "Tríada",
+          "tip": "Tres colores equidistantes: alegre y equilibrada. Baja la intensidad de dos de ellos."
+        },
+        "split": {
+          "name": "Complementaria dividida",
+          "tip": "La base y los dos vecinos de su opuesto: contraste con menos tensión."
+        },
+        "monochrome": {
+          "name": "Monocromo",
+          "tip": "Un solo color en varias intensidades: elegante y sencillo. Juega con texturas."
+        }
+      },
+      "hues": [
+        "Terracota",
+        "Ocre",
+        "Mostaza",
+        "Oliva",
+        "Salvia",
+        "Esmeralda",
+        "Turquesa",
+        "Añil",
+        "Lavanda",
+        "Ciruela",
+        "Burdeos",
+        "Coral"
+      ]
+    }
+  },
+  "diagrams": {
+    "styleFormula": {
+      "caption": "La fórmula de un look boho: una base, una capa, un complemento y el calzado.",
+      "base": "Base",
+      "layer": "Capa",
+      "accessory": "Complemento",
+      "shoes": "Calzado",
+      "look": "Tu look"
+    },
+    "seasons": {
+      "caption": "Las cuatro estaciones de color según temperatura (fría o cálida) y profundidad (clara o profunda).",
+      "warm": "Cálido",
+      "cool": "Frío",
+      "light": "Claro",
+      "deep": "Profundo",
+      "spring": "Primavera",
+      "summer": "Verano",
+      "autumn": "Otoño",
+      "winter": "Invierno"
+    },
+    "seasonPalette": {
+      "caption": "Paleta de {season}: colores que te favorecen y colores mejor lejos de la cara.",
+      "wear": "Te favorecen",
+      "avoid": "Lejos de la cara"
+    },
+    "undertone": {
+      "caption": "Cuatro pruebas caseras para descubrir tu subtono de piel.",
+      "veins": "Venas",
+      "metals": "Metales",
+      "white": "Blanco",
+      "sun": "Sol",
+      "cool": "Frío",
+      "warm": "Cálido",
+      "neutral": "Neutro",
+      "silver": "Plata",
+      "gold": "Oro",
+      "pureWhite": "Blanco puro",
+      "cream": "Crudo",
+      "burns": "Se quema",
+      "tans": "Se broncea"
+    },
+    "metals": {
+      "caption": "Qué metal ilumina cada subtono de piel.",
+      "gold": "Oro",
+      "silver": "Plata",
+      "rose": "Oro rosa",
+      "brass": "Bronce y latón",
+      "cool": "Subtono frío",
+      "warm": "Subtono cálido",
+      "neutral": "Neutro: todos",
+      "olive": "Oliva"
+    },
+    "contrast": {
+      "caption": "Contraste personal: la diferencia de claridad entre piel, pelo y ojos.",
+      "low": "Bajo",
+      "medium": "Medio",
+      "high": "Alto",
+      "tip": "A más contraste, más intensidad admiten tus looks."
+    },
+    "faceMeasure": {
+      "caption": "Cómo medir tu cara: frente, pómulos, mandíbula y largo.",
+      "forehead": "Frente",
+      "cheekbones": "Pómulos",
+      "jaw": "Mandíbula",
+      "length": "Largo"
+    },
+    "faces": {
+      "caption": "Las siete formas de cara más habituales.",
+      "oval": "Ovalada",
+      "round": "Redonda",
+      "square": "Cuadrada",
+      "oblong": "Alargada",
+      "heart": "Corazón",
+      "diamond": "Diamante",
+      "triangle": "Triangular"
+    },
+    "faceAccessories": {
+      "earringsCaption": "Qué pendientes equilibran cada forma de cara.",
+      "glassesCaption": "Qué monturas de gafas de sol equilibran cada forma de cara.",
+      "hatsCaption": "Qué sombreros equilibran cada forma de cara.",
+      "earrings": {
+        "oval": "Chandelier",
+        "round": "Gota larga",
+        "square": "Aros",
+        "oblong": "Racimo",
+        "heart": "Lágrima",
+        "diamond": "Ear cuff",
+        "triangle": "Botón"
+      },
+      "glasses": {
+        "oval": "Aviador",
+        "round": "Rectangular",
+        "square": "Redonda",
+        "oblong": "Oversize",
+        "heart": "Al aire",
+        "diamond": "Cat-eye",
+        "triangle": "Cat-eye"
+      },
+      "hats": {
+        "oval": "Fedora",
+        "round": "Copa alta",
+        "square": "Pamela",
+        "oblong": "Canotier",
+        "heart": "Ala media",
+        "diamond": "Boina",
+        "triangle": "Ala ancha"
+      }
+    },
+    "body": {
+      "caption": "Cinco siluetas según la relación entre hombros, cintura y cadera.",
+      "A": "Triángulo",
+      "V": "Triángulo invertido",
+      "H": "Rectángulo",
+      "X": "Reloj de arena",
+      "O": "Óvalo",
+      "shoulders": "Hombros",
+      "waist": "Cintura",
+      "hips": "Cadera"
+    },
+    "proportions": {
+      "caption": "La regla de tercios: dividir el look en 1/3 y 2/3 alarga y equilibra.",
+      "third": "1/3",
+      "twoThirds": "2/3",
+      "half": "1/2",
+      "balanced": "Equilibrado",
+      "flat": "Partido a la mitad"
+    },
+    "necklines": {
+      "caption": "Ocho escotes y cuellos habituales en la moda boho.",
+      "v": "Pico",
+      "round": "Redondo",
+      "boat": "Barco",
+      "square": "Cuadrado",
+      "sweetheart": "Corazón",
+      "halter": "Halter",
+      "offShoulder": "Campesino",
+      "turtleneck": "Cuello alto"
+    },
+    "necklaces": {
+      "caption": "Largos de collar: dónde cae cada uno.",
+      "choker": "Gargantilla",
+      "princess": "Princesa",
+      "matinee": "Matiné",
+      "opera": "Ópera",
+      "rope": "Lariat"
+    },
+    "hair": {
+      "caption": "Los cuatro tipos de pelo según su forma natural.",
+      "t1": "Liso",
+      "t2": "Ondulado",
+      "t3": "Rizado",
+      "t4": "Muy rizado o afro"
+    },
+    "braids": {
+      "caption": "Cinco trenzas boho que funcionan con casi todos los largos.",
+      "crown": "Corona",
+      "fishtail": "Espiga",
+      "dutch": "Holandesa",
+      "halfUp": "Semirrecogido",
+      "thin": "Trencitas finas"
+    },
+    "makeup": {
+      "caption": "Mapa del maquillaje boho «sun-kissed»: dónde va cada producto.",
+      "bronzer": "Bronceador",
+      "blush": "Colorete",
+      "highlighter": "Iluminador",
+      "lips": "Labios",
+      "brows": "Cejas naturales"
+    },
+    "wheel": {
+      "caption": "Armonía {harmony} en el círculo cromático.",
+      "complementary": "complementaria",
+      "analogous": "análoga",
+      "triadic": "en tríada",
+      "split": "complementaria dividida",
+      "monochrome": "monocromática"
+    },
+    "rule": {
+      "caption": "La regla 60-30-10 aplicada a un look boho.",
+      "main": "Base",
+      "second": "Secundario",
+      "accent": "Acento"
+    },
+    "prints": {
+      "caption": "Mezclar estampados: varía la escala y repite un color común.",
+      "small": "Pequeño",
+      "medium": "Mediano",
+      "large": "Grande",
+      "thread": "Color común"
+    },
+    "capsule": {
+      "caption": "Un armario cápsula: pocas prendas que combinan todas entre sí.",
+      "tops": "Partes de arriba",
+      "bottoms": "Partes de abajo",
+      "layers": "Capas",
+      "shoes": "Calzado",
+      "looks": "+30 looks"
+    }
   }
 }

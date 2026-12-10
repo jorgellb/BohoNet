@@ -251,3 +251,26 @@ test("los scripts llevan huella de versión que coincide con su contenido", asyn
     assert.equal(v, hash, `${name}.js sin huella o desactualizada`);
   }
 });
+
+test("guía de estilo: diagramas renderizados, accesibles y sin textos vacíos", () => {
+  const guide = pages.filter((p) => /<figure class="dg /.test(p.html));
+  assert.ok(guide.length >= 15 * 6, `solo ${guide.length} páginas con diagramas`);
+  for (const { rel, html } of pages) {
+    assert.ok(!html.includes("{% diagram"), `${rel}: shortcode de diagrama sin procesar`);
+    for (const [fig] of html.matchAll(/<figure class="dg [\s\S]*?<\/figure>/g)) {
+      assert.match(fig, /<svg[^>]+role="img"[^>]+aria-labelledby="(dg\d+)"[\s\S]*<title id="\1">[^<]{10,}<\/title>/, `${rel}: diagrama sin título accesible`);
+      assert.match(fig, /<figcaption>[^<]{10,}<\/figcaption>/, `${rel}: diagrama sin pie`);
+      assert.ok(!/>(undefined|null)?<\/text>|undefined|NaN/.test(fig), `${rel}: diagrama con texto vacío o valores rotos`);
+    }
+    const ids = [...html.matchAll(/ id="(dg[^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `${rel}: ids de diagrama repetidos`);
+  }
+});
+
+test("herramientas de la guía: existen en los 6 idiomas con su WebApplication", () => {
+  for (const marker of ["data-colortest", "data-faceshape", "data-colorwheel"]) {
+    const found = pages.filter((p) => p.html.includes(marker));
+    assert.deepEqual(found.map((p) => p.lang).sort(), [...LANGS].sort(), `${marker}: no está en todos los idiomas`);
+    for (const { rel, html } of found) assert.ok(html.includes('"@type":"WebApplication"') || html.includes('"@type": "WebApplication"'), `${rel}: sin WebApplication`);
+  }
+});
