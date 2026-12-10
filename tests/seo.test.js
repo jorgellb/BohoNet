@@ -261,7 +261,7 @@ test("guía de estilo: diagramas renderizados, accesibles y sin textos vacíos",
       if (fig.includes("dg-cells-fig")) assert.match(fig, /^<figure[^>]+role="group" aria-labelledby="(dg\d+)"[\s\S]*<figcaption id="\1">[^<]{10,}<\/figcaption>/, `${rel}: lámina de figuras sin nombre accesible`);
       else assert.match(fig, /<svg[^>]+role="img"[^>]+aria-labelledby="(dg\d+)"[\s\S]*<title id="\1">[^<]{10,}<\/title>/, `${rel}: diagrama sin título accesible`);
       assert.match(fig, /<figcaption[^>]*>[^<]{10,}<\/figcaption>/, `${rel}: diagrama sin pie`);
-      assert.ok(!/>(undefined|null)?<\/(text|span)>|undefined|NaN/.test(fig), `${rel}: diagrama con texto vacío o valores rotos`);
+      assert.ok(!/<(text|span)\b[^>]*>(undefined|null)?<\/\1>|undefined|NaN/.test(fig), `${rel}: diagrama con texto vacío o valores rotos`);
     }
     const ids = [...html.matchAll(/ id="(dg[^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(ids).size, ids.length, `${rel}: ids de diagrama repetidos`);
